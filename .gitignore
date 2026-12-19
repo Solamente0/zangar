@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 target/
 .claude/settings.local.json
+# omid-company session notes and snapshots hold prompts and session ids: never publish them
+.claude/skills/omid-company/history/sessions/

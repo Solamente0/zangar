@@ -231,3 +231,12 @@ The exact lists come from the Step 1 manifest.
 
 ---
 **Gate:** Stage 0 stops here. Nothing in 0b starts until you sign off the verdict, the model plan and the M11/Oracle scope decisions.
+
+## Gate decisions (2026-12-19)
+
+The owner delegated the gate ("do whatever you know is right"), so the report's own recommendations are adopted:
+
+- Verdict and model plan: accepted. Stage 0b (judge) may start.
+- M11 `contrib.gis`: **waived for v1** (manifest status `waived`, reason: scope).
+- Oracle backend: **deferred**, decided again at the M6 gate; MySQL/MariaDB later; PostgreSQL first.
+- Repository is public: Zangar is licensed BSD-3-Clause (`LICENSE`), Django's notice kept in `LICENSE-DJANGO`.

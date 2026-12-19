@@ -23,7 +23,7 @@ third-party Python apps). Those need a Rust design, not a translation: see guide
 | Stage | What | State |
 |---|---|---|
 | Setup | Repo, pinned Django reference, migration kit, skills, guard hooks | done |
-| 0 | Feasibility report and verdict (`migration/feasibility/`) | in progress — waits for sign-off |
+| 0 | Feasibility report and verdict (`migration/feasibility/`) | done — signed off 2026-12-19 |
 | 0b | Judge (golden corpus, differential HTTP, shared-DB) | not started |
 | 1–2 | Manifest, rulebook, dependency map, shakedown | not started |
 | M1–M12 | Milestones from guide §6 | not started |
@@ -39,6 +39,7 @@ judge/                   parity judge (Stage 0b) — READ-ONLY to agents
 crates/                  zangar-* crates (from milestone M1)
 .claude/                 project skills, agents, hooks and settings for Claude Code
 CLAUDE.md                always-loaded rules for Claude Code sessions
+LICENSE                  Zangar's BSD-3-Clause license
 LICENSE-DJANGO           Django's BSD-3-Clause license (Zangar is a derivative work)
 ```
 
@@ -58,7 +59,7 @@ a sign-off gate (guide §7.4).
 ## Legal
 
 - Django is BSD-3-Clause, © Django Software Foundation and individual contributors. Its license text is kept
-  in [`LICENSE-DJANGO`](LICENSE-DJANGO). Zangar's own license is not chosen yet.
+  in [`LICENSE-DJANGO`](LICENSE-DJANGO). Zangar itself is BSD-3-Clause ([`LICENSE`](LICENSE)).
 - "Django" is a trademark of the Django Software Foundation. Zangar is not affiliated with or endorsed by it,
   and no crate or binary uses the name.
 - Third-party skills under `.claude/skills/` keep their own `LICENSE` files.
