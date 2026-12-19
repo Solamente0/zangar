@@ -33,7 +33,7 @@ def main():
     for line in p.stderr.splitlines():
         sub = SUB.match(line)
         if sub:
-            worst = "fail" if sub.group(2) in ("FAIL", "ERROR") else "skip"
+            worst = "fail" if sub.group(2) in ("FAIL", "ERROR") else "pass-subtests-skipped"
             if plain.get(sub.group(1)) != "fail":
                 plain[sub.group(1)] = worst
             continue

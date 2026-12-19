@@ -117,7 +117,7 @@ def template_tier(inp, amb):
     if amb["language"] not in ENGLISH:
         reasons.add("env:locale-" + str(amb["language"]))
     if reasons:
-        return "environment", sorted(reasons)
+        return "environment", sorted(reasons | ({"fixture:libraries"} if fixture else set()))
     return ("fixture-library", ["fixture:libraries"]) if fixture else ("builtin", [])
 
 
@@ -137,6 +137,8 @@ def call_tier(inp, amb):
     reasons += sorted({r for path, r in ENV_RENDERERS.items() if '"%s"' % path in text})
     if amb.get("frozen_time") is not None:
         reasons.append("env:frozen-time")
+    if '"django.forms.fields.FilePathField"' in text:  # answers list a directory's files
+        reasons.append("env:filesystem")
     return ("environment", reasons) if reasons else ("builtin", [])
 
 
@@ -151,6 +153,7 @@ def main(paths):
     dropped = []  # (test, kind, reason)
     per_test = collections.defaultdict(lambda: {"emitted": 0, "dropped": 0, "tiers": set(), "status": None})
     statuses = {}
+    subtests_skipped = set()
     seen = collections.defaultdict(set)  # case id -> indexes of the runs that produced it
     # (run, test, case id) -> answers in call order. @setup renders each template twice with
     # one engine (cached loader cold, then warm): the 2nd answer is the warm one.
@@ -167,6 +170,9 @@ def main(paths):
                 if status == "outside-test":  # module import / setUpClass: no test to credit
                     dropped.append((str(test), r["kind"], "recorded-outside-a-test"))
                     continue
+                if status == "pass-subtests-skipped":  # the subtests that ran all passed: their
+                    status = "pass"                    # records are good, the test is not covered
+                    subtests_skipped.add(test)
                 statuses[test] = status
                 t = per_test[test]
                 if r["kind"] == "test":
@@ -268,6 +274,8 @@ def main(paths):
                     resolved.add("render" if name == "render" else "call:" + name)
             else:
                 resolved.add(reason)
+        if test in subtests_skipped:
+            resolved.add("subtests-skipped")
         t["unseen"] = sorted(resolved)
         ids = t.pop("cid", set())
         live = [cases[i] for i in ids if i in cases]

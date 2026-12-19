@@ -146,6 +146,18 @@ def run_case(case):
                 timezone.deactivate()
 
 
+def with_mutations(value, inp, args, kwargs):
+    """{"value": ...}, plus "mutated": the arguments the callee changed in place, re-encoded."""
+    if isinstance(value, types.GeneratorType):
+        out = {"value": {"$iter": codec.encode(list(value))}}
+    else:
+        out = {"value": codec.encode(value)}
+    changed = codec.mutations(inp, args, kwargs)  # inp holds real paths here, like the values
+    if changed:
+        out["mutated"] = changed
+    return out
+
+
 def execute(kind, inp, repeat):
     if kind == "template":
         from django.template.engine import Engine
@@ -184,19 +196,15 @@ def execute(kind, inp, repeat):
         fn = getattr(importlib.import_module(modname), name)
 
         def call():
-            value = fn(*codec.decode(inp["args"]), **codec.decode(inp["kwargs"]))
-            if isinstance(value, types.GeneratorType):
-                return {"value": {"$iter": codec.encode(list(value))}}
-            return {"value": codec.encode(value)}
+            args, kwargs = codec.decode(inp["args"]), codec.decode(inp["kwargs"])
+            return with_mutations(fn(*args, **kwargs), inp, args, kwargs)
 
         return outcome(call)
     if kind == "method":  # construct the receiver from its recorded constructor call, call once
         def call():
             receiver = codec.decode(inp["self"])
-            value = getattr(receiver, inp["method"])(*codec.decode(inp["args"]), **codec.decode(inp["kwargs"]))
-            if isinstance(value, types.GeneratorType):
-                return {"value": {"$iter": codec.encode(list(value))}}
-            return {"value": codec.encode(value)}
+            args, kwargs = codec.decode(inp["args"]), codec.decode(inp["kwargs"])
+            return with_mutations(getattr(receiver, inp["method"])(*args, **kwargs), inp, args, kwargs)
 
         return outcome(call)
     raise ValueError("unknown kind %r" % kind)

@@ -219,6 +219,21 @@ def _timestamp_max_age():
     signing.TimestampSigner.unsign = unsign
 
 
+@mutant("checkbox-mutates-attrs", "side effect: CheckboxInput.get_context writes 'checked' into the caller's attrs")
+def _checkbox_mutates_attrs():
+    from django.forms import widgets
+
+    orig = widgets.CheckboxInput.get_context
+
+    def get_context(self, name, value, attrs):
+        context = orig(self, name, value, attrs)
+        if attrs is not None and self.check_test(value):
+            attrs["checked"] = True
+        return context
+
+    widgets.CheckboxInput.get_context = get_context
+
+
 def apply(name):
     if name not in MUTANTS:
         raise SystemExit("unknown mutant %r; known: %s" % (name, ", ".join(sorted(MUTANTS))))

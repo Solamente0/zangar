@@ -247,6 +247,8 @@ def record(kind, build_input, run, **meta):
         rec["ambient"] = ambient()
     except codec.Unencodable as e:
         rec["skip"] = "input: " + str(e)
+    except Exception as e:  # encoding must never change what the test sees
+        rec["skip"] = "input: %s while encoding" % type(e).__name__
     probe, seen = hidden_state_probe()
     if ACTIVE_PATCHES:
         seen.add("mocked")
@@ -283,12 +285,29 @@ def record(kind, build_input, run, **meta):
             if kind in ("call", "method"):  # tests-root paths inside the value, replaced at the JSON-text level
                 text = json.dumps(encode_result(), ensure_ascii=False).replace(json.dumps(TESTS)[1:-1], "$TESTS")
                 rec["result"] = {"value": json.loads(text)}
+                mutated = mutated_args(rec["input"])
+                if mutated:
+                    rec["result"]["mutated"] = mutated
             else:
                 rec["result"] = {"output": sub_paths(str(result))}
         except codec.Unencodable as e:
             rec["skip"] = "result: " + str(e)
     finish(rec, seen)
     return result
+
+
+CALL_ARGS = threading.local()
+
+
+def mutated_args(inp):
+    """Arguments the callee changed in place, re-encoded after the call (tests assert that a
+    callee does not mutate its input, e.g. CheckboxInput.get_context's attrs)."""
+    args, kwargs = getattr(CALL_ARGS, "value", (None, None))
+    CALL_ARGS.value = (None, None)
+    if args is None:
+        return None
+    esc = json.dumps(TESTS)[1:-1]
+    return codec.mutations(inp, args, kwargs, sub=lambda text: text.replace(esc, "$TESTS"))
 
 
 def replay_generator(items, error):
@@ -348,6 +367,7 @@ def wrap_function(modname, name, fn):
             return fn(*args, **kwargs)
 
         def build():
+            CALL_ARGS.value = (args, kwargs)
             return {"func": dotted, "args": codec.encode(list(args)),
                     "kwargs": codec.encode(dict(kwargs))}
 
@@ -385,6 +405,7 @@ def wrap_method(name, fn):
             if type(self).__module__ not in codec.OBJECT_MODULES:
                 # a test-defined subclass: its overrides are test code, not Django's
                 raise codec.Unencodable("receiver %s: not a recorded Django class" % codec._path(type(self)))
+            CALL_ARGS.value = (args, kwargs)
             return {"self": codec.encode(self), "method": name,
                     "args": codec.encode(list(args)), "kwargs": codec.encode(dict(kwargs))}
 
@@ -490,6 +511,10 @@ def install_test_tracker():
                 status = "unknown"
             elif after == before:
                 status = "pass"
+            elif after[2] > before[2] and after[:2] == before[:2] and after[3:] == before[3:] and all(
+                    type(t).__name__ == "_SubTest" for t, _ in result.skipped[before[2]:]):
+                # only some subtests skipped (e.g. "Pillow is required"); the rest passed
+                status = "pass-subtests-skipped"
             elif after[2] > before[2]:
                 status = "skip"
             elif after[3] > before[3]:

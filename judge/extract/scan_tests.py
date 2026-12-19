@@ -81,13 +81,25 @@ def object_names(record):
     """(class names whose instances the object seam records, recorded method names,
     module-level validator instances such as validate_email)."""
     codec = record.codec
+    bases = []
+    for path in record.OBJECT_SEAMS:
+        modname, _, clsname = path.rpartition(".")
+        bases.append(getattr(importlib.import_module(modname), clsname))
+    validators = importlib.import_module("django.core.validators")
+
+    def recorded_class(obj):
+        if obj.__module__ == validators.__name__:
+            return any("__call__" in vars(c) for c in obj.__mro__ if c.__module__ == validators.__name__)
+        return issubclass(obj, tuple(bases))
+
     classes, instances = set(), set()
     for modname in codec.OBJECT_MODULES:
         mod = importlib.import_module(modname)
         for name, obj in vars(mod).items():
-            if isinstance(obj, type) and obj.__module__ == modname:
-                classes.add(name)
-            elif not name.startswith("_") and type(obj).__module__ == modname and callable(obj):
+            if isinstance(obj, type) and obj.__module__ == modname and recorded_class(obj):
+                classes.add(name)  # Media, BoundField helpers ... are not recorded: not here
+            elif not name.startswith("_") and type(obj).__module__ == modname and callable(obj) \
+                    and recorded_class(type(obj)):
                 instances.add(name)
     methods = {m for names in record.OBJECT_SEAMS.values() for m in names}
     return classes, methods, instances
@@ -272,6 +284,7 @@ class Scanner:
         def touches(expr):
             return holds(expr, "val") or holds(expr, "obj")
 
+        callees = {id(n.func) for n in ast.walk(body) if isinstance(n, ast.Call)}
         receivers = set()  # attribute nodes that are the receiver chain of a recorded method call
         for n in ast.walk(body):
             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in self.methods:
@@ -300,6 +313,11 @@ class Scanner:
                     and (root_name(n) in objs or self._is_object_call(n.value)):
                 reasons.add("attribute")
             elif isinstance(n, ast.Attribute) and isinstance(n.ctx, (ast.Store, ast.Del)) and root_name(n) in objs:
+                reasons.add("attribute")
+            elif isinstance(n, ast.Attribute) and id(n) not in receivers and id(n) not in callees \
+                    and isinstance(n.ctx, ast.Load) and isinstance(n.value, ast.Attribute) \
+                    and isinstance(n.value.value, ast.Name) and n.value.value.id == "self":
+                # self.<obj>.<attr>: objects built in setUp or on the class escape local taint
                 reasons.add("attribute")
         return objs
 

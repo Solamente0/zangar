@@ -70,6 +70,12 @@ def _resolve(path):
     return getattr(importlib.import_module(modname), name)
 
 
+def _is_lazy_regex(v):
+    func = v.__dict__.get("_setupfunc")
+    return getattr(func, "__qualname__", "") == "_lazy_re_compile.<locals>._compile" or (
+        v.__dict__.get("_wrapped") is not None and type(v.__dict__.get("_wrapped")) is re.Pattern)
+
+
 def init_args(v):
     d = getattr(v, "__dict__", None) or {}
     for attr in INIT_ATTRS:
@@ -101,9 +107,13 @@ def fingerprint(v, _seen=()):
     if isinstance(v, Promise):
         return ("lazy", str(v))
     if isinstance(v, LazyObject):
-        if v._wrapped is empty:
-            v._setup()
-        return fingerprint(v._wrapped, seen)  # a lazy wrapper behaves as what it wraps
+        if _is_lazy_regex(v):  # forcing it only compiles a pattern
+            if v._wrapped is empty:
+                v._setup()
+            return fingerprint(v._wrapped, seen)  # a lazy wrapper behaves as what it wraps
+        if v._wrapped is empty:  # never force other lazy objects (side effects)
+            return ("lazyobject", getattr(v.__dict__.get("_setupfunc"), "__qualname__", "?"))
+        return fingerprint(v._wrapped, seen)
     if isinstance(v, re.Pattern):
         return ("re", v.pattern, v.flags)
     if callable(v) and not hasattr(v, "__dict__") or t.__name__ in ("function", "method", "builtin_function_or_method"):
@@ -139,6 +149,26 @@ def _encode_object(v, d):
     if fingerprint(rebuilt) != fingerprint(v):
         raise Unencodable(_type_name(v) + " (state changed after construction)")
     return enc
+
+
+def mutations(inp, args, kwargs, sub=lambda v: v):
+    """Plain-data arguments a call changed in place: {"args": {index: after}, "kwargs": {name:
+    after}} or None. Arguments holding objects ($obj) are not compared; `sub` maps paths as
+    the input was stored."""
+    out = {}
+    pairs = [("args", str(i), a, inp["args"][i]) for i, a in enumerate(args)]
+    before_kw = dict((k, x) for k, x in inp["kwargs"]["$dict"])
+    pairs += [("kwargs", k, x, before_kw.get(k)) for k, x in kwargs.items()]
+    for group, key, value, before in pairs:
+        if '"$obj"' in canonical(before):
+            continue
+        try:
+            after = json.loads(sub(json.dumps(encode(value), ensure_ascii=False)))
+        except Unencodable:
+            after = {"$unencodable": True}
+        if canonical(after) != canonical(before):
+            out.setdefault(group, {})[key] = after
+    return out or None
 
 
 def error_record(e):
@@ -246,13 +276,18 @@ def encode(v, _depth=0):
             func, args, kw, *results = v.__reduce__()[1]
             if results != [str]:
                 raise Unencodable("lazy object of " + repr(results))
-            return {"$lazy": encode(func, d), "args": encode(list(args), d), "kwargs": encode(dict(kw), d)}
-        if isinstance(v, LazyObject):  # _lazy_re_compile: a lazily compiled regex
+            try:
+                text = str(v)  # the answer a port must give, not only the recipe
+            except Exception as e:
+                raise Unencodable("lazy text raises %s" % type(e).__name__)
+            return {"$lazy": encode(func, d), "args": encode(list(args), d), "kwargs": encode(dict(kw), d),
+                    "text": text}
+        if isinstance(v, LazyObject):  # only _lazy_re_compile's lazily compiled regex
+            if not _is_lazy_regex(v):
+                raise Unencodable(name)
             if v._wrapped is empty:
                 v._setup()
-            if type(v._wrapped) is re.Pattern:
-                return encode(v._wrapped, d)
-            raise Unencodable(name)
+            return encode(v._wrapped, d)
         if name == "django.http.request.QueryDict":
             return {"$querydict": [[encode(k, d), encode(list(vs), d)] for k, vs in v.lists()],
                     "mutable": v._mutable, "encoding": v.encoding}

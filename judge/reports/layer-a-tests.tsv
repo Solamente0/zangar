@@ -731,57 +731,57 @@ forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeFi
 forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField_with_inputformat	pass	3	2	partial	
 forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField	pass	3	2	partial	
 forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField_with_inputformat	pass	3	2	partial	
-forms_tests.tests.test_media.FormsMediaObjectTestCase.test_combine_media	pass	0	0	none	call:MyWidget1,call:MyWidget2
-forms_tests.tests.test_media.FormsMediaObjectTestCase.test_construction	pass	0	0	none	operator
-forms_tests.tests.test_media.FormsMediaObjectTestCase.test_media_deduplication	pass	0	0	none	operator
-forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class	pass	0	1	none-unencodable	call:SimpleJS,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_add_css_deduplication	pass	0	0	none	attribute,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_add_empty	pass	0	0	none	attribute,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_add_invalid_type	pass	0	0	none	call:InvalidType,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_add_js_deduplication	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_combine_media	pass	0	0	none	call:MyWidget1,call:MyWidget2,call:Script,call:Stylesheet
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_construction	pass	0	0	none	call:Media,call:Script,call:Stylesheet
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_media_deduplication	pass	0	0	none	call:Media,call:Script,call:Stylesheet
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class	pass	0	1	none-unencodable	call:Media,call:SimpleJS
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_css_deduplication	pass	0	0	none	call:Media
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_empty	pass	0	0	none	call:Media
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_invalid_type	pass	0	0	none	call:InvalidType,call:Media
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_js_deduplication	pass	0	0	none	call:Media
 forms_tests.tests.test_media.FormsMediaTestCase.test_combine_media	pass	0	0	none	call:MyWidget1,call:MyWidget2,call:MyWidget3,call:MyWidget4
-forms_tests.tests.test_media.FormsMediaTestCase.test_construction	pass	0	0	none	call:MyWidget,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_construction	pass	0	0	none	call:Media,call:MyWidget
 forms_tests.tests.test_media.FormsMediaTestCase.test_form_media	pass	0	0	none	call:AnotherForm,call:Context,call:FormWithMedia,call:MyForm,call:MyWidget1,call:MyWidget2,call:MyWidget3,render
-forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe	pass	0	0	none	attribute,call:hasattr,call:media.__html__,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_css	pass	1	0	partial	operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_deduplication	pass	2	0	partial	operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_js	pass	1	0	partial	operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_merging	pass	2	0	partial	operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_media_deduplication	pass	0	0	none	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe	pass	0	0	none	call:Media,call:hasattr,call:media.__html__
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_css	pass	1	0	partial	call:Media,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_deduplication	pass	2	0	partial	call:Media,call:Script,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_js	pass	1	0	partial	call:Media,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_merging	pass	2	0	partial	call:Media,call:Script,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_deduplication	pass	0	0	none	call:Media
 forms_tests.tests.test_media.FormsMediaTestCase.test_media_dsl	pass	0	0	none	call:MyWidget1
 forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance	pass	0	0	none	call:MyWidget7,call:MyWidget8
 forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_extends	pass	0	0	none	call:MyWidget11
-forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_from_property	pass	0	0	none	call:MyWidget10,call:MyWidget9,call:property
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_from_property	pass	0	0	none	call:Media,call:MyWidget10,call:MyWidget9,call:property
 forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_single_type	pass	0	0	none	call:MyWidget12
-forms_tests.tests.test_media.FormsMediaTestCase.test_media_property	pass	0	0	none	call:MyWidget4,call:MyWidget5,call:property,call:super,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_media_property_parent_references	pass	0	0	none	call:MyWidget6,call:property,call:super,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_property	pass	0	0	none	call:Media,call:MyWidget4,call:MyWidget5,call:property,call:super
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_property_parent_references	pass	0	0	none	call:Media,call:MyWidget6,call:property,call:super
 forms_tests.tests.test_media.FormsMediaTestCase.test_merge	pass	0	0	none	call:Media.merge
-forms_tests.tests.test_media.FormsMediaTestCase.test_merge_css_three_way	pass	0	0	none	attribute,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way	pass	0	0	none	attribute,operator
-forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way2	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_css_three_way	pass	0	0	none	call:Media
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way	pass	0	0	none	call:Media
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way2	pass	0	0	none	call:Media
 forms_tests.tests.test_media.FormsMediaTestCase.test_merge_warning	pass	0	0	none	call:Media.merge
 forms_tests.tests.test_media.FormsMediaTestCase.test_multi_media	pass	0	0	none	call:MultimediaWidget
 forms_tests.tests.test_media.FormsMediaTestCase.test_multi_widget	pass	0	0	none	call:<call>.__init__,call:MyMultiWidget,call:super
-forms_tests.tests.test_media.FormsMediaTestCase.test_render_attrs_conflict	pass	0	0	none	render
-forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_string_path_with_attrs	pass	0	0	none	render
-forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_with_attrs	pass	0	0	none	render
-forms_tests.tests.test_media.FormsMediaTestCase.test_render_js_with_attrs	pass	0	0	none	render
-forms_tests.tests.test_media.MediaAssetTestCase.test_eq	pass	0	0	none	
-forms_tests.tests.test_media.MediaAssetTestCase.test_hash	pass	0	0	none	call:hash,operator
-forms_tests.tests.test_media.MediaAssetTestCase.test_init	pass	0	0	none	attribute
-forms_tests.tests.test_media.MediaAssetTestCase.test_path	pass	0	0	none	attribute
-forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_conflict	pass	0	0	none	render
-forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_multiple_conflicts	pass	0	0	none	render
-forms_tests.tests.test_media.MediaAssetTestCase.test_repr	pass	0	0	none	operator
-forms_tests.tests.test_media.MediaAssetTestCase.test_str	pass	0	0	none	operator
-forms_tests.tests.test_media.ScriptTestCase.test_init_with_src_kwarg	pass	0	0	none	attribute
-forms_tests.tests.test_media.ScriptTestCase.test_render_attrs_conflict	pass	0	0	none	render
-forms_tests.tests.test_media.ScriptTestCase.test_render_with_attrs	pass	0	0	none	render
-forms_tests.tests.test_media.ScriptTestCase.test_str	pass	0	0	none	operator
-forms_tests.tests.test_media.StylesheetTestCase.test_init_with_href_kwarg	pass	0	0	none	attribute
-forms_tests.tests.test_media.StylesheetTestCase.test_render_attrs_conflict	pass	0	0	none	render
-forms_tests.tests.test_media.StylesheetTestCase.test_render_with_attrs	pass	0	0	none	render
-forms_tests.tests.test_media.StylesheetTestCase.test_str	pass	0	0	none	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_attrs_conflict	pass	0	0	none	call:Media,call:Script,call:Stylesheet,render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_string_path_with_attrs	pass	0	0	none	call:Media,render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_with_attrs	pass	0	0	none	call:Media,call:Stylesheet,render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_js_with_attrs	pass	0	0	none	call:Media,call:Script,render
+forms_tests.tests.test_media.MediaAssetTestCase.test_eq	pass	0	0	none	call:MediaAsset,call:Stylesheet
+forms_tests.tests.test_media.MediaAssetTestCase.test_hash	pass	0	0	none	call:MediaAsset,call:hash
+forms_tests.tests.test_media.MediaAssetTestCase.test_init	pass	0	0	none	call:MediaAsset
+forms_tests.tests.test_media.MediaAssetTestCase.test_path	pass	0	0	none	call:MediaAsset
+forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_conflict	pass	0	0	none	call:MediaAsset,render
+forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_multiple_conflicts	pass	0	0	none	call:MediaAsset,render
+forms_tests.tests.test_media.MediaAssetTestCase.test_repr	pass	0	0	none	call:MediaAsset
+forms_tests.tests.test_media.MediaAssetTestCase.test_str	pass	0	0	none	call:MediaAsset
+forms_tests.tests.test_media.ScriptTestCase.test_init_with_src_kwarg	pass	0	0	none	call:Script
+forms_tests.tests.test_media.ScriptTestCase.test_render_attrs_conflict	pass	0	0	none	call:Script,render
+forms_tests.tests.test_media.ScriptTestCase.test_render_with_attrs	pass	0	0	none	call:Script,render
+forms_tests.tests.test_media.ScriptTestCase.test_str	pass	0	0	none	call:Script
+forms_tests.tests.test_media.StylesheetTestCase.test_init_with_href_kwarg	pass	0	0	none	call:Stylesheet
+forms_tests.tests.test_media.StylesheetTestCase.test_render_attrs_conflict	pass	0	0	none	call:Stylesheet,render
+forms_tests.tests.test_media.StylesheetTestCase.test_render_with_attrs	pass	0	0	none	call:Stylesheet,render
+forms_tests.tests.test_media.StylesheetTestCase.test_str	pass	0	0	none	call:Stylesheet
 forms_tests.tests.test_renderers.BaseTemplateRendererTests.test_get_renderer	pass	0	0	none	attribute,render
 forms_tests.tests.test_renderers.DjangoTemplatesTests.test_installed_apps_template_found	pass	0	0	none	call:os.path.abspath,call:os.path.dirname,call:self.renderer,render
 forms_tests.tests.test_renderers.Jinja2Tests.test_installed_apps_template_found	skip	0	0	not-run:skip	
@@ -832,7 +832,7 @@ forms_tests.tests.tests.ModelFormCallableModelDefault.test_no_empty_option	pass	
 forms_tests.tests.tests.RelatedModelFormTests.test_invalid_loading_order	pass	0	0	none	call:ModelFormMetaclass,call:models.ForeignKey
 forms_tests.tests.tests.RelatedModelFormTests.test_valid_loading_order	pass	0	0	none	call:ModelFormMetaclass,call:issubclass,call:models.ForeignKey
 forms_tests.tests.tests.TestTicket14567.test_empty_queryset_return	pass	0	0	none	call:ChoiceOptionModel.objects.create,call:OptionalMultiChoiceModelForm,call:form.is_valid
-forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_get_context_does_not_mutate_attrs	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_exception	pass	0	1	none-unencodable	
 forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_test	pass	0	4	none-unencodable	
@@ -846,7 +846,7 @@ forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_from_da
 forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_from_datadict_string_int	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_omitted_from_data	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_doesnt_localize_input_value	pass	2	0	partial	call:self.widget
-forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_label	pass	0	1	none-unencodable	call:TestForm,call:bound_field.label_tag,call:bound_field.legend_tag
 forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_nested_choices	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_nested_choices_without_id	pass	1	0	partial	call:self.widget
@@ -863,12 +863,12 @@ forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_options	pass	0	
 forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_list	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_none	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_str	pass	1	0	partial	call:self.widget
-forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false	pass	1	0	partial	attribute
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false_only_if_not_required	pass	0	1	none-unencodable	attribute,call:SimpleUploadedFile
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders	pass	0	1	none-unencodable	call:FakeFieldFile
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders_only_if_initial	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders_only_if_not_required	pass	0	1	none-unencodable	attribute,call:FakeFieldFile
-forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_fieldset	pass	0	0	none	call:FakeFieldFile,call:TestForm,render
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_fieldset	pass	0	0	none	attribute,call:FakeFieldFile,call:TestForm,render
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_does_not_mask_exceptions	pass	0	1	none-unencodable	call:FailingURLFieldFile,call:ValueError
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_escaped	pass	0	1	none-unencodable	call:StrangeFieldFile
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_multiple_error	pass	0	0	none	
@@ -881,29 +881,29 @@ forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_url
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_use_required_attribute	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_value_omitted_from_data	pass	3	0	full-builtin	
 forms_tests.widget_tests.test_colorinput.ColorInputTest.test_render	pass	1	0	full-builtin	
-forms_tests.widget_tests.test_dateinput.DateInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_dateinput.DateInputTest.test_format	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_dateinput.DateInputTest.test_l10n	pass	1	0	full-environment	
 forms_tests.widget_tests.test_dateinput.DateInputTest.test_render_none	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_dateinput.DateInputTest.test_render_value	pass	1	0	partial	operator
 forms_tests.widget_tests.test_dateinput.DateInputTest.test_string	pass	1	0	full-builtin	
-forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_l10n	pass	1	0	full-environment	
 forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_formatted	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_none	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_value	pass	3	0	full-builtin	
-forms_tests.widget_tests.test_fileinput.FileInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_multiple_default	pass	0	0	none	call:MultipleFileInput
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_multiple_error	pass	0	0	none	
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_render	pass	3	0	full-builtin	
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_use_required_attribute	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_from_datadict_multiple	pass	0	2	none-unencodable	call:MultipleFileInput,call:SimpleUploadedFile
 forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_omitted_from_data	pass	2	0	full-builtin	
-forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_render	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_use_required_attribute	pass	3	0	full-builtin	
 forms_tests.widget_tests.test_input.InputTests.test_attrs_with_type	pass	1	1	partial	
-forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs_constructor	pass	4	0	full-builtin	
 forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs_multiple	pass	1	0	full-builtin	
@@ -925,7 +925,7 @@ forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_text_inputs	pass	
 forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_from_datadict_subwidgets_name	pass	4	0	full-builtin	
 forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_omitted_from_data	pass	0	4	none-unencodable	call:MyMultiWidget
 forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_omitted_from_data_subwidgets_name	pass	4	0	full-builtin	
-forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_l10n	pass	1	0	full-environment	
 forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_false	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_none	pass	1	0	full-builtin	
@@ -937,8 +937,8 @@ forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_rende
 forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_true	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_unknown	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_numberinput.NumberInputTests.test_attrs_not_localized	pass	1	0	full-builtin	
-forms_tests.widget_tests.test_numberinput.NumberInputTests.test_fieldset	pass	0	0	none	call:TestForm,render
-forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_numberinput.NumberInputTests.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
+forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render_ignore_value	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render_value_true	pass	3	0	full-builtin	
@@ -954,7 +954,7 @@ forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_compare_to_str	pa
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_constructor_attrs	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_deepcopy	pass	0	0	none	call:copy.deepcopy,call:self.widget
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_doesnt_localize_input_value	pass	2	0	partial	call:self.widget
-forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_nested_choices	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_optgroups_integer_choices	pass	0	0	none	call:<call>.optgroups,call:self.widget
 forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_options	pass	0	0	none	call:<call>.options,call:self.widget
@@ -981,7 +981,7 @@ forms_tests.widget_tests.test_select.SelectTest.test_deepcopy	pass	0	0	none	call
 forms_tests.widget_tests.test_select.SelectTest.test_doesnt_localize_option_value	pass	2	0	partial	call:self.widget
 forms_tests.widget_tests.test_select.SelectTest.test_doesnt_render_required_when_impossible_to_select_empty_field	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_select.SelectTest.test_doesnt_render_required_when_no_choices_are_available	pass	1	0	partial	call:self.widget
-forms_tests.widget_tests.test_select.SelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_select.SelectTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_select.SelectTest.test_optgroups	pass	0	0	none	call:<call>.optgroups,call:self.widget
 forms_tests.widget_tests.test_select.SelectTest.test_optgroups_integer_choices	pass	0	0	none	call:<call>.optgroups,call:self.widget
 forms_tests.widget_tests.test_select.SelectTest.test_options	pass	0	0	none	call:<call>.options,call:self.widget
@@ -995,7 +995,7 @@ forms_tests.widget_tests.test_select.SelectTest.test_renders_required_when_possi
 forms_tests.widget_tests.test_select.SelectTest.test_renders_required_when_possible_to_select_empty_field_str	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_input_format	pass	6	0	full-environment	
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_months	pass	1	0	full-builtin	
-forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_format_value	pass	16	0	full-builtin	
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_l10n	pass	5	0	partial	attribute
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_datetime	pass	2	0	full-builtin	
@@ -1009,7 +1009,7 @@ forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_f
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_omitted_from_data	pass	5	0	full-builtin	
 forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_years_rendered_without_separator	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_compare_string	pass	2	0	partial	call:self.widget
-forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_format_value	pass	3	0	partial	call:self.widget
 forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_multiple_options_same_value	pass	1	0	partial	call:self.widget
 forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_multiple_values_invalid	pass	1	0	partial	call:self.widget
@@ -1021,21 +1021,21 @@ forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_render_valu
 forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_value_omitted_from_data	pass	2	0	partial	call:self.widget
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_constructor_attrs	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_constructor_different_attrs	pass	3	0	full-builtin	
-forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_formatting	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_date_and_time	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_datetime	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_empty	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_none	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_constructor_different_attrs	pass	3	0	full-builtin	
-forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
-forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset_with_unhidden_field	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset_with_unhidden_field	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_l10n	pass	1	0	full-environment	
 forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_render_empty	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_render_value	pass	3	0	full-builtin	
 forms_tests.widget_tests.test_telinput.TelInputTest.test_render	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textarea.TextareaTest.test_escaping	pass	1	0	full-builtin	
-forms_tests.widget_tests.test_textarea.TextareaTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_textarea.TextareaTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_textarea.TextareaTest.test_mark_safe	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_textarea.TextareaTest.test_render	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textarea.TextareaTest.test_render_empty	pass	1	0	full-builtin	
@@ -1044,7 +1044,7 @@ forms_tests.widget_tests.test_textarea.TextareaTest.test_render_required	pass	0	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_attrs_precedence	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_attrs_safestring	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_constructor_attrs	pass	2	0	full-builtin	
-forms_tests.widget_tests.test_textinput.TextInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_textinput.TextInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_textinput.TextInputTest.test_render	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_render_boolean	pass	2	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_render_custom_attrs	pass	1	0	full-builtin	
@@ -1053,7 +1053,7 @@ forms_tests.widget_tests.test_textinput.TextInputTest.test_render_quoted	pass	1	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_render_unicode	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_render_value	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_textinput.TextInputTest.test_use_required_attribute	pass	3	0	full-builtin	
-forms_tests.widget_tests.test_timeinput.TimeInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_fieldset	pass	0	0	none	attribute,call:TestForm,render
 forms_tests.widget_tests.test_timeinput.TimeInputTest.test_format	pass	1	0	full-builtin	
 forms_tests.widget_tests.test_timeinput.TimeInputTest.test_l10n	pass	1	0	full-environment	
 forms_tests.widget_tests.test_timeinput.TimeInputTest.test_render_none	pass	1	0	full-builtin	
@@ -1360,7 +1360,7 @@ template_tests.filter_tests.test_time.FunctionTests.test_no_args	pass	2	0	partia
 template_tests.filter_tests.test_time.TimeTests.test_time00	pass	5	4	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time00_l10n	pass	5	4	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time01	pass	2	10	partial	
-template_tests.filter_tests.test_time.TimeTests.test_time02	pass	2	10	partial	call:self.now_tz.tzinfo.tzname
+template_tests.filter_tests.test_time.TimeTests.test_time02	pass	2	10	partial	attribute,call:self.now_tz.tzinfo.tzname
 template_tests.filter_tests.test_time.TimeTests.test_time03	pass	6	4	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time04	pass	5	4	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time05	pass	2	10	partial	
@@ -1556,9 +1556,9 @@ template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n26	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n27	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n28	pass	6	0	full-environment	
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34	pass	6	0	full-environment	
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_2	pass	6	0	full-environment	
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_3	pass	6	0	full-environment	
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34	pass	6	0	partial	attribute
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_2	pass	6	0	partial	attribute
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_3	pass	6	0	partial	attribute
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n37	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n39	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n40	pass	6	0	full-environment	
@@ -1677,13 +1677,13 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_proper
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax03	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax04	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax04	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax06	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax07	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax08	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax09	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax10	pass	0	6	none-unencodable	call:SomeClass
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax11	pass	0	6	none-unencodable	call:SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax11	pass	0	6	none-unencodable	attribute,call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax12	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax13	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax14	pass	0	0	none	call:self.engine.get_template
@@ -1691,8 +1691,8 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax15	pass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax16	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax17	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax18	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax19	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20	pass	0	6	none-unencodable	call:SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax19	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20	pass	0	6	none-unencodable	attribute,call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20b	pass	0	0	none	call:Context,call:SomeClass,call:self.engine.get_template,render
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax21	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax22	pass	3	0	full-builtin	
@@ -1701,8 +1701,8 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax24	pass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax25	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax26	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax27	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax28	pass	0	6	none-unencodable	call:SilentGetItemClass
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax29	pass	0	6	none-unencodable	call:SilentAttrClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax28	pass	0	6	none-unencodable	attribute,call:SilentGetItemClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax29	pass	0	6	none-unencodable	attribute,call:SilentAttrClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax30	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax31	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax32	pass	3	0	full-builtin	
@@ -1765,13 +1765,13 @@ template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_nonce_is_e
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_with_nonce_in_context	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_css_and_js	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_output_is_safe	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_script_with_conflicting_nonce_raises	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_nonce_in_context	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_script_object	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_css_and_js	pass	0	0	none	call:Context,call:Media,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_output_is_safe	pass	0	0	none	call:Context,call:Media,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_script_with_conflicting_nonce_raises	pass	0	0	none	call:Context,call:Media,call:Script,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,call:Media,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_nonce_in_context	pass	0	0	none	call:Context,call:Media,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_script_object	pass	0	0	none	call:Context,call:Media,call:Script,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,call:Media,render
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle01	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle05	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle07	pass	0	0	none	call:self.engine.get_template
@@ -1803,7 +1803,7 @@ template_tests.syntax_tests.test_debug.DebugTests.test_non_debug	pass	3	0	full-b
 template_tests.syntax_tests.test_debug.DebugTests.test_plain	pass	0	3	none-unencodable	
 template_tests.syntax_tests.test_debug.DebugTests.test_script	pass	0	3	none-unencodable	
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception02	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception02	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception03	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception04	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception05	pass	3	0	full-builtin	
@@ -1866,7 +1866,7 @@ template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syn
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax09	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax10	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax11	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax13	pass	0	6	none-unencodable	call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax13	pass	0	6	none-unencodable	attribute,call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax14	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax15	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax16	pass	3	0	full-builtin	
@@ -1874,8 +1874,8 @@ template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syn
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax18	pass	0	6	none-unencodable	call:UTF8Class
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax19	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax20	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax21	pass	0	6	none-unencodable	call:SomeClass
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax22	pass	0	6	none-unencodable	call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax21	pass	0	6	none-unencodable	attribute,call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax22	pass	0	6	none-unencodable	attribute,call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax23	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax24	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax25	pass	0	6	none-unencodable	call:SomeClass
@@ -1923,7 +1923,7 @@ template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack09	pass	3	0	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack10	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack11	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack12	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack13	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack13	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack14	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack_strs	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_vars01	pass	3	0	full-fixture-library	
@@ -2084,11 +2084,11 @@ template_tests.syntax_tests.test_include.IncludeTagTests.test_include06	pass	3	0
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include07	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include08	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include09	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include10	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include11	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include12	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include13	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include14	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include10	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include11	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include12	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include13	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include14	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_empty	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_error01	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_error02	pass	0	0	none	call:self.engine.get_template
@@ -2112,18 +2112,18 @@ template_tests.syntax_tests.test_include.IncludeTests.test_include_recursive	pas
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_argument	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_iterable	pass	0	0	none	call:Context,call:Engine.get_default,render
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_none	pass	0	0	none	call:Context,call:Engine.get_default,render
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr02	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr01	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr02	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr03	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr04	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr04_2	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr05	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr06	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr07	pass	3	0	full-environment	
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr05	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr06	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr07	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index02	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index03	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index04	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index02	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index03	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index04	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index05	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index06	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index07	pass	3	0	full-builtin	
@@ -2167,23 +2167,23 @@ template_tests.syntax_tests.test_partials.PartialTagTests.test_basic_usage	pass	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_nesting	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_nesting_mixed	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_unclosed_exception_info	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
-template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partial_error_exception_info	pass	0	0	none	call:Context,call:hasattr,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partial_error_exception_info	pass	0	0	none	attribute,call:Context,call:hasattr,call:self.engine.get_template,render
 template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partials	pass	6	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_as_include_in_template	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_defined_outside_main_block	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_extended_template_error	pass	0	0	none	call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_extended_template_error	pass	0	0	none	attribute,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_included_template	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_and_used_once	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_and_used_once_with_before_and_after_content	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_only_with_before_and_after_content	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_error_exception_info	pass	0	0	none	call:Context,call:self.engine.get_template,render
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_exception_has_debug_info	pass	0	0	none	call:Context,call:hasattr,call:self.engine.get_template,render
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_template_get_exception_info_delegation	pass	0	0	none	call:Exception,call:Token,call:partial_template.get_exception_info,call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_error_exception_info	pass	0	0	none	attribute,call:Context,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_exception_has_debug_info	pass	0	0	none	attribute,call:Context,call:hasattr,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_template_get_exception_info_delegation	pass	0	0	none	attribute,call:Exception,call:Token,call:partial_template.get_exception_info,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_used_before_definition	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_used_with_block_super	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_with_syntax_error_exception_info	pass	0	0	none	call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_with_syntax_error_exception_info	pass	0	0	none	attribute,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partialdef_invalid_inline	pass	6	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info	pass	0	0	none	call:Context,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info	pass	0	0	none	attribute,call:Context,call:self.engine.get_template,render
 template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info_template_does_not_exist	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_valid_partialdef_names	pass	48	0	full-fixture-library	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
@@ -2234,7 +2234,7 @@ template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle08
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle09	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle10	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle11	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_setup.SetupTests.test_setup	pass	0	0	none	call:method,call:setup
+template_tests.syntax_tests.test_setup.SetupTests.test_setup	pass	0	0	none	attribute,call:method,call:setup
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed01	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed02	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed03	pass	0	0	none	call:self.engine.get_template
@@ -2350,9 +2350,9 @@ template_tests.syntax_tests.test_width_ratio.WidthRatioTagTests.test_widthratio2
 template_tests.syntax_tests.test_width_ratio.WidthRatioTagTests.test_zerodivisionerror_as_var	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_with.WithNodeTests.test_repr	pass	0	0	none	call:WithNode
 template_tests.syntax_tests.test_with.WithTagTests.test_legacywith01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_with.WithTagTests.test_legacywith02	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_with.WithTagTests.test_legacywith02	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_with.WithTagTests.test_with01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_with.WithTagTests.test_with02	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_with.WithTagTests.test_with02	pass	3	0	partial	attribute
 template_tests.syntax_tests.test_with.WithTagTests.test_with03	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with_error01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with_error02	pass	3	0	full-builtin	
@@ -2482,55 +2482,55 @@ template_tests.test_extends_relative.IncludeRelativeBehaviorTests.test_dir2_incl
 template_tests.test_extends_relative.IncludeRelativeBehaviorTests.test_include_error	pass	1	0	full-environment	
 template_tests.test_extends_relative.IncludeRelativeBehaviorTests.test_normal_include	pass	0	0	none	call:Context,render
 template_tests.test_extends_relative.IncludeRelativeBehaviorTests.test_normal_include_variable	pass	0	0	none	call:Context,render
-template_tests.test_library.FilterRegistrationTests.test_filter	pass	0	0	none	
-template_tests.test_library.FilterRegistrationTests.test_filter_call	pass	0	0	none	call:self.library.filter
+template_tests.test_library.FilterRegistrationTests.test_filter	pass	0	0	none	attribute
+template_tests.test_library.FilterRegistrationTests.test_filter_call	pass	0	0	none	attribute,call:self.library.filter
 template_tests.test_library.FilterRegistrationTests.test_filter_invalid	pass	0	0	none	call:self.library.filter
-template_tests.test_library.FilterRegistrationTests.test_filter_name_arg	pass	0	0	none	call:self.library.filter
-template_tests.test_library.FilterRegistrationTests.test_filter_name_kwarg	pass	0	0	none	call:self.library.filter
-template_tests.test_library.FilterRegistrationTests.test_filter_parens	pass	0	0	none	call:self.library.filter
-template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag	pass	0	0	none	call:self.library.inclusion_tag
+template_tests.test_library.FilterRegistrationTests.test_filter_name_arg	pass	0	0	none	attribute,call:self.library.filter
+template_tests.test_library.FilterRegistrationTests.test_filter_name_kwarg	pass	0	0	none	attribute,call:self.library.filter
+template_tests.test_library.FilterRegistrationTests.test_filter_parens	pass	0	0	none	attribute,call:self.library.filter
+template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag	pass	0	0	none	attribute,call:self.library.inclusion_tag
 template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag_deferred_annotation	skip	0	0	not-run:skip	
-template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag_name	pass	0	0	none	call:self.library.inclusion_tag
-template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag_wrapped	pass	0	0	none	call:functools.lru_cache,call:hasattr,call:self.library.inclusion_tag
-template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag	pass	0	0	none	
+template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag_name	pass	0	0	none	attribute,call:self.library.inclusion_tag
+template_tests.test_library.InclusionTagRegistrationTests.test_inclusion_tag_wrapped	pass	0	0	none	attribute,call:functools.lru_cache,call:hasattr,call:self.library.inclusion_tag
+template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag	pass	0	0	none	attribute
 template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_deferred_annotation	skip	0	0	not-run:skip	
 template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_invalid	pass	0	0	none	call:self.library.simple_block_tag
-template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_name_kwarg	pass	0	0	none	call:self.library.simple_block_tag
-template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_parens	pass	0	0	none	call:self.library.simple_block_tag
-template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_tag_wrapped	pass	0	0	none	call:functools.lru_cache,call:hasattr
-template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag	pass	0	0	none	
+template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_name_kwarg	pass	0	0	none	attribute,call:self.library.simple_block_tag
+template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_block_tag_parens	pass	0	0	none	attribute,call:self.library.simple_block_tag
+template_tests.test_library.SimpleBlockTagRegistrationTests.test_simple_tag_wrapped	pass	0	0	none	attribute,call:functools.lru_cache,call:hasattr
+template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag	pass	0	0	none	attribute
 template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_invalid	pass	0	0	none	call:self.library.simple_tag
-template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_name_kwarg	pass	0	0	none	call:self.library.simple_tag
-template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_parens	pass	0	0	none	call:self.library.simple_tag
-template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_wrapped	pass	0	0	none	call:functools.lru_cache,call:hasattr
+template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_name_kwarg	pass	0	0	none	attribute,call:self.library.simple_tag
+template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_parens	pass	0	0	none	attribute,call:self.library.simple_tag
+template_tests.test_library.SimpleTagRegistrationTests.test_simple_tag_wrapped	pass	0	0	none	attribute,call:functools.lru_cache,call:hasattr
 template_tests.test_library.SimpleTagRegistrationTests.test_tag_deferred_annotation	skip	0	0	not-run:skip	
-template_tests.test_library.TagRegistrationTests.test_tag	pass	0	0	none	call:Node
-template_tests.test_library.TagRegistrationTests.test_tag_call	pass	0	0	none	call:Node,call:self.library.tag
+template_tests.test_library.TagRegistrationTests.test_tag	pass	0	0	none	attribute,call:Node
+template_tests.test_library.TagRegistrationTests.test_tag_call	pass	0	0	none	attribute,call:Node,call:self.library.tag
 template_tests.test_library.TagRegistrationTests.test_tag_invalid	pass	0	0	none	call:self.library.tag
-template_tests.test_library.TagRegistrationTests.test_tag_name_arg	pass	0	0	none	call:Node,call:self.library.tag
-template_tests.test_library.TagRegistrationTests.test_tag_name_kwarg	pass	0	0	none	call:Node,call:self.library.tag
-template_tests.test_library.TagRegistrationTests.test_tag_parens	pass	0	0	none	call:Node,call:self.library.tag
-template_tests.test_loaders.AppDirectoriesLoaderTests.test_get_template	pass	0	0	none	call:self.engine.get_template
+template_tests.test_library.TagRegistrationTests.test_tag_name_arg	pass	0	0	none	attribute,call:Node,call:self.library.tag
+template_tests.test_library.TagRegistrationTests.test_tag_name_kwarg	pass	0	0	none	attribute,call:Node,call:self.library.tag
+template_tests.test_library.TagRegistrationTests.test_tag_parens	pass	0	0	none	attribute,call:Node,call:self.library.tag
+template_tests.test_loaders.AppDirectoriesLoaderTests.test_get_template	pass	0	0	none	attribute,call:self.engine.get_template
 template_tests.test_loaders.AppDirectoriesLoaderTests.test_not_installed	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.CachedLoaderTests.test_cached_exception_no_traceback	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.CachedLoaderTests.test_get_dirs	pass	0	0	none	call:<expr>.get_dirs
-template_tests.test_loaders.CachedLoaderTests.test_get_template	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.CachedLoaderTests.test_get_template_missing_debug_off	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.CachedLoaderTests.test_get_template_missing_debug_on	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.CachedLoaderTests.test_template_name_lazy_string	pass	0	0	none	call:<expr>.cache_key,call:lazystr
-template_tests.test_loaders.CachedLoaderTests.test_template_name_leading_dash_caching	pass	0	0	none	call:<expr>.cache_key
-template_tests.test_loaders.FileSystemLoaderTests.test_bytestring	pass	0	0	none	call:loader.get_template_sources
+template_tests.test_loaders.CachedLoaderTests.test_cached_exception_no_traceback	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.test_loaders.CachedLoaderTests.test_get_dirs	pass	0	0	none	attribute,call:<expr>.get_dirs
+template_tests.test_loaders.CachedLoaderTests.test_get_template	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.test_loaders.CachedLoaderTests.test_get_template_missing_debug_off	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.test_loaders.CachedLoaderTests.test_get_template_missing_debug_on	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.test_loaders.CachedLoaderTests.test_template_name_lazy_string	pass	0	0	none	attribute,call:<expr>.cache_key,call:lazystr
+template_tests.test_loaders.CachedLoaderTests.test_template_name_leading_dash_caching	pass	0	0	none	attribute,call:<expr>.cache_key
+template_tests.test_loaders.FileSystemLoaderTests.test_bytestring	pass	0	0	none	attribute,call:loader.get_template_sources
 template_tests.test_loaders.FileSystemLoaderTests.test_case_sensitivity	skip	0	0	not-run:skip	
-template_tests.test_loaders.FileSystemLoaderTests.test_directory_security	pass	0	0	none	call:check_sources,call:loader.get_template_sources,call:os.path.abspath
+template_tests.test_loaders.FileSystemLoaderTests.test_directory_security	pass	0	0	none	attribute,call:check_sources,call:loader.get_template_sources,call:os.path.abspath
 template_tests.test_loaders.FileSystemLoaderTests.test_file_does_not_exist	pass	0	0	none	call:self.engine.get_template
-template_tests.test_loaders.FileSystemLoaderTests.test_get_template	pass	0	0	none	call:self.engine.get_template
+template_tests.test_loaders.FileSystemLoaderTests.test_get_template	pass	0	0	none	attribute,call:self.engine.get_template
 template_tests.test_loaders.FileSystemLoaderTests.test_loaders_dirs	pass	0	0	none	render
 template_tests.test_loaders.FileSystemLoaderTests.test_loaders_dirs_empty	pass	0	0	none	render
 template_tests.test_loaders.FileSystemLoaderTests.test_notafile_error	pass	0	0	none	call:self.engine.get_template
 template_tests.test_loaders.FileSystemLoaderTests.test_permissions_error	fail	0	0	not-run:fail	
-template_tests.test_loaders.FileSystemLoaderTests.test_unicode_dir_name	pass	0	0	none	call:check_sources,call:loader.get_template_sources,call:os.path.abspath
-template_tests.test_loaders.FileSystemLoaderTests.test_unicode_template_name	pass	0	0	none	call:check_sources,call:loader.get_template_sources,call:os.path.abspath
-template_tests.test_loaders.LocmemLoaderTests.test_get_template	pass	0	0	none	call:self.engine.get_template
+template_tests.test_loaders.FileSystemLoaderTests.test_unicode_dir_name	pass	0	0	none	attribute,call:check_sources,call:loader.get_template_sources,call:os.path.abspath
+template_tests.test_loaders.FileSystemLoaderTests.test_unicode_template_name	pass	0	0	none	attribute,call:check_sources,call:loader.get_template_sources,call:os.path.abspath
+template_tests.test_loaders.LocmemLoaderTests.test_get_template	pass	0	0	none	attribute,call:self.engine.get_template
 template_tests.test_logging.VariableResolveLoggingTests.test_log_on_variable_does_not_exist_not_silent	pass	0	0	none	call:<call>.resolve,call:Variable,call:log_record.getMessage,logging
 template_tests.test_logging.VariableResolveLoggingTests.test_log_on_variable_does_not_exist_silent	pass	0	0	none	call:<call>.resolve,call:TestObject,call:TestObject.SilentDoesNotExist,call:Variable,call:dir,call:log_record.getMessage,logging,render
 template_tests.test_logging.VariableResolveLoggingTests.test_no_log_when_variable_exists	pass	0	0	none	call:<call>.resolve,call:Variable,logging
@@ -2654,7 +2654,7 @@ utils_tests.test_autoreload.BaseReloaderTests.test_run_loop_catches_stopiteratio
 utils_tests.test_autoreload.BaseReloaderTests.test_run_loop_stop_and_return	pass	0	0	none	call:mock.patch.object,call:self.reloader.run_loop,call:self.reloader.stop,mock
 utils_tests.test_autoreload.BaseReloaderTests.test_wait_for_apps_ready_checks_for_exception	pass	0	0	none	call:Apps,call:self.reloader.wait_for_apps_ready,call:threading.Thread
 utils_tests.test_autoreload.BaseReloaderTests.test_wait_for_apps_ready_without_exception	pass	0	0	none	call:Apps,call:mock.MagicMock,call:self.reloader.wait_for_apps_ready,mock
-utils_tests.test_autoreload.BaseReloaderTests.test_watch_dir_with_unresolvable_path	pass	0	0	none	call:Path,call:mock.patch.object,call:self.reloader.watch_dir,mock
+utils_tests.test_autoreload.BaseReloaderTests.test_watch_dir_with_unresolvable_path	pass	0	0	none	attribute,call:Path,call:mock.patch.object,call:self.reloader.watch_dir,mock
 utils_tests.test_autoreload.BaseReloaderTests.test_watch_files_with_recursive_glob	pass	0	0	none	call:os.utime,call:path.absolute,call:path.parent.mkdir,call:path.touch,call:self.reloader.watch_dir,call:self.reloader.watched_files,timing
 utils_tests.test_autoreload.BaseReloaderTests.test_watch_with_glob	pass	0	0	none	call:self.reloader.watch_dir,call:self.reloader.watched_files
 utils_tests.test_autoreload.GetReloaderTests.test_watchman_available	pass	0	0	none	call:autoreload.get_reloader,mock
@@ -2710,8 +2710,8 @@ utils_tests.test_autoreload.TestRaiseLastException.test_raises_exception	pass	0	
 utils_tests.test_autoreload.TestRaiseLastException.test_raises_exception_with_context	pass	0	0	none	call:Exception,call:autoreload.raise_last_exception,call:mock.patch,call:sys.exc_info,mock
 utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_absolute	pass	0	0	none	call:autoreload.sys_path_directories,call:p.is_absolute
 utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_directories	pass	0	0	none	call:autoreload.sys_path_directories,call:extend_sys_path
-utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_non_existing	pass	0	0	none	call:Path,call:autoreload.sys_path_directories,call:extend_sys_path
-utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_with_directories	pass	0	0	none	call:autoreload.sys_path_directories,call:extend_sys_path
+utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_non_existing	pass	0	0	none	attribute,call:Path,call:autoreload.sys_path_directories,call:extend_sys_path
+utils_tests.test_autoreload.TestSysPathDirectories.test_sys_paths_with_directories	pass	0	0	none	attribute,call:autoreload.sys_path_directories,call:extend_sys_path
 utils_tests.test_autoreload.TestUtilities.test_is_django_module	pass	0	0	none	call:autoreload.is_django_module
 utils_tests.test_autoreload.TestUtilities.test_is_django_path	pass	0	0	none	call:autoreload.is_django_path
 utils_tests.test_autoreload.WatchmanReloaderTests.test_check_availability	skip	0	0	not-run:skip	
@@ -2939,8 +2939,8 @@ utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date	pass	1	0	ful
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date_with_timezone	pass	2	0	full-builtin	
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date_without_time	pass	1	0	full-builtin	
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rss_mime_type	pass	0	0	none	call:feedgenerator.Rss201rev2Feed
-utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_attribute_escaping	pass	0	0	none	operator
-utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_keeps_lazy_urls	pass	0	0	none	call:SimpleLazyObject,call:m.assert_called_once,call:m.assert_not_called,call:mock.Mock,mock,operator
+utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_attribute_escaping	pass	0	0	none	call:feedgenerator.Stylesheet
+utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_keeps_lazy_urls	pass	0	0	none	call:SimpleLazyObject,call:feedgenerator.Stylesheet,call:m.assert_called_once,call:m.assert_not_called,call:mock.Mock,mock
 utils_tests.test_functional.FunctionalTests.test_cached_property	pass	0	0	none	call:Class,call:SubClass,call:cached_property,call:callable,call:get,call:getattr,call:object
 utils_tests.test_functional.FunctionalTests.test_cached_property_auto_name	pass	0	0	none	call:Class,call:SubClass,call:cached_property,call:callable,call:get,call:getattr,call:object
 utils_tests.test_functional.FunctionalTests.test_cached_property_reuse_different_names	pass	0	0	none	
@@ -3056,7 +3056,7 @@ utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_from_module	pass	0	0
 utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_lambda	pass	0	0	none	call:inspect.is_module_level_function
 utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_method	pass	0	0	none	call:inspect.is_module_level_function
 utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_private_function	pass	0	0	none	call:inspect.is_module_level_function
-utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_unbound_method	pass	0	0	none	call:inspect.is_module_level_function
+utils_tests.test_inspect.IsModuleLevelFunctionTestCase.test_unbound_method	pass	0	0	none	attribute,call:inspect.is_module_level_function
 utils_tests.test_inspect.TestInspectMethods.test_func_accepts_kwargs	pass	0	0	none	call:Person,call:inspect.func_accepts_kwargs
 utils_tests.test_inspect.TestInspectMethods.test_func_accepts_kwargs_deferred_annotations	skip	0	0	not-run:skip	
 utils_tests.test_inspect.TestInspectMethods.test_func_accepts_var_args_has_var_args	pass	0	0	none	call:Person,call:inspect.func_accepts_var_args
@@ -3251,7 +3251,7 @@ utils_tests.test_termcolors.TermColorTests.test_reverse_override	pass	1	0	full-b
 utils_tests.test_termcolors.TermColorTests.test_role_case	pass	2	0	full-builtin	
 utils_tests.test_termcolors.TermColorTests.test_simple_palette	pass	3	0	full-builtin	
 utils_tests.test_text.TestUtilsText.test_compress_sequence	pass	0	1	none-unencodable	call:<call>.iterencode,call:gzip.decompress,call:json.JSONEncoder,operator
-utils_tests.test_text.TestUtilsText.test_format_lazy	pass	6	0	partial	call:lazystr,call:override
+utils_tests.test_text.TestUtilsText.test_format_lazy	pass	5	1	partial	call:lazystr,call:override
 utils_tests.test_text.TestUtilsText.test_get_text_list	pass	6	0	partial	call:override
 utils_tests.test_text.TestUtilsText.test_get_valid_filename	pass	3	1	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_normalize_newlines	pass	4	1	partial	call:lazystr
@@ -3288,7 +3288,7 @@ utils_tests.test_timesince.TZAwareTimesinceTests.test_multiple_units	pass	4	0	fu
 utils_tests.test_timesince.TZAwareTimesinceTests.test_naive_datetime_with_tzinfo_attribute	pass	2	2	partial	call:naive
 utils_tests.test_timesince.TZAwareTimesinceTests.test_other_units	pass	8	0	full-builtin	
 utils_tests.test_timesince.TZAwareTimesinceTests.test_second_before_equal_first_humanize_time_strings	pass	2	3	partial	call:npgettext_lazy
-utils_tests.test_timesince.TZAwareTimesinceTests.test_thousand_years_ago	pass	4	0	partial	call:self.t.replace
+utils_tests.test_timesince.TZAwareTimesinceTests.test_thousand_years_ago	pass	4	0	partial	attribute,call:self.t.replace
 utils_tests.test_timesince.TimesinceTests.test_both_date_objects	pass	0	6	none-unencodable	call:datetime.date.today
 utils_tests.test_timesince.TimesinceTests.test_date_objects	pass	0	2	none-unencodable	call:datetime.date.today
 utils_tests.test_timesince.TimesinceTests.test_depth	pass	28	0	full-builtin	
@@ -3307,7 +3307,7 @@ utils_tests.test_timesince.TimesinceTests.test_multiple_units	pass	2	0	full-buil
 utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute	pass	0	2	none-unencodable	call:naive
 utils_tests.test_timesince.TimesinceTests.test_other_units	pass	6	0	full-builtin	
 utils_tests.test_timesince.TimesinceTests.test_second_before_equal_first_humanize_time_strings	pass	0	3	none-unencodable	call:npgettext_lazy
-utils_tests.test_timesince.TimesinceTests.test_thousand_years_ago	pass	2	0	partial	call:self.t.replace
+utils_tests.test_timesince.TimesinceTests.test_thousand_years_ago	pass	2	0	partial	attribute,call:self.t.replace
 utils_tests.test_timezone.TimezoneTests.test_activate_invalid_timezone	pass	1	0	full-builtin	
 utils_tests.test_timezone.TimezoneTests.test_default_timezone_is_zoneinfo	pass	1	0	full-builtin	
 utils_tests.test_timezone.TimezoneTests.test_fixedoffset_negative_timedelta	pass	1	0	full-builtin	
@@ -3342,7 +3342,7 @@ utils_tests.test_tree.NodeTests.test_eq_connector	pass	0	0	none	call:Node
 utils_tests.test_tree.NodeTests.test_eq_negated	pass	0	0	none	call:Node
 utils_tests.test_tree.NodeTests.test_hash	pass	0	0	none	call:Node,call:hash
 utils_tests.test_tree.NodeTests.test_len	pass	0	0	none	
-utils_tests.test_tree.NodeTests.test_negate	pass	0	0	none	call:self.node1.negate
+utils_tests.test_tree.NodeTests.test_negate	pass	0	0	none	attribute,call:self.node1.negate
 utils_tests.test_tree.NodeTests.test_repr	pass	0	0	none	
 utils_tests.test_tree.NodeTests.test_str	pass	0	0	none	
 validators.tests.TestValidatorEquality.test_basic_equality	pass	0	0	none	mock
@@ -3359,4 +3359,4 @@ validators.tests.TestValidators.test_message_dict	pass	0	0	none	call:ValidationE
 validators.tests.TestValidators.test_message_list	pass	0	0	none	call:ValidationError
 validators.tests.TestValidators.test_regex_validator_flags	pass	0	0	none	call:re.compile
 validators.tests.TestValidators.test_single_message	pass	0	0	none	call:ValidationError
-validators.tests.TestValidators.test_validators	skip	0	0	not-run:skip	
+validators.tests.TestValidators.test_validators	pass	470	32	partial	call:issubclass,call:validator,subtests-skipped

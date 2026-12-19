@@ -350,6 +350,7 @@ utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_result_implements
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_html	call	input: utils_tests.test_safestring.customescape
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_str	call	input: utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_str.<locals>.Obj
 utils_tests.test_text.TestUtilsText.test_compress_sequence	call	input: builtins.generator
+utils_tests.test_text.TestUtilsText.test_format_lazy	call	result: lazy text raises KeyError
 utils_tests.test_text.TestUtilsText.test_get_valid_filename	call	result: function get_valid_filename
 utils_tests.test_text.TestUtilsText.test_normalize_newlines	call	result: function normalize_newlines
 utils_tests.test_text.TestUtilsText.test_unescape_string_literal	call	result: function unescape_string_literal
@@ -371,5 +372,9 @@ utils_tests.test_timesince.TimesinceTests.test_second_before_equal_first_humaniz
 utils_tests.test_timezone.TimezoneTests.test_localdate	call	hidden-state: mocked
 utils_tests.test_timezone.TimezoneTests.test_now	call	hidden-state: reads-clock
 utils_tests.test_timezone.TimezoneTests.test_now	call	input-varies-between-runs
-validators.tests.TestValidators.test_validators	call	test-status:skip
-validators.tests.TestValidators.test_validators	method	test-status:skip
+validators.tests.TestValidators.test_validators	call	input: ipaddress.IPv4Address
+validators.tests.TestValidators.test_validators	call	input: ipaddress.IPv6Address
+validators.tests.TestValidators.test_validators	method	input-varies-between-runs
+validators.tests.TestValidators.test_validators	method	input: django.core.files.base.ContentFile
+validators.tests.TestValidators.test_validators	method	input: function <lambda>
+validators.tests.TestValidators.test_validators	method	input: re.RegexFlag
