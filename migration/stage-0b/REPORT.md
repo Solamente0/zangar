@@ -3,65 +3,74 @@
 
 Kit prompt `migration-kit/prompts/00b-judge-setup.md`, guide §3 and §7.4. **Gate: nothing in
 Step 1 starts until the owner signs off that the judge is real.** `judge/SEALED` is not created;
-the owner commits it at sign-off.
+it is committed only on the owner's explicit word.
+
+## Owner decisions so far
+
+- 2026-12-19, after the first version of this report: the owner approved the method and asked
+  to build the forms and signing extractors without stopping. Not yet decided: sealing,
+  merging to `main`, starting Step 1.
 
 ## What was built
 
-Layer A (golden corpus) for **`template_tests` and `utils_tests`**, under `judge/`
-(design and protocol: `judge/README.md`):
+Layer A (golden corpus) for **`template_tests`, `utils_tests`, `signing`, `forms_tests` (form
+fields and widgets) and `validators`**, under `judge/` (design and protocol: `judge/README.md`):
 
-- Goldens are **recorded from Django's own tests**, run unmodified, at two seams:
-  `Engine.render_to_string` and public functions of 20 `django.utils` modules plus
-  `django.template.defaultfilters`. Each case holds the full input, ambient state and the exact
-  answer: output text, a type-exact value, or exception type plus exact message, plus warnings.
-- 4107 cases (2999 template, 1108 call), 4.2 MB. Tiers: builtin 2964, environment 591,
-  fixture-library 552 (an engine that registers a test-suite tag library is fixture-library
-  even when no template loads it).
+- Goldens are **recorded from Django's own tests**, run unmodified, at three seams:
+  `Engine.render_to_string`; public functions of 20 `django.utils` modules,
+  `django.core.signing`, `django.core.validators` and `django.template.defaultfilters`; and
+  recorded **methods of Django objects** (form `Field`/`Widget` methods, form renderers,
+  `Signer`/`TimestampSigner`, validators), with the object encoded as its constructor call.
+- Each case holds the full input, ambient state and the exact answer: output text, a
+  type-exact value, or exception type plus exact message (and, for `ValidationError`, every
+  message and code), plus warnings and any in-place change to plain-data arguments.
+- **6269 cases**, 5.5 MB: template_tests 3002, utils_tests 1114, forms_tests 1212, signing 470,
+  validators 471. By kind: template 2517, call 2081, method 1671. Tiers: builtin 4995,
+  environment 722, fixture-library 552.
+- `django.test.utils.freeze_time` is recorded as an input, so timestamp signing is covered.
 - The driver protocol (stdin/stdout JSON) is what the Zangar driver will implement. The
   reference driver is real Django.
 
 **Not built:**
 - Layer B (differential HTTP), Layer C (shared database), Layer D (PyO3).
-- Layer A extractors for forms, URLs, signing, hashers and check messages.
-- Clock injection: cases that read the clock are dropped, so the `now` tag and argument-less
-  `timesince` are uncovered.
+- Layer A for whole forms (`Form` classes defined in tests: 407 forms tests are `none`), URLs,
+  hashers and check messages.
+- Cases that read the real clock are dropped, so the `now` tag and argument-less `timesince`
+  are uncovered.
 
 ## Portable vs internal-bound (receipt: `judge/reports/layer-a-tests.tsv`, column 5)
 
-Counted over the upstream tests that ran (2262; the AST census counts 2174 methods, and
-inherited tests run once per subclass).
+Counted over the upstream tests that ran (3361; inherited tests run once per subclass).
 
-| coverage | template_tests | utils_tests | total |
-|---|---|---|---|
-| full-builtin (nothing outside the case) | 647 | 194 | **841** |
-| full-fixture-library | 150 | 0 | 150 |
-| full-environment | 128 | 1 | 129 |
-| partial (some records dropped, or the source scan found unseen checks) | 72 | 65 | 137 |
-| none (no recorded call: class/method behavior, other render paths) | 451 | 369 | 820 |
-| none-unencodable (every record dropped) | 100 | 49 | 149 |
-| not run (1 inherited failure as root, 35 skips) | 15 | 21 | 36 |
+| coverage | template | utils | forms | signing | validators | total |
+|---|---|---|---|---|---|---|
+| full-builtin (nothing outside the case) | 641 | 195 | 210 | 12 | 1 | **1059** |
+| full-fixture-library | 144 | 0 | 0 | 0 | 0 | 144 |
+| full-environment | 124 | 1 | 13 | 1 | 0 | 139 |
+| partial (some records dropped, or the source scan found unseen checks) | 96 | 64 | 155 | 4 | 1 | 320 |
+| none (no recorded call: whole forms, class behavior, other render paths) | 451 | 369 | 407 | 1 | 13 | 1241 |
+| none-unencodable (every record dropped) | 92 | 49 | 50 | 2 | 0 | 193 |
+| not run (1 inherited failure as root; skips, mostly Jinja2/Pillow/Selenium missing) | 15 | 21 | 229 | 0 | 0 | 265 |
 
 Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | uniq -c`.
 
 **The verdict-changing number** (Stage 0 report: "well under about 30% → shrink the plan")
-is measured over **all 18,045 upstream test methods**, not over the two packages built here:
+is measured over **all 18,045 upstream test methods**:
 
-- Measured so far: **841 of 18,045 ≈ 5%** fully covered with nothing outside the case
-  (1,120 ≈ 6% counting every tier). Within the two packages it is 841 of 2262 (37%).
-- Projection if every Layer A package covers as well as these two: about 15–20% of all
-  methods (Layer A holds 7,262 methods).
+- Measured so far: **1,059 of 18,045 ≈ 6%** fully covered with nothing outside the case
+  (1,342 ≈ 7% counting every tier). Within the five packages it is 1,059 of 3,361 (32%).
+- Projection if every Layer A package covers as well as these: about 13–16% of all methods
+  (Layer A holds 7,262 methods).
 - **So the threshold is unanswered.** Layer A alone cannot reach it; it is decided by the SQL
   goldens and by Layers B and C, which are not built.
 - "Full" is conservative: it needs every record kept **and** a clean source scan
   (`judge/extract/scan_tests.py`).
 
 All 215 upstream test packages are **assigned** a layer in `judge/coverage/packages.tsv`; none
-is unassigned (the script fails otherwise). Assigned is not covered: only part of two Layer A
+is unassigned (the script fails otherwise). Assigned is not covered: only part of five Layer A
 packages is covered today.
 
 | Layer (assigned, not covered) | Packages | Methods |
-
-| Layer | Packages | Methods |
 |---|---|---|
 | A | 61 | 7262 |
 | B | 18 | 1649 |
@@ -76,13 +85,15 @@ packages is covered today.
 
 | run | result |
 |---|---|
-| sorted by id | 4107/4107 |
-| reverse order | 4107/4107 |
-| shuffled | 4107/4107 |
-| template_tests only | 2999/2999 |
-| utils_tests only | 1108/1108 |
+| sorted by id | 6269/6269 |
+| reverse order | 6269/6269 |
+| shuffled | 6269/6269 |
+| template_tests only | 3002/3002 |
+| utils_tests only | 1114/1114 |
+| forms_tests only | 1212/1212 |
+| signing + validators only | 941/941 |
 
-**Deliberate breakages.** All 12 were caught:
+**Deliberate breakages.** All 18 were caught:
 
 | breakage | cases failed |
 |---|---|
@@ -94,23 +105,30 @@ packages is covered today.
 | `\|default` wrong condition | 11 |
 | `parse_date` error path dropped | 1 |
 | `D` date format lower-cased | 1 |
-| `mark_safe` returns the wrong type | 36 |
+| `mark_safe` returns the wrong type | 48 |
 | `force_grouping` ignored | 14 |
-| deprecation warning missing | 3 |
-| warm cached loader serves a stale template | 2264 |
+| deprecation warning missing | 4 |
+| warm cached loader serves a stale template | 2327 |
+| `Signer.sign` uses the wrong separator | 24 |
+| a form field's "required" message reworded | 44 |
+| `TextInput` renders `type="txt"` | 37 |
+| `MaxLengthValidator` off by one | 3 |
+| `TimestampSigner` max-age off by one (frozen clock) | 1 |
+| `CheckboxInput.get_context` changes the caller's `attrs` | 1 |
 
-The `parse_date` and `D` breakages are each caught by a single case: coverage there is thin.
+The `parse_date`, `D`, timestamp and checkbox breakages are each caught by a single case:
+coverage there is thin.
 
 **Other checks.**
-- **Recorder transparency** (`judge/reports/recorder-outcomes.md`): 2262 tests, 0 outcome
+- **Recorder transparency** (`judge/reports/recorder-outcomes.md`): 3361 tests, 0 outcome
   differences with and without recorders.
-- **Determinism:** goldens built from recording runs 1+2 and 2+3 are byte-identical. This holds
-  for rebuilds on the same day; recording on another day may drop or add date-dependent cases.
-- **Date rollover:** replaying all goldens with the clock moved ahead (`faketime '+3 days'`,
-  `'+13 days'`, `'+400 days'`) passes every case each time (re-checked after the resample
-  fixes: 4107/4107 at `+400 days`).
+- **Determinism:** three recording runs with shifted clocks (+0, +33, +400 days); goldens built
+  from runs 1+2 and 2+3 are byte-identical. Inputs built from today's date differ between runs
+  and are dropped.
+- **Date rollover:** replaying all goldens with the clock at `-3000`, `+3`, `+400` and
+  `+11000` days passes 6269/6269 each time.
 - **Dropped cases:** every dropped case is listed in `judge/goldens/not-emitted.tsv` with its
-  reason (282 rows).
+  reason (379 rows).
 
 ## Adversarial review
 
@@ -166,23 +184,59 @@ not reviewed before (15 template, 10 utils, seeded random draw), and four suspec
 - Recorder transparency, determinism (builds 1+2 and 2+3 byte-identical) and validation were
   re-run after these fixes: all hold.
 
+**Review of the extension (signing, forms, validators).** Two fresh read-only reviewers in
+separate contexts, at the largest tier, each on 25 seeded-random "full" tests not reviewed
+before: one on forms; one on signing/validators plus 11 template/utils tests and every earlier
+fix that had not been reviewed.
+
+- **49 of 50 sampled claims true**: all 25 forms tests (reviewer verdict **fail**, for two
+  over-claims found outside the sample) and all 25 signing/template/utils tests (verdict
+  **pass**). No clock leak: replays at -3000/+400/+11000 days pass, and a positive control
+  showed the shifted clock does reach the driver.
+- Confirmed and **fixed**:
+  - `test_clearablefileinput` asserted `self.widget.checked` (a side effect on an object built
+    in `setUp`): the scanner now flags `self.<obj>.<attr>` reads (`attribute`);
+  - `test_checkboxinput` asserted that `get_context` does not change its `attrs` argument: answers
+    now carry `mutated` (plain-data arguments changed in place), and a new mutant proves it;
+  - a lazy translation as an *answer* pinned only its recipe: `$lazy` now carries its `text`;
+  - tests where some subtests were skipped (Pillow missing) keep their records but are never
+    `full` (`subtests-skipped`); this brought the 470-case validators test in as partial;
+  - only lazily compiled regexes are ever forced during encoding, and any encoding error drops
+    the record instead of reaching the test;
+  - `FilePathField` cases are tier environment (they list a directory); environment reasons
+    keep the fixture-library dependency; only recorded classes count as object constructors
+    in the scanner (`Media` no longer does);
+  - recording clocks now shift by +33 and +400 days, so inputs that depend on the month or
+    year are dropped too.
+- Confirmed, **accepted as latent** (listed in `judge/README.md`): method calls are matched by
+  name, not receiver type; `codec.fingerprint` stops at depth 12 and ignores class attributes.
+  Reference replay catches any wrong answer, so these can only over-claim coverage.
+- These fixes were checked by rebuild (1+2 = 2+3), validation (18/18), recorder transparency
+  (0 differences) and rollover; they have **not** been re-reviewed.
+
 ## Deviations from the kit (for the deviation log once `migration/RULEBOOK.md` exists)
 
 - The prompt says "use a workflow". Reviewers ran as two bounded background agents instead,
   because the owner had not opted into multi-agent workflows.
 - Reviewer model: passed explicitly as the session's own (largest-available) tier, not
   inherited.
-- The resample used one fresh reviewer, not two, on 25 tests: it checks the fixes, not every
-  unit.
-- Scope: only two of the seven Layer A areas the guide lists are extracted. Building the rest
-  before sign-off would multiply cost without first proving the method.
+- The first resample used one fresh reviewer, not two, on 25 tests: it checks the fixes, not
+  every unit. The extension review used two.
+- Scope: five of the Layer A packages are extracted, forms only at field and widget level.
+  URLs, hashers, check messages and whole forms are not.
 
 ## Decisions for the owner
 
-1. **Is the judge's method real?** Proposed: approve the method now, and seal (commit an
-   empty `judge/SEALED`, after which agents can no longer edit `judge/`) only after the forms
-   and signing extractors exist. Before sealing: decide finding 12 (interpreter error text).
-2. **Next:** either extend Layer A (forms, URLs, signing, hashers, checks) before Step 1, or
-   start Step 1 for M1/M3 scope with this judge and extend in parallel.
-   **Recommended: extend Layer A to forms and signing first.** Both are cheap with the same
-   recorder, and M1 needs signing.
+1. **Seal scope.** As built, `judge/SEALED` locks all of `judge/`. That would also block the
+   work still to come (Layers B and C, more Layer A packages), and only the owner could change
+   anything. **Recommended:** `judge/SEALED` lists the sealed paths (today's goldens, codec,
+   driver, runner); the guard blocks only those, and new layers are sealed at their own gate.
+   The guard change is small and comes with its self-test.
+2. **Interpreter error text (finding 12).** **Recommended: compare only the exception type**
+   when the message was written by the Python interpreter itself (e.g. "object of type 'float'
+   has no len()"), and keep exact text for every message Django writes. Parity is defined over
+   Django's behavior and messages, not CPython's.
+3. **Merge to `main`.** The work is on `claude/loving-carson-td946v`. **Recommended:** merge now,
+   since it changes no behavior and `main` would then show the current state.
+4. **Next step after sealing:** Step 1 (rulebook and dependency map, kit prompt 01) for the
+   M1/M3 scope, with Layers B/C built alongside.

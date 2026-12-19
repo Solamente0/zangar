@@ -3,7 +3,7 @@
 
 **A behavioral port of Django 6.1.4 to Rust.** *Zangar* is Persian for "rust".
 
-> **فارسی، خلاصه:** زنگار پروژه‌ای است برای بازنویسی جنگو ۶.۱.۴ به زبان Rust، طوری که برای ورودی یکسان، خروجی یکسان بدهد (پاسخ HTTP، SQL، مایگریشن، قالب‌ها، دستورات خط فرمان، تنظیمات، پیام‌های خطا). نقشهٔ کامل کار در [`docs/zangar-guide.md`](docs/zangar-guide.md) است. کار مرحله‌به‌مرحله و با «داور» (judge) جلو می‌رود: هیچ کدی ترجمه نمی‌شود تا داوری ساخته شود که ثابت کند خروجی Rust با جنگو یکی است. وضعیت فعلی: **مرحلهٔ 0b، داور** — لایهٔ A برای قالب‌ها و utils ساخته و آزموده شده و منتظر تأیید مالک است ([گزارش](migration/stage-0b/REPORT.md)).
+> **فارسی، خلاصه:** زنگار پروژه‌ای است برای بازنویسی جنگو ۶.۱.۴ به زبان Rust، طوری که برای ورودی یکسان، خروجی یکسان بدهد (پاسخ HTTP، SQL، مایگریشن، قالب‌ها، دستورات خط فرمان، تنظیمات، پیام‌های خطا). نقشهٔ کامل کار در [`docs/zangar-guide.md`](docs/zangar-guide.md) است. کار مرحله‌به‌مرحله و با «داور» (judge) جلو می‌رود: هیچ کدی ترجمه نمی‌شود تا داوری ساخته شود که ثابت کند خروجی Rust با جنگو یکی است. وضعیت فعلی: **مرحلهٔ 0b، داور** — لایهٔ A برای قالب‌ها، utils، امضا (signing)، فیلدها و ویجت‌های فرم و validatorها ساخته و آزموده شده؛ روش داور تأیید شده و قفل نهایی منتظر تصمیم مالک است ([گزارش](migration/stage-0b/REPORT.md)).
 
 ## What "the same as Django" means here
 
@@ -24,7 +24,7 @@ third-party Python apps). Those need a Rust design, not a translation: see guide
 |---|---|---|
 | Setup | Repo, pinned Django reference, migration kit, skills, guard hooks | done |
 | 0 | Feasibility report and verdict (`migration/feasibility/`) | done — signed off 2026-12-19 |
-| 0b | Judge (golden corpus, differential HTTP, shared-DB) | Layer A for `template_tests` + `utils_tests` built and validated; awaiting sign-off ([report](migration/stage-0b/REPORT.md)) |
+| 0b | Judge (golden corpus, differential HTTP, shared-DB) | Layer A for templates, utils, signing, form fields/widgets and validators built and validated; method approved, seal pending ([report](migration/stage-0b/REPORT.md)) |
 | 1–2 | Manifest, rulebook, dependency map, shakedown | not started |
 | M1–M12 | Milestones from guide §6 | not started |
 
