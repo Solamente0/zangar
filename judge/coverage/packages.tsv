@@ -1,0 +1,216 @@
+package	methods	pure	template	http	db	internal	layer	secondary	status	layer_a_tests_run	layer_a_full_builtin	layer_a_full_fixture	layer_a_full_environment	layer_a_partial	note
+absolute_url_overrides	3	0	0	0	0	3	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+admin_autodiscover	1	1	0	0	0	0	A		planned	0	0	0	0	0	
+admin_changelist	103	10	0	8	57	28	C		planned	0	0	0	0	0	
+admin_checks	59	59	0	0	0	0	A		planned	0	0	0	0	0	
+admin_custom_urls	7	0	0	7	0	0	B		planned	0	0	0	0	0	
+admin_default_site	4	4	0	0	0	0	A		planned	0	0	0	0	0	
+admin_docs	59	22	0	33	4	0	B	A	planned	0	0	0	0	0	
+admin_filters	55	1	0	0	52	2	C		planned	0	0	0	0	0	
+admin_inlines	93	18	0	68	6	1	B		planned	0	0	0	0	0	
+admin_ordering	10	0	0	0	10	0	C		planned	0	0	0	0	0	
+admin_registration	19	16	0	0	0	3	A		planned	0	0	0	0	0	
+admin_scripts	223	174	0	0	27	22	A		planned	0	0	0	0	0	
+admin_utils	58	36	0	6	11	5	A		planned	0	0	0	0	0	
+admin_views	549	92	0	421	22	14	B		planned	0	0	0	0	0	
+admin_widgets	97	61	0	5	26	5	A	C	planned	0	0	0	0	0	
+aggregation	168	0	0	0	168	0	C		planned	0	0	0	0	0	
+aggregation_regress	88	0	0	0	86	2	C		planned	0	0	0	0	0	
+annotations	93	0	0	0	93	0	C		planned	0	0	0	0	0	
+app_loading	7	7	0	0	0	0	A		planned	0	0	0	0	0	
+apps	53	42	0	0	8	3	A		planned	0	0	0	0	0	
+asgi	40	11	0	0	0	29	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+async	67	7	0	11	47	2	C		planned	0	0	0	0	0	
+auth_tests	722	141	0	143	338	100	C		planned	0	0	0	0	0	
+backends	327	89	0	1	176	61	C	A	planned	0	0	0	0	0	
+base	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+bash_completion	7	0	0	0	0	7	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+basic	83	2	0	0	66	15	C		planned	0	0	0	0	0	
+builtin_server	5	0	0	0	1	4	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+bulk_create	60	0	0	0	49	11	C		planned	0	0	0	0	0	
+cache	219	154	0	0	18	47	A		planned	0	0	0	0	0	
+check_framework	211	188	0	0	6	17	A		planned	0	0	0	0	0	
+composite_pk	164	0	0	0	161	3	C		planned	0	0	0	0	0	
+conditional_processing	24	0	0	24	0	0	B		planned	0	0	0	0	0	
+constraints	102	11	0	0	87	4	C		planned	0	0	0	0	0	
+contenttypes_tests	74	15	0	7	45	7	C	A	planned	0	0	0	0	0	
+context_processors	9	0	0	9	0	0	B		planned	0	0	0	0	0	
+csrf_tests	79	11	0	1	0	67	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+custom_columns	14	0	0	0	14	0	C		planned	0	0	0	0	0	
+custom_lookups	35	13	0	0	21	1	C	A	planned	0	0	0	0	0	
+custom_managers	35	0	0	0	26	9	C		planned	0	0	0	0	0	
+custom_methods	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+custom_migration_operations	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+custom_pk	15	0	0	0	15	0	C		planned	0	0	0	0	0	
+datatypes	7	0	0	0	7	0	C		planned	0	0	0	0	0	
+dates	7	0	0	0	7	0	C		planned	0	0	0	0	0	
+datetimes	7	0	0	0	7	0	C		planned	0	0	0	0	0	
+db_functions	325	7	0	0	316	2	C		planned	0	0	0	0	0	
+db_typecasts	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+db_utils	6	5	0	0	1	0	A		planned	0	0	0	0	0	
+dbshell	27	23	0	0	0	4	A		planned	0	0	0	0	0	
+decorators	111	101	0	0	2	8	A		planned	0	0	0	0	0	
+defer	51	4	0	0	47	0	C		planned	0	0	0	0	0	
+defer_regress	20	0	0	0	20	0	C		planned	0	0	0	0	0	
+delete	64	0	0	0	64	0	C		planned	0	0	0	0	0	
+delete_regress	22	1	0	0	21	0	C		planned	0	0	0	0	0	
+deprecation	80	80	0	0	0	0	A		planned	0	0	0	0	0	
+dispatch	21	20	0	0	0	1	A		planned	0	0	0	0	0	
+distinct_on_fields	16	0	0	0	16	0	C		planned	0	0	0	0	0	
+empty	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+empty_models	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+expressions	217	33	0	0	177	7	C		planned	0	0	0	0	0	
+expressions_case	90	4	0	0	86	0	C		planned	0	0	0	0	0	
+expressions_window	75	8	0	0	66	1	C		planned	0	0	0	0	0	
+extra_regress	12	0	0	0	12	0	C		planned	0	0	0	0	0	
+field_deconstruction	38	38	0	0	0	0	A		planned	0	0	0	0	0	
+field_defaults	18	2	0	0	16	0	C		planned	0	0	0	0	0	
+field_subclassing	2	1	0	0	0	1	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+file_storage	110	57	0	0	45	8	A	C	planned	0	0	0	0	0	
+file_uploads	40	7	0	25	2	6	B		planned	0	0	0	0	0	
+files	46	0	0	0	42	4	C		planned	0	0	0	0	0	
+filtered_relation	64	0	0	0	63	1	C		planned	0	0	0	0	0	
+fixtures	49	0	0	0	26	23	C		planned	0	0	0	0	0	
+fixtures_model_package	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+fixtures_regress	61	0	0	0	61	0	C		planned	0	0	0	0	0	
+flatpages_tests	54	6	0	33	15	0	B	C	planned	0	0	0	0	0	
+force_insert_update	13	0	0	0	13	0	C		planned	0	0	0	0	0	
+foreign_object	75	2	0	0	69	4	C		planned	0	0	0	0	0	
+forms_tests	838	798	0	0	24	16	A		built (Layer A)	1064	210	0	13	155	
+from_db_value	6	0	0	0	6	0	C		planned	0	0	0	0	0	
+generic_inline_admin	23	8	0	8	0	7	A	B	planned	0	0	0	0	0	
+generic_relations	88	1	0	0	83	4	C		planned	0	0	0	0	0	
+generic_relations_regress	27	0	0	0	27	0	C		planned	0	0	0	0	0	
+generic_views	222	53	0	142	4	23	B	A	planned	0	0	0	0	0	
+get_earliest_or_latest	11	0	0	0	9	2	C		planned	0	0	0	0	0	
+get_object_or_404	4	0	0	0	4	0	C		planned	0	0	0	0	0	
+get_or_create	49	0	0	0	48	1	C		planned	0	0	0	0	0	
+gis_tests	666	322	0	5	281	58	waived		waived	0	0	0	0	0	contrib.gis waived for v1 (Stage 0 gate)
+handlers	40	12	0	27	0	1	B	A	planned	0	0	0	0	0	
+httpwrappers	87	76	0	0	11	0	A		planned	0	0	0	0	0	
+humanize_tests	15	15	0	0	0	0	A		planned	0	0	0	0	0	
+i18n	244	169	0	36	3	36	A		planned	0	0	0	0	0	
+import_error_package	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+indexes	31	0	0	0	25	6	C		planned	0	0	0	0	0	
+inline_formsets	15	0	0	0	15	0	C		planned	0	0	0	0	0	
+inspectdb	31	0	0	0	29	2	C		planned	0	0	0	0	0	
+introspection	24	0	0	0	24	0	C		planned	0	0	0	0	0	
+invalid_models_tests	336	160	0	0	149	27	A	C	planned	0	0	0	0	0	
+known_related_objects	20	0	0	0	20	0	C		planned	0	0	0	0	0	
+logging_tests	61	40	0	9	11	1	A		planned	0	0	0	0	0	
+lookup	150	3	0	0	141	6	C		planned	0	0	0	0	0	
+m2m_and_m2o	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+m2m_intermediary	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+m2m_multiple	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+m2m_recursive	12	0	0	0	12	0	C		planned	0	0	0	0	0	
+m2m_regress	10	0	0	0	9	1	C		planned	0	0	0	0	0	
+m2m_signals	16	0	0	0	1	15	D		planned	0	0	0	0	0	internal-bound majority (mock/private state)
+m2m_through	55	0	0	0	55	0	C		planned	0	0	0	0	0	
+m2m_through_regress	27	0	0	0	20	7	C		planned	0	0	0	0	0	
+m2o_recursive	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+mail	285	267	0	0	0	18	A		planned	0	0	0	0	0	
+managers_regress	14	2	0	0	8	4	C		planned	0	0	0	0	0	
+many_to_many	42	0	0	0	35	7	C		planned	0	0	0	0	0	
+many_to_one	51	0	0	0	45	6	C		planned	0	0	0	0	0	
+many_to_one_null	14	0	0	0	14	0	C		planned	0	0	0	0	0	
+max_lengths	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+messages_tests	62	37	0	8	6	11	A		planned	0	0	0	0	0	
+middleware	129	105	0	21	1	2	A		planned	0	0	0	0	0	
+middleware_exceptions	33	1	0	32	0	0	B		planned	0	0	0	0	0	
+migrate_signals	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+migration_test_data_persistence	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+migrations	827	247	0	0	475	105	C	A	planned	0	0	0	0	0	
+migrations2	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+model_enums	21	21	0	0	0	0	A		planned	0	0	0	0	0	
+model_fields	443	164	0	0	268	11	C	A	planned	0	0	0	0	0	
+model_forms	187	27	0	0	153	7	C		planned	0	0	0	0	0	
+model_formsets	85	0	0	0	82	3	C		planned	0	0	0	0	0	
+model_formsets_regress	22	0	0	0	22	0	C		planned	0	0	0	0	0	
+model_indexes	30	26	0	0	2	2	A		planned	0	0	0	0	0	
+model_inheritance	59	17	0	0	41	1	C	A	planned	0	0	0	0	0	
+model_inheritance_regress	32	0	0	0	30	2	C		planned	0	0	0	0	0	
+model_meta	36	23	0	0	0	13	A		planned	0	0	0	0	0	
+model_options	24	12	0	0	12	0	A	C	planned	0	0	0	0	0	
+model_package	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+model_regress	23	5	0	0	18	0	C	A	planned	0	0	0	0	0	
+model_utils	1	1	0	0	0	0	A		planned	0	0	0	0	0	
+modeladmin	195	6	0	2	184	3	C		planned	0	0	0	0	0	
+multiple_database	78	4	0	0	62	12	C		planned	0	0	0	0	0	
+mutually_referential	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+nested_foreign_keys	7	0	0	0	7	0	C		planned	0	0	0	0	0	
+no_models	1	1	0	0	0	0	A		planned	0	0	0	0	0	
+null_fk	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+null_fk_ordering	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+null_queries	4	0	0	0	4	0	C		planned	0	0	0	0	0	
+one_to_one	47	0	0	0	41	6	C		planned	0	0	0	0	0	
+or_lookups	11	0	0	0	11	0	C		planned	0	0	0	0	0	
+order_with_respect_to	16	8	0	0	1	7	A		planned	0	0	0	0	0	
+ordering	43	8	0	0	35	0	C		planned	0	0	0	0	0	
+pagination	46	29	0	0	13	4	A	C	planned	0	0	0	0	0	
+postgres_tests	605	174	0	0	419	12	C	A	planned	0	0	0	0	0	
+prefetch_related	135	0	0	0	126	9	C		planned	0	0	0	0	0	
+project_template	2	1	0	1	0	0	A	B	planned	0	0	0	0	0	
+properties	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+proxy_model_inheritance	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+proxy_models	30	0	0	1	27	2	C		planned	0	0	0	0	0	
+queries	507	57	0	0	437	13	C		planned	0	0	0	0	0	
+queryset_pickle	43	0	0	0	38	5	C		planned	0	0	0	0	0	
+raw_query	34	0	0	0	34	0	C		planned	0	0	0	0	0	
+redirects_tests	10	0	0	8	2	0	B	C	planned	0	0	0	0	0	
+requests_tests	124	75	0	1	23	25	A		planned	0	0	0	0	0	
+requirements	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+reserved_names	5	0	0	0	5	0	C		planned	0	0	0	0	0	
+resolve_url	15	15	0	0	0	0	A		planned	0	0	0	0	0	
+responses	56	54	0	0	0	2	A		planned	0	0	0	0	0	
+reverse_lookup	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+save_delete_hooks	1	0	0	0	1	0	C		planned	0	0	0	0	0	
+schema	227	0	0	0	192	35	C		planned	0	0	0	0	0	
+select_for_update	38	0	0	0	37	1	C		planned	0	0	0	0	0	
+select_related	25	6	0	0	16	3	C	A	planned	0	0	0	0	0	
+select_related_onetoone	22	2	0	0	20	0	C		planned	0	0	0	0	0	
+select_related_regress	9	0	0	0	9	0	C		planned	0	0	0	0	0	
+serializers	72	38	0	0	25	9	A	C	planned	0	0	0	0	0	
+servers	30	7	0	0	19	4	C	A	planned	0	0	0	0	0	
+sessions_tests	127	89	0	0	21	17	A		planned	0	0	0	0	0	
+settings_tests	57	38	0	0	16	3	A	C	planned	0	0	0	0	0	
+shell	28	17	0	0	0	11	A		planned	0	0	0	0	0	
+shortcuts	9	4	0	5	0	0	B	A	planned	0	0	0	0	0	
+signals	34	23	0	0	8	3	A	C	planned	0	0	0	0	0	
+signed_cookies_tests	12	9	0	0	0	3	A		planned	0	0	0	0	0	
+signing	20	20	0	0	0	0	A		built (Layer A)	20	12	0	1	4	
+sitemaps_tests	51	0	0	44	7	0	B		planned	0	0	0	0	0	
+sites_framework	5	2	0	0	3	0	C	A	planned	0	0	0	0	0	
+sites_tests	28	4	0	0	24	0	C		planned	0	0	0	0	0	
+sphinx	18	18	0	0	0	0	A		planned	0	0	0	0	0	
+staticfiles_tests	164	145	0	1	2	16	A		planned	0	0	0	0	0	
+str	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+string_lookup	4	0	0	0	4	0	C		planned	0	0	0	0	0	
+swappable_models	2	0	0	0	2	0	C		planned	0	0	0	0	0	
+syndication_tests	36	0	0	30	6	0	B		planned	0	0	0	0	0	
+tasks	85	77	0	0	2	6	A		planned	0	0	0	0	0	
+template_backends	31	28	0	1	1	1	A		planned	0	0	0	0	0	
+template_loader	22	21	0	1	0	0	A		planned	0	0	0	0	0	
+template_tests	1533	481	966	3	24	59	A		built (Layer A)	1563	641	144	124	96	
+templates	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
+test_client	119	14	0	99	4	2	B		planned	0	0	0	0	0	
+test_client_regress	109	11	0	94	2	2	B		planned	0	0	0	0	0	
+test_exceptions	5	0	0	0	4	1	C		planned	0	0	0	0	0	
+test_runner	182	97	0	0	31	54	A		planned	0	0	0	0	0	
+test_runner_apps	31	10	0	0	21	0	C	A	planned	0	0	0	0	0	
+test_utils	213	138	0	7	44	24	A	C	planned	0	0	0	0	0	
+timezones	86	19	0	6	61	0	C	A	planned	0	0	0	0	0	
+transaction_hooks	23	0	0	0	23	0	C		planned	0	0	0	0	0	
+transactions	41	6	0	0	35	0	C		planned	0	0	0	0	0	
+unmanaged_models	3	0	0	0	3	0	C		planned	0	0	0	0	0	
+update	34	0	0	0	34	0	C		planned	0	0	0	0	0	
+update_only_fields	20	0	0	0	20	0	C		planned	0	0	0	0	0	
+urlpatterns	45	45	0	0	0	0	A		planned	0	0	0	0	0	
+urlpatterns_reverse	116	96	0	14	1	5	A		planned	0	0	0	0	0	
+user_commands	54	45	0	0	0	9	A		planned	0	0	0	0	0	
+utils_tests	641	344	0	0	209	88	A	C	built (Layer A)	699	195	0	1	64	
+validation	63	5	0	0	41	17	C		planned	0	0	0	0	0	
+validators	15	6	0	0	8	1	C	A	built (Layer A)	15	1	0	0	1	
+version	5	5	0	0	0	0	A		planned	0	0	0	0	0	
+view_tests	185	69	0	89	7	20	B	A	planned	0	0	0	0	0	
+wsgi	7	4	0	0	0	3	A		planned	0	0	0	0	0	
+xor_lookups	7	0	0	0	7	0	C		planned	0	0	0	0	0	

@@ -1,0 +1,380 @@
+test	kind	reason
+None	call	recorded-outside-a-test
+forms_tests.field_tests.test_charfield.CharFieldTest.test_clean_non_string	method	input: forms_tests.field_tests.test_charfield.CharFieldTest.test_clean_non_string.<locals>.StringWrapper
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable	method	input: function ChoiceFieldTest.test_choicefield_callable.<locals>.choices
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_grouped_mapping	method	input: function ChoiceFieldTest.test_choicefield_callable_grouped_mapping.<locals>.choices
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_mapping	method	input: function ChoiceFieldTest.test_choicefield_callable_mapping.<locals>.choices
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_enumeration	method	input: class forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_enumeration.<locals>.FirstNames
+forms_tests.field_tests.test_combofield.ComboFieldTest.test_combofield_1	method	input: django.forms.fields.CharField (state changed after construction)
+forms_tests.field_tests.test_combofield.ComboFieldTest.test_combofield_2	method	input: django.forms.fields.CharField (state changed after construction)
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_1	method	input: django.core.files.uploadedfile.SimpleUploadedFile
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_2	method	input: django.core.files.uploadedfile.SimpleUploadedFile
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_3	method	input: django.core.files.uploadedfile.SimpleUploadedFile
+forms_tests.field_tests.test_filefield.MultipleFileFieldTest.test_file_multiple	method	input: receiver forms_tests.field_tests.test_filefield.MultipleFileField: not a recorded Django class
+forms_tests.field_tests.test_filefield.MultipleFileFieldTest.test_file_multiple_empty	method	input: receiver forms_tests.field_tests.test_filefield.MultipleFileField: not a recorded Django class
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_converted_value	method	input: django.forms.fields.JSONString (no constructor arguments recorded)
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_converted_value	method	result: django.forms.fields.JSONString (no constructor arguments recorded)
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_custom_encoder_decoder	method	input: class forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_custom_encoder_decoder.<locals>.CustomDecoder
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_bad_choice	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_clean	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_disabled_has_changed	method	input: django.forms.fields.CharField (state changed after construction)
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_first_widget	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_last_widget	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_no_initial	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_same	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_no_value	method	input: receiver forms_tests.field_tests.test_multivaluefield.ComplexField: not a recorded Django class
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_change_regex_after_init	method	input: django.forms.fields.RegexField (state changed after construction)
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_special_coerce	method	input: function TypedChoiceFieldTest.test_typedchoicefield_special_coerce.<locals>.coerce_func
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_special_coerce	method	input: function TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_special_coerce.<locals>.coerce_func
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_custom_validator_longer_max_length	method	input: receiver forms_tests.field_tests.test_urlfield.URLFieldTest.test_custom_validator_longer_max_length.<locals>.CustomURLField: not a recorded Django class
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_filefield	method	input: django.core.files.uploadedfile.SimpleUploadedFile
+forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield	method	input: receiver django.forms.models.ModelChoiceField: not a recorded Django class
+forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield_value_placeholder	method	input: receiver django.forms.models.ModelChoiceField: not a recorded Django class
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields	method	input: receiver forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields.<locals>.PhoneField: not a recorded Django class
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_localized_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_localized_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_localized_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_localized_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_localized_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_localized_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField_with_inputformat	method	input: django.forms.widgets.DateInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField_with_inputformat	method	input: django.forms.widgets.DateTimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField_with_inputformat	method	input: django.forms.widgets.TimeInput (state changed after construction)
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class	call	input: class forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class.<locals>.SimpleJS
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_exception	method	input: function CheckboxInputTest.test_render_check_exception.<locals>.<lambda>
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_test	method	input: function CheckboxInputTest.test_render_check_test.<locals>.<lambda>
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_label	method	input: django.forms.widgets.CheckboxSelectMultiple (state changed after construction)
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false_only_if_not_required	method	input: django.forms.widgets.ClearableFileInput (state changed after construction)
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders	method	input: forms_tests.widget_tests.test_clearablefileinput.FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders_only_if_not_required	method	input: django.forms.widgets.ClearableFileInput (state changed after construction)
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_does_not_mask_exceptions	method	input: forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_does_not_mask_exceptions.<locals>.FailingURLFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_escaped	method	input: forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_escaped.<locals>.StrangeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_as_subwidget	method	input: forms_tests.widget_tests.test_clearablefileinput.FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_checked	method	input: django.forms.widgets.ClearableFileInput (state changed after construction)
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_disabled	method	input: forms_tests.widget_tests.test_clearablefileinput.FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_return_false_if_url_does_not_exists	method	input: forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_return_false_if_url_does_not_exists.<locals>.NoURLFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_url_as_property	method	input: forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_url_as_property.<locals>.URLFieldFile
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_from_datadict_multiple	method	input: django.core.files.uploadedfile.SimpleUploadedFile
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_from_datadict_multiple	method	input: receiver forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_from_datadict_multiple.<locals>.MultipleFileInput: not a recorded Django class
+forms_tests.widget_tests.test_input.InputTests.test_attrs_with_type	method	input: django.forms.widgets.Input (state changed after construction)
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_constructor_attrs	method	input: receiver forms_tests.widget_tests.test_multiwidget.MyMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_constructor_attrs_with_type	method	input: receiver forms_tests.widget_tests.test_multiwidget.MyMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_nested_multiwidget	method	input: receiver forms_tests.widget_tests.test_multiwidget.ComplexMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_no_whitespace_between_widgets	method	input: receiver forms_tests.widget_tests.test_multiwidget.MyMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_text_inputs	method	input: receiver forms_tests.widget_tests.test_multiwidget.MyMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_omitted_from_data	method	input: receiver forms_tests.widget_tests.test_multiwidget.MyMultiWidget: not a recorded Django class
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_constructor_generator	method	input: builtins.generator
+forms_tests.widget_tests.test_select.SelectTest.test_choices_constructor_generator	method	input: builtins.generator
+forms_tests.widget_tests.test_textarea.TextareaTest.test_render_required	method	input: django.forms.widgets.Textarea (state changed after construction)
+forms_tests.widget_tests.test_widget.WidgetTests.test_format_value	method	input: django.db.models.expressions.DatabaseDefault
+signing.tests.TestSigner.test_decode_detects_tampering	call	hidden-state: reads-clock
+signing.tests.TestSigner.test_decode_detects_tampering	call	input-varies-between-runs
+signing.tests.TestSigner.test_dumps_loads	call	hidden-state: reads-clock
+signing.tests.TestSigner.test_dumps_loads	call	input-varies-between-runs
+signing.tests.TestSigner.test_sign_unsign_non_string	method	input-varies-between-runs
+template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter01	template	input: template_tests.utils.UnsafeClass
+template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter02	template	input: template_tests.utils.UnsafeClass
+template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter03	template	input: template_tests.utils.SafeClass
+template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter04	template	input: template_tests.utils.SafeClass
+template_tests.filter_tests.test_date.DateTests.test_date01	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date02	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date02_l10n	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date03	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date04	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date05	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date06	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date07	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date08	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date09	call	input-varies-between-runs
+template_tests.filter_tests.test_date.DateTests.test_date_lazy	call	input-varies-between-runs
+template_tests.filter_tests.test_escape.EscapeTests.test_escape_lazy_string	call	input: function EscapeTests.test_escape_lazy_string.<locals>.<lambda>
+template_tests.filter_tests.test_escapejs.FunctionTests.test_lazy_string	call	input: function FunctionTests.test_lazy_string.<locals>.<lambda>
+template_tests.filter_tests.test_filesizeformat.FunctionTests.test_formats	call	input: builtins.complex
+template_tests.filter_tests.test_filesizeformat.FunctionTests.test_localized_formats	call	input: builtins.complex
+template_tests.filter_tests.test_floatformat.FunctionTests.test_float_dunder_method	call	input: template_tests.filter_tests.test_floatformat.FunctionTests.test_float_dunder_method.<locals>.FloatWrapper
+template_tests.filter_tests.test_floatformat.FunctionTests.test_invalid_inputs	call	input: builtins.object
+template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg	call	input: builtins.object
+template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg_autoescape_off	call	input: builtins.object
+template_tests.filter_tests.test_linebreaks.FunctionTests.test_lazy_string_input	call	input: function FunctionTests.test_lazy_string_input.<locals>.<lambda>
+template_tests.filter_tests.test_pluralize.FunctionTests.test_no_len_type	call	input: builtins.object
+template_tests.filter_tests.test_random.RandomTests.test_empty_list	template	hidden-state: reads-randomness
+template_tests.filter_tests.test_random.RandomTests.test_random01	template	hidden-state: reads-randomness
+template_tests.filter_tests.test_random.RandomTests.test_random02	template	hidden-state: reads-randomness
+template_tests.filter_tests.test_slice.FunctionTests.test_fail_silently	call	input: builtins.object
+template_tests.filter_tests.test_slugify.FunctionTests.test_slugify_lazy_string	call	input: function FunctionTests.test_slugify_lazy_string.<locals>.<lambda>
+template_tests.filter_tests.test_stringformat.FunctionTests.test_invalid	call	input: builtins.object
+template_tests.filter_tests.test_time.TimeTests.test_time00	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time00_l10n	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time01	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time01	template	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time02	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time02	template	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time03	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time04	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time05	call	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time05	template	input-varies-between-runs
+template_tests.filter_tests.test_time.TimeTests.test_time06	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.FunctionTests.test_since_now	call	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince04	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince04	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince05	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince05	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince06	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince06	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince08	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince08	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince10	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince10	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince15	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince15	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince16	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince16	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince20	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.FunctionTests.test_until_now	call	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil04	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil04	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil05	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil05	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil07	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil07	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	template	hidden-state: reads-clock
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14	template	input-varies-between-runs
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested_generators	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_non_iterable_list_subclass	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_non_iterable_list_subclass.<locals>.NonIterableList
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem.<locals>.ULItem
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off.<locals>.ULItem
+template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_calls	call	hidden-state: mocked
+template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_words	call	hidden-state: mocked
+template_tests.filter_tests.test_urlize.FunctionTests.test_lazystring	call	input: function FunctionTests.test_lazystring.<locals>.<lambda>
+template_tests.syntax_tests.test_autoescape.AutoescapeTagTests.test_autoescape_tag09	template	input: template_tests.utils.UnsafeClass
+template_tests.syntax_tests.test_autoescape.AutoescapeTagTests.test_autoescape_tag10	template	input: template_tests.utils.SafeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_property_if_getitem_is_defined_in_metaclass	template	input: class template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_property_if_getitem_is_defined_in_metaclass.<locals>.Meals
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax09	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax10	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax11	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax28	template	input: template_tests.utils.SilentGetItemClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax29	template	input: template_tests.utils.SilentAttrClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax37	template	input: function BasicSyntaxTests.test_basic_syntax37.<locals>.<lambda>
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax38	template	input: function BasicSyntaxTests.test_basic_syntax38.<locals>.<lambda>
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_subscriptable_class	template	input: class template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_subscriptable_class.<locals>.MyClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_subscriptable_class	template	input: function BasicSyntaxTests.test_subscriptable_class.<locals>.<lambda>
+template_tests.syntax_tests.test_basic.DeprecatedTests.test_double_dot_lookup	template	input: django.template.context.Context
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache03	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache04	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache05	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache06	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache07	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache08	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache16	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache17	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache18	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_none_timeout	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_none_timeout	template	irreproducible-on-reference
+template_tests.syntax_tests.test_debug.DebugTests.test_modules	template	irreproducible-on-reference
+template_tests.syntax_tests.test_debug.DebugTests.test_non_ascii	template	input: django.contrib.auth.models.Group
+template_tests.syntax_tests.test_debug.DebugTests.test_plain	template	irreproducible-on-reference
+template_tests.syntax_tests.test_debug.DebugTests.test_script	template	irreproducible-on-reference
+template_tests.syntax_tests.test_extends.InheritanceTests.test_inheritance24	template	input: django.template.base.Template
+template_tests.syntax_tests.test_extends.InheritanceTests.test_inheritance25	template	input: django.template.base.Template
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax13	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax14	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax18	template	input: template_tests.utils.UTF8Class
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax21	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax22	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax23	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax24	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax25	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_type_error_attribute	template	input: template_tests.utils.SomeClass
+template_tests.syntax_tests.test_if.IfTagTests.test_if_tag_shortcircuit01	template	input: template_tests.utils.TestObj
+template_tests.syntax_tests.test_if.IfTagTests.test_if_tag_shortcircuit02	template	input: template_tests.utils.TestObj
+template_tests.syntax_tests.test_include.IncludeTests.test_include_cache	template	input: builtins.range
+template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_multiple_paragraphs	template	hidden-state: reads-randomness
+template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_random	template	hidden-state: reads-randomness
+template_tests.syntax_tests.test_now.NowTagTests.test_now01	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now02	call	input-varies-between-runs
+template_tests.syntax_tests.test_now.NowTagTests.test_now02	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now03	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now04	call	input-varies-between-runs
+template_tests.syntax_tests.test_now.NowTagTests.test_now04	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now05	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now06	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now07	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add_dict	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add_list	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_empty_get_params	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_empty_params	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_lists_with_replacement	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple_lists	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_non_empty_get_params	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_non_mapping_args	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_all_params	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_from_dict	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_nonexistent	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict_many	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_replace	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_request_get_ignored	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_variable	template	input: django.template.context.RequestContext
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict	template	input: django.core.handlers.wsgi.WSGIRequest
+utils_tests.test_crypto.TestUtilsCryptoMisc.test_salted_hmac	call	result: hmac.HMAC
+utils_tests.test_crypto.TestUtilsCryptoMisc.test_salted_hmac_default_algorithm_deprecation	call	result: hmac.HMAC
+utils_tests.test_crypto.TestUtilsCryptoPBKDF2.test_public_vectors	call	input: builtins.builtin_function_or_method
+utils_tests.test_crypto.TestUtilsCryptoPBKDF2.test_regression_vectors	call	input: builtins.builtin_function_or_method
+utils_tests.test_dateformat.DateFormatTests.test_e_format_with_time_zone_with_unimplemented_tzname	call	input: tzinfo utils_tests.test_dateformat.DateFormatTests.test_e_format_with_time_zone_with_unimplemented_tzname.<locals>.NoNameTZ
+utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_exception	call	input: builtins.ValueError
+utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_memory_view	call	input: builtins.memoryview
+utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_strings_only	call	input-varies-between-runs
+utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception	call	input: utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception.<locals>.MyString
+utils_tests.test_encoding.TestEncodingUtils.test_force_str_lazy	call	input: django.utils.functional.SimpleLazyObject
+utils_tests.test_encoding.TestEncodingUtils.test_get_default_encoding	call	hidden-state: mocked
+utils_tests.test_encoding.TestEncodingUtils.test_repercent_broken_unicode_small_fragments	call	hidden-state: mocked
+utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	call	input: utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes.<locals>.Test
+utils_tests.test_encoding.TestEncodingUtils.test_smart_str	call	input: utils_tests.test_encoding.TestEncodingUtils.test_smart_str.<locals>.Test
+utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_filepath_to_uri	call	input: pathlib._local.PosixPath
+utils_tests.test_hashable.TestHashable.test_unhashable	call	input: utils_tests.test_hashable.TestHashable.test_unhashable.<locals>.Unhashable
+utils_tests.test_html.TestUtilsHtml.test_escape	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_html.TestUtilsHtml.test_escapejs	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_html.TestUtilsHtml.test_html_safe	call	input: class utils_tests.test_html.TestUtilsHtml.test_html_safe.<locals>.HtmlClass
+utils_tests.test_html.TestUtilsHtml.test_html_safe_defines_html_error	call	input: class utils_tests.test_html.TestUtilsHtml.test_html_safe_defines_html_error.<locals>.HtmlClass
+utils_tests.test_html.TestUtilsHtml.test_html_safe_doesnt_define_str	call	input: class utils_tests.test_html.TestUtilsHtml.test_html_safe_doesnt_define_str.<locals>.HtmlClass
+utils_tests.test_html.TestUtilsHtml.test_html_safe_subclass	call	input: class utils_tests.test_html.TestUtilsHtml.test_html_safe_subclass.<locals>.Subclass
+utils_tests.test_html.TestUtilsHtml.test_json_script_custom_encoder	call	input: class utils_tests.test_html.TestUtilsHtml.test_json_script_custom_encoder.<locals>.CustomDjangoJSONEncoder
+utils_tests.test_html.TestUtilsHtml.test_linebreaks	call	result: function linebreaks
+utils_tests.test_html.TestUtilsHtml.test_strip_spaces_between_tags	call	result: function strip_spaces_between_tags
+utils_tests.test_html.TestUtilsHtml.test_strip_tags	call	result: function strip_tags
+utils_tests.test_html.TestUtilsHtml.test_urlize	call	result: function urlize
+utils_tests.test_http.HttpDateProcessingTests.test_parsing_rfc850	call	hidden-state: mocked
+utils_tests.test_http.HttpDateProcessingTests.test_parsing_year_less_than_70	call	hidden-state: reads-clock
+utils_tests.test_http.URLEncodeTests.test_custom_iterable_not_doseq	call	input: utils_tests.test_http.URLEncodeTests.test_custom_iterable_not_doseq.<locals>.IterableWithStr
+utils_tests.test_http.URLEncodeTests.test_generator	call	input: builtins.range
+utils_tests.test_http.URLEncodeTests.test_none_in_generator	call	input: builtins.generator
+utils_tests.test_ipv6.TestUtilsIPv6.test_validates_correct_with_ipv6_instance	call	input: ipaddress.IPv6Address
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_large_number_of_words	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_words_in_string	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_more_words_than_common	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_not_common_words	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraph	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraphs_not_common	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_ending	call	hidden-state: mocked,reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_starts_with_capital	call	hidden-state: reads-randomness
+utils_tests.test_numberformat.TestNumberFormat.test_decimal_subclass	call	input: utils_tests.test_numberformat.TestNumberFormat.test_decimal_subclass.<locals>.EuroDecimal
+utils_tests.test_safestring.SafeStringTest.test_add_lazy_safe_text_and_safe_text	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_as_decorator	call	input: function SafeStringTest.test_mark_safe_as_decorator.<locals>.clean_string_provider
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_decorator_does_not_affect_dunder_html	call	input: class utils_tests.test_safestring.SafeStringTest.test_mark_safe_decorator_does_not_affect_dunder_html.<locals>.SafeStringContainer
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_decorator_does_not_affect_promises	call	input: function SafeStringTest.test_mark_safe_decorator_does_not_affect_promises.<locals>.html_str
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_i18n	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_result_implements_dunder_html	call	result: lazy object of [<class 'django.utils.safestring.SafeString'>]
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_html	call	input: utils_tests.test_safestring.customescape
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_str	call	input: utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_str.<locals>.Obj
+utils_tests.test_text.TestUtilsText.test_compress_sequence	call	input: builtins.generator
+utils_tests.test_text.TestUtilsText.test_format_lazy	call	result: lazy text raises KeyError
+utils_tests.test_text.TestUtilsText.test_get_valid_filename	call	result: function get_valid_filename
+utils_tests.test_text.TestUtilsText.test_normalize_newlines	call	result: function normalize_newlines
+utils_tests.test_text.TestUtilsText.test_unescape_string_literal	call	result: function unescape_string_literal
+utils_tests.test_text.TestUtilsText.test_wrap	call	result: function wrap
+utils_tests.test_timesince.TZAwareTimesinceTests.test_both_date_objects	call	input-varies-between-runs
+utils_tests.test_timesince.TZAwareTimesinceTests.test_date_objects	call	hidden-state: reads-clock
+utils_tests.test_timesince.TZAwareTimesinceTests.test_different_timezones	call	hidden-state: reads-clock
+utils_tests.test_timesince.TZAwareTimesinceTests.test_different_timezones	call	input-varies-between-runs
+utils_tests.test_timesince.TZAwareTimesinceTests.test_less_than_a_day_with_zoneinfo	call	hidden-state: reads-clock
+utils_tests.test_timesince.TZAwareTimesinceTests.test_naive_datetime_with_tzinfo_attribute	call	input: tzinfo utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute.<locals>.naive
+utils_tests.test_timesince.TZAwareTimesinceTests.test_second_before_equal_first_humanize_time_strings	call	input: lazy object of [{'context': 'naturaltime-future', 'singular': '%(num)d minute', 'plural': '%(num)d minutes'}]
+utils_tests.test_timesince.TimesinceTests.test_both_date_objects	call	input-varies-between-runs
+utils_tests.test_timesince.TimesinceTests.test_date_objects	call	hidden-state: reads-clock
+utils_tests.test_timesince.TimesinceTests.test_different_timezones	call	hidden-state: reads-clock
+utils_tests.test_timesince.TimesinceTests.test_different_timezones	call	input-varies-between-runs
+utils_tests.test_timesince.TimesinceTests.test_less_than_a_day_with_zoneinfo	call	hidden-state: reads-clock
+utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute	call	input: tzinfo utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute.<locals>.naive
+utils_tests.test_timesince.TimesinceTests.test_second_before_equal_first_humanize_time_strings	call	input: lazy object of [{'context': 'naturaltime-future', 'singular': '%(num)d minute', 'plural': '%(num)d minutes'}]
+utils_tests.test_timezone.TimezoneTests.test_localdate	call	hidden-state: mocked
+utils_tests.test_timezone.TimezoneTests.test_now	call	hidden-state: reads-clock
+utils_tests.test_timezone.TimezoneTests.test_now	call	input-varies-between-runs
+validators.tests.TestValidators.test_validators	call	input: ipaddress.IPv4Address
+validators.tests.TestValidators.test_validators	call	input: ipaddress.IPv6Address
+validators.tests.TestValidators.test_validators	method	input-varies-between-runs
+validators.tests.TestValidators.test_validators	method	input: django.core.files.base.ContentFile
+validators.tests.TestValidators.test_validators	method	input: function <lambda>
+validators.tests.TestValidators.test_validators	method	input: re.RegexFlag
