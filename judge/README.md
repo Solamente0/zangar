@@ -24,8 +24,10 @@ Golden cases are recorded, not hand-written and not parsed from test source:
    Each record carries the ambient state the answer depends on: active language, current
    time zone, process `TZ`, settings overridden at that moment. Warnings raised during the
    call are part of the answer. A profiling probe marks calls that read the clock, use
-   randomness or touch a mock; those are dropped (their answer is not a function of the
-   recorded inputs). Calls made from inside fixture tag libraries are not test calls.
+   randomness or touch a mock, and a counter drops calls made while a `patch(new=...)` or
+   `patch.dict` is in force (those run no mock code during the call); the test framework's
+   own database-connection patch is exempt. Such calls are dropped (their answer is not a
+   function of the recorded inputs). Calls made from inside fixture tag libraries are not test calls.
    `extract/check_outcomes.py` proves every test has the same outcome with and without the
    recorders (`reports/recorder-outcomes.md`: 2262 tests, 0 differences; the 1 failure is
    inherited: a permissions test that cannot fail as root).
@@ -36,12 +38,21 @@ Golden cases are recorded, not hand-written and not parsed from test source:
    listed with its reason in `goldens/not-emitted.tsv`.
 3. Template cases that `@setup` renders twice with one engine (cached loader cold, then warm)
    carry `"repeat": 2`: the driver renders twice with the same engine and answers both.
-4. Two builds from different recording runs are byte-identical (checked at Stage 0b).
+4. Two builds from different recording runs are byte-identical (checked at Stage 0b, for
+   rebuilds on the same day).
+5. Tier of a case: `builtin`; `fixture-library` if its engine registers a test-suite tag
+   library (Engine() imports every registered library, loaded or not) or uses fixture
+   builtins; `environment` for template files, context processors, shipped libraries,
+   environment tags (`url`, `now`, `csrf_token`, `static`) or a non-English locale.
 
 **Coverage of an upstream test** (`reports/layer-a-tests.tsv`): `full-<tier>` only if every
 record it made became a golden *and* `extract/scan_tests.py` finds nothing in its source that
-the seams cannot see (mocks, logging, other render paths, any unrecorded call); otherwise
-`partial`, with the scanner's reasons. The scanner is conservative: it under-claims.
+the seams cannot see (mocks, logging, other render paths, any unrecorded call, and
+`operator`: an operator, comparison or `str`/`type`/`isinstance`/`len`-style builtin applied
+to a recorded result, since a golden pins a value, not how the object behaves under that
+operation); otherwise `partial`, with the scanner's reasons. The scanner is meant to
+under-claim; known holes: value methods (`.split()`, `.astimezone()` ...) are allowed on any
+receiver, and the `operator` check does not follow a result passed into a helper method.
 
 ## Driver protocol
 

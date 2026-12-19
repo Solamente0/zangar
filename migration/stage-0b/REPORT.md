@@ -133,13 +133,15 @@ read-only, reading the code and goldens rather than my conclusions.
 | 9 | Python object protocol not visible, e.g. `str(mark_safe(x))` keeps its type (`test_mark_safe_str`) | **Fixed in the resample.** Such tests are now partial (`operator`); the behavior itself is still not a golden |
 | 10 | Template output type (SafeString vs str), exception args/cause, execution time not compared | **Open (accepted).** Listed in `judge/README.md` as known limits |
 | 11 | "Builtin" cases depend on `environment.json` settings and the `en` locale formats | **Accepted.** The Zangar driver must load `environment.json`; locale data is part of the port |
-| 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Accepted.** Zangar must reproduce that wording where Django passes it through; goldens are tied to CPython 3.13 |
+| 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Open, decide before sealing** (see the resample): keep exact match, or compare type only for interpreter-origin messages |
 
 **Resample after the fixes.** One fresh read-only reviewer checked 25 "full-builtin" tests
 not reviewed before (15 template, 10 utils, seeded random draw), and four suspected gaps.
 
-- **24 of 25 true, 1 over-claimed** (`test_make_aware_zoneinfo_non_existent`: it asserts UTC
-  offsets, which the encoding did not keep). Before the fixes it was 26 of 72.
+- Reviewer verdict: **fail**. **1 of 25 over-claimed** (`test_make_aware_zoneinfo_non_existent`:
+  it asserts UTC offsets, which the encoding did not keep); before the fixes, 26 of 72 were
+  over-claimed. The sample was drawn from the old set of 951; the new set of 841 and this
+  round's fixes have not been reviewed.
 - Confirmed and **fixed**:
   - aware `$datetime`/`$time` now carry `offset` (`utcoffset()`), so zone gaps and folds must
     resolve as Python's zoneinfo does;
@@ -151,6 +153,13 @@ not reviewed before (15 template, 10 utils, seeded random draw), and four suspec
     the test framework's own database-connection patch is exempt;
   - engines that register a test-suite tag library are tier fixture-library (96 tests moved);
   - `"...".format()`/`"".join()` no longer count as recorded calls.
+- Reviewer-rated **major, open, to be decided before sealing**: goldens pin error text written
+  by the CPython interpreter (e.g. `base36_to_int(3.141)` → "object of type 'float' has no
+  len()"), which the Django test itself does not check. Options: keep exact match (the port
+  copies CPython's wording), or compare only the exception type for interpreter-origin
+  messages.
+- Confirmed, **accepted as latent**: value methods are allowed on any receiver (no harmful
+  case found); the `operator` check does not follow a result passed into a helper method.
 - Confirmed, **accepted as latent**: the clock probe does not see `time.localtime`/`gmtime`/
   `strftime`/`monotonic`/`perf_counter`. No recorded module calls them without arguments, and
   the date-rollover replay passes.
@@ -170,8 +179,9 @@ not reviewed before (15 template, 10 utils, seeded random draw), and four suspec
 
 ## Decisions for the owner
 
-1. **Is the judge real?** Sign-off means committing an empty `judge/SEALED`. After that,
-   agents can no longer edit `judge/`.
+1. **Is the judge's method real?** Proposed: approve the method now, and seal (commit an
+   empty `judge/SEALED`, after which agents can no longer edit `judge/`) only after the forms
+   and signing extractors exist. Before sealing: decide finding 12 (interpreter error text).
 2. **Next:** either extend Layer A (forms, URLs, signing, hashers, checks) before Step 1, or
    start Step 1 for M1/M3 scope with this judge and extend in parallel.
    **Recommended: extend Layer A to forms and signing first.** Both are cheap with the same
