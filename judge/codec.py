@@ -14,7 +14,10 @@ import datetime
 import decimal
 import json
 import importlib
+import ast
+import functools
 import math
+import os
 import re
 import uuid
 from collections import OrderedDict
@@ -171,11 +174,84 @@ def mutations(inp, args, kwargs, sub=lambda v: v):
     return out or None
 
 
+TESTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "django", "tests")
+
+
+@functools.lru_cache(maxsize=None)
+def _statement_lines(filename):
+    """{line: is a raise/assert statement} for every line a statement of the file covers."""
+    try:
+        with open(filename, encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+    except Exception:
+        return None
+    lines = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.stmt):
+            continue
+        bodies = [b for f in ("body", "orelse", "finalbody", "handlers", "cases") for b in getattr(node, f, None) or []]
+        if bodies:  # compound statement: only its header (if/while test, with items, decorators...)
+            first = min(getattr(b, "lineno", node.lineno) for b in bodies)
+            start = min([node.lineno] + [d.lineno for d in getattr(node, "decorator_list", [])])
+            end = max(start, first - 1) if first > node.lineno else node.lineno
+        else:
+            start, end = node.lineno, node.end_lineno or node.lineno
+        for n in range(start, end + 1):
+            if n not in lines or not bodies:
+                lines[n] = isinstance(node, (ast.Raise, ast.Assert))
+    return lines
+
+
+def message_origin(e):
+    """'interpreter' when the exception's text was written by Python itself, not by Django or
+    the test: the innermost traceback frame is outside Django and the tests (stdlib code, or a
+    C builtin called from there), or it is Django/test code whose statement at that line is not
+    a raise/assert (the error came out of a builtin it called: len(), int(), a dict lookup...).
+    Messages Django builds from such text in its own raise statement stay Django-written."""
+    import django
+
+    tb = e.__traceback__
+    if tb is None:
+        return None
+    while tb.tb_next is not None:
+        tb = tb.tb_next
+    filename = os.path.realpath(tb.tb_frame.f_code.co_filename)
+    own = (os.path.dirname(os.path.realpath(django.__file__)) + os.sep, os.path.realpath(TESTS_DIR) + os.sep)
+    if not filename.startswith(own):
+        return "interpreter"
+    lines = _statement_lines(filename)
+    if lines is None or lines.get(tb.tb_lineno, True):
+        return None
+    return "interpreter"
+
+
+def comparable(expected, got):
+    """(expected, got) as the judge compares them: where the expected answer holds an error
+    record marked origin "interpreter", drop its message from both sides (and the marker from
+    the answer), so only the error type (and ValidationError details) must match."""
+    if isinstance(expected, dict) and isinstance(got, dict):
+        if expected.get("origin") == "interpreter" and "type" in expected:
+            strip = lambda r: {k: v for k, v in r.items() if k not in ("message", "origin")}  # noqa: E731
+            return strip(expected), strip(got)
+        e2, g2 = dict(expected), dict(got)
+        for k in expected:
+            if k in got:
+                e2[k], g2[k] = comparable(expected[k], got[k])
+        return e2, g2
+    if isinstance(expected, list) and isinstance(got, list) and len(expected) == len(got):
+        pairs = [comparable(a, b) for a, b in zip(expected, got)]
+        return [a for a, _ in pairs], [b for _, b in pairs]
+    return expected, got
+
+
 def error_record(e):
     """An exception as the judge compares it: exact type and message; for ValidationError
-    also every message and code (forms tests assert on codes)."""
+    also every message and code (forms tests assert on codes). When Python itself wrote the
+    message (message_origin), the record says so and the judge compares only the type."""
     t = type(e)
     rec = {"type": "%s.%s" % (t.__module__, t.__qualname__), "message": str(e)}
+    if message_origin(e) == "interpreter":
+        rec["origin"] = "interpreter"
     if rec["type"] == "django.core.exceptions.ValidationError":
         if hasattr(e, "error_dict"):
             rec["validation"] = {"$dict": [[k, [[str(m), x.code] for x in errs for m in x.messages]]

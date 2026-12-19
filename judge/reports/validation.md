@@ -28,6 +28,7 @@ what ran before it in the driver process.
 | `escape-quote` | output format: html.escape stops escaping the single quote | 22/6269 | yes | utils_tests.test_html.TestUtilsHtml (5) |
 | `field-required-message` | error message: a required form field's message is reworded | 44/6269 | yes | forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest (6) |
 | `if-gt` | flipped comparison: {% if a > b %} behaves like >= | 3/6269 | yes | template_tests.syntax_tests.test_if.IfTagTests (3) |
+| `interpreter-error-type` | error type: a Python-written error (parse_date's invalid month) changes type | 1/6269 | yes | utils_tests.test_dateparse.DateParseTests (1) |
 | `mark-safe-type` | value type: mark_safe returns a plain str instead of SafeString | 48/6269 | yes | utils_tests.test_safestring.SafeStringTest (4) |
 | `max-length-boundary` | off by one: MaxLengthValidator rejects a value of exactly max length | 3/6269 | yes | forms_tests.field_tests.test_regexfield.RegexFieldTest (1) |
 | `no-deprecation-warning` | missing warning: Django's RemovedInDjango* deprecation warnings are not emitted | 4/6269 | yes | template_tests.syntax_tests.test_basic.BasicSyntaxTests (2) |
@@ -37,7 +38,16 @@ what ran before it in the driver process.
 | `slugify-case` | output format: slugify keeps upper case | 2/6269 | yes | utils_tests.test_text.TestUtilsText (2) |
 | `string-if-invalid-case` | engine option: string_if_invalid is lower-cased (only seen when it is set) | 26/6269 | yes | template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests (6) |
 | `text-input-type` | widget attribute: TextInput renders type="txt" | 37/6269 | yes | forms_tests.widget_tests.test_textinput.TextInputTest (10) |
-| `timestamp-max-age-boundary` | off by one (clock input): TimestampSigner rejects a signature exactly max_age old | 1/6269 | yes | signing.tests.TestTimestampSigner (1) |
+| `timestamp-max-age-boundary` | off by one (clock input): TimestampSigner rejects a signature exactly max_age old | 2/6269 | yes | signing.tests.TestTimestampSigner (2) |
 | `warm-cache-stale` | warm path only: the cached loader serves an empty template on a cache hit | 2327/6269 | yes | template_tests.syntax_tests.test_if.IfTagTests (294) |
+
+## Controls (each must pass)
+
+Changes the judge must tolerate: where the golden marks an error message as written by
+Python itself (`origin: interpreter`), only the error type is compared.
+
+| control | change | result |
+|---|---|---|
+| `interpreter-message-reworded` | a Python-written error keeps its type but its text changes (must still pass) | 6269/6269 pass |
 
 Result: **judge validated**

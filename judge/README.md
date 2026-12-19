@@ -4,8 +4,10 @@
 The judge is the referee for the port (guide §3, kit prompt `00b-judge-setup.md`). It asks
 Django 6.1.4 and Zangar the same questions through the same external interface and diffs the
 answers byte for byte. **Implementers and fixers never edit anything here** (CLAUDE.md). Once
-the owner signs off Stage 0b, `judge/SEALED` is committed and the guard hook blocks every agent
-write to `judge/`.
+the owner signs off Stage 0b, `judge/SEALED` is committed listing the finished judge files (one
+path or glob per line), and the guard hook blocks every agent write to those paths and to
+`SEALED` itself; parts of `judge/` still being built (later layers) stay writable until they
+are listed. An empty `SEALED` seals all of `judge/`.
 
 Status: **Layer A is built for `template_tests`, `utils_tests`, `signing`, `forms_tests` (form
 fields and widgets; whole-form behavior is not covered) and `validators`.** Layers B
@@ -66,7 +68,9 @@ the seams cannot see (mocks, logging, other render paths, any unrecorded call, a
 `operator`: an operator, comparison, subscript or `str`/`type`/`isinstance`/`len`-style
 builtin applied to a recorded result, since a golden pins a value, not how the object behaves
 under that operation; `attribute`: an attribute read on a Django object the test built, or on
-`self.<obj>`, since goldens pin method answers, not object state). Helpers are followed into
+`self.<obj>`, since goldens pin method answers, not object state; reads of
+`self.engine.<option>` for an engine option that every template case records in its input are
+allowed). Helpers are followed into
 base classes in other test modules; only real unittest/Django assertion methods count as
 assertions. A recorded method call (`w.render(...)`) counts only if the test made a record of
 a method of that name. Otherwise `partial`, with the scanner's reasons. The scanner is meant to
@@ -106,7 +110,13 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 - Paths: `$TESTS` stands for `reference/django/tests` and `$TMP` for the run's temp dir, in
   inputs and in answers.
 - Error `type` is the Django/Python exception class path. A Rust driver maps its error kinds to
-  these names; the message text must match exactly (parity includes error messages).
+  these names; the message text must match exactly (parity includes error messages) -- except
+  where the golden's error record carries `"origin": "interpreter"`: Python itself wrote that
+  text (a builtin such as `len()`/`int()`, the `datetime` constructor, or stdlib code), so only
+  the type (and ValidationError details) is compared; a driver may omit `origin`. The marker is
+  set at record time by `codec.message_origin`: the innermost traceback frame is outside Django
+  and the tests, or it is Django/test code whose statement at that line is not a `raise`/`assert`.
+  A message Django builds from interpreter text in its own `raise` stays exact (known limit).
 - Encoding (`codec.py`): JSON null/bool/int/str/finite float stand for themselves; lists are
   lists; everything else is a one-key `$` object: `$tuple`, `$dict` (ordered pairs), `$set`,
   `$frozenset` (sorted), `$ordereddict`, `$bytes`, `$bytearray` (base64), `$decimal`, `$date`, `$time`,
@@ -119,8 +129,8 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 - Not compared yet (known limits): the Python type of a template's output (always text), an
   exception's args/cause beyond its message, execution time, behavior that needs the clock or
   randomness (those cases are dropped, so `now`/`timesince` without an argument are uncovered).
-- Goldens were recorded on CPython 3.13: where Django passes through an error message that the
-  interpreter itself wrote (a `TypeError`, say), the expected text is CPython 3.13's wording.
+- Goldens were recorded on CPython 3.13. Interpreter-written messages are compared by type only
+  (above); where Django wraps such text in its own message, the expected text is CPython 3.13's.
 
 ## Commands (from the repo root)
 

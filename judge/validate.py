@@ -2,7 +2,8 @@
 
 Kit prompt 00b step 3. Runs judge/run.py once with the unmodified reference driver (must be
 N/N) and once per mutant in judge/drivers/mutants.py (each must FAIL at least one case).
-Writes judge/reports/validation.md. Exit status 1 if the clean run fails or a mutant survives.
+Then once per control (a change the judge must tolerate; each must PASS).
+Writes judge/reports/validation.md. Exit status 1 if the clean run fails, a mutant survives or a control fails.
 
 Usage: .venv/bin/python -B judge/validate.py
 """
@@ -58,6 +59,18 @@ def main():
         top = "%s (%s)" % where[0] if where else "—"
         lines.append("| `%s` | %s | %d/%d | %s | %s |" % (name, what, failed, total, "yes" if caught else "**NO**", top))
         print(name, failed, "caught" if caught else "SURVIVED")
+    lines += ["", "## Controls (each must pass)", "",
+              "Changes the judge must tolerate: where the golden marks an error message as written by",
+              "Python itself (`origin: interpreter`), only the error type is compared.", "",
+              "| control | change | result |", "|---|---|---|"]
+    for name in sorted(mutants.CONTROLS):
+        what = mutants.CONTROLS[name][0]
+        passed, total, failed, _ = judge(["--mutant", name])
+        tolerated = failed == 0 and passed == total
+        ok &= tolerated
+        lines.append("| `%s` | %s | %s |" % (name, what, "%d/%d pass" % (passed, total) if tolerated
+                                             else "**%d failed**" % failed))
+        print(name, "tolerated" if tolerated else "FAILED")
     lines += ["", "Result: **%s**" % ("judge validated" if ok else "judge NOT validated"), ""]
     os.makedirs(os.path.join(ROOT, "judge", "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "judge", "reports", "validation.md"), "w", encoding="utf-8") as f:

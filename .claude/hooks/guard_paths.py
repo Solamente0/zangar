@@ -5,16 +5,21 @@ The Django reference checkout is the specification and the judge is the referee;
 agents must never edit either (docs/zangar-guide.md §3, §7.3).
 
 - reference/ is always blocked.
-- judge/ is writable only while it is being built (Stage 0b). Once the human signs off
-  the judge, judge/SEALED is committed and from then on judge/ is blocked. The seal
-  counts if the file exists on disk OR in the committed HEAD, so deleting it from the
-  working tree does not unseal anything. Changing a sealed judge is a human action.
+- judge/ is writable while it is being built. Sealing is by a list: judge/SEALED holds
+  one path or glob per line (relative to the repository root, e.g. judge/codec.py,
+  judge/goldens/*.jsonl, judge/drivers/; '#' starts a comment). Listed paths, and
+  judge/SEALED itself, are blocked; the rest of judge/ stays writable so later layers
+  can be built. A SEALED file with no entries, or one that cannot be read, seals all
+  of judge/ (fail closed). Entries from the file on disk AND from the committed HEAD
+  both count, so deleting or editing the working copy unseals nothing. Changing a
+  sealed path is a human action.
 
 Edit/Write/NotebookEdit are checked by file path. Bash commands are parsed for write
 targets (redirects, rm/mv/cp destination, sed -i, git checkout/restore/...); it is a
 guardrail against accidents, not a sandbox.
 Exit 2 blocks the tool call and shows stderr to Claude.
 """
+import fnmatch
 import json
 import os
 import re
@@ -68,33 +73,79 @@ def project_root():
     return os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 
 
-def judge_sealed(root):
-    if os.path.exists(os.path.join(root, "judge", "SEALED")):
-        return True
+def _sealed_entries(text):
+    out = []
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.append(line.lstrip("./") if line.startswith("./") else line)
+    return out
+
+
+def sealed_entries(root):
+    """None = judge not sealed; [] never returned (no entries means everything)."""
+    found, entries = False, []
+    disk = os.path.join(root, "judge", "SEALED")
+    if os.path.exists(disk):
+        found = True
+        try:
+            with open(disk, encoding="utf-8") as f:
+                e = _sealed_entries(f.read())
+            entries += e or ["judge/"]
+        except Exception:
+            entries.append("judge/")
     try:
-        r = subprocess.run(["git", "-C", root, "cat-file", "-e", "HEAD:judge/SEALED"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
-        return r.returncode == 0
+        r = subprocess.run(["git", "-C", root, "show", "HEAD:judge/SEALED"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5)
+        if r.returncode == 0:
+            found = True
+            entries += _sealed_entries(r.stdout.decode("utf-8", "replace")) or ["judge/"]
     except Exception:
-        return True  # cannot tell: fail closed
+        found = True
+        entries.append("judge/")  # cannot tell: fail closed
+    if not found:
+        return None
+    return entries + ["judge/SEALED"]
 
 
-def protected_names(root):
-    return ["reference", "judge"] if judge_sealed(root) else ["reference"]
+def _literal_prefix(entry):
+    m = re.search(r"[*?\[]", entry)
+    return (entry[:m.start()] if m else entry).rstrip("/")
+
+
+def _sealed_hit(rel, entries):
+    for entry in entries:
+        if entry.endswith("/"):
+            base = entry.rstrip("/")
+            if rel == base or rel.startswith(base + "/") or base.startswith(rel + "/"):
+                return True
+        elif fnmatch.fnmatchcase(rel, entry):
+            return True
+        else:
+            prefix = _literal_prefix(entry)
+            if prefix and (prefix == rel or prefix.startswith(rel + "/")):
+                return True  # rel is the entry itself or a directory above it
+    return False
 
 
 def protected_hit(path, root):
     full = os.path.realpath(path if os.path.isabs(path) else os.path.join(root, path))
-    for name in protected_names(root):
-        base = os.path.join(root, name)
-        if full == base or full.startswith(base + os.sep):
-            return name
+    ref = os.path.join(root, "reference")
+    if full == ref or full.startswith(ref + os.sep):
+        return "reference"
+    if not full.startswith(root + os.sep):
+        return None
+    rel = os.path.relpath(full, root).replace(os.sep, "/")
+    if rel == "judge" or rel.startswith("judge/"):
+        entries = sealed_entries(root)
+        if entries is not None and _sealed_hit(rel, entries):
+            return "judge"
     return None
 
 
 def block(name, what):
     extra = "" if name == "reference" else (
-        " The judge is sealed (judge/SEALED); only the human changes a sealed judge.")
+        " This judge path is sealed (listed in judge/SEALED); only the human changes a sealed path.")
     sys.stderr.write(
         "Blocked by .claude/hooks/guard_paths.py: %s is under %s/ (read-only for agents).%s "
         "If a judge test looks wrong, write the reason in migration/judge-disputes.md and stop.\n"

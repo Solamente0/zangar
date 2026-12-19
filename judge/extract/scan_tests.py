@@ -138,6 +138,12 @@ def root_name(node):
     return node.id if isinstance(node, ast.Name) else None
 
 
+# Engine options that every template case records in its input (record.py engine_spec):
+# a test branching on self.engine.<option> branches on a recorded input, so it stays covered.
+ENGINE_INPUT_OPTIONS = {"app_dirs", "autoescape", "builtins", "context_processors", "debug", "dirs",
+                        "file_charset", "libraries", "loaders", "string_if_invalid"}
+
+
 class Scanner:
     def __init__(self, tests_root):
         self.root = tests_root
@@ -316,7 +322,8 @@ class Scanner:
                 reasons.add("attribute")
             elif isinstance(n, ast.Attribute) and id(n) not in receivers and id(n) not in callees \
                     and isinstance(n.ctx, ast.Load) and isinstance(n.value, ast.Attribute) \
-                    and isinstance(n.value.value, ast.Name) and n.value.value.id == "self":
+                    and isinstance(n.value.value, ast.Name) and n.value.value.id == "self" \
+                    and not (n.value.attr == "engine" and n.attr in ENGINE_INPUT_OPTIONS):
                 # self.<obj>.<attr>: objects built in setUp or on the class escape local taint
                 reasons.add("attribute")
         return objs

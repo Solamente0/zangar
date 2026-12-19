@@ -3,7 +3,9 @@
 The driver is any command that speaks the protocol in judge/README.md: the reference
 driver (real Django, judge/drivers/django_driver.py) or, later, the Zangar (Rust) driver.
 A case passes only if the driver's answer is byte-identical (canonical JSON) to the golden:
-same output text, same encoded value and type, or same error type AND exact message.
+same output text, same encoded value and type, or same error type AND exact message -- except
+where the golden marks the message as written by Python itself ("origin": "interpreter",
+codec.message_origin): there only the error type is compared (owner decision, Stage 0b).
 
 Usage:
   .venv/bin/python -B judge/run.py [--tier builtin,fixture-library,environment] [--package P]
@@ -105,7 +107,8 @@ def main():
     for c in cases:
         got = answers.get(c["id"])
         key = (c["package"], c["tier"])
-        if got is not None and codec.canonical(got) == codec.canonical(c["expected"]):
+        exp_c, got_c = codec.comparable(c["expected"], got) if got is not None else (None, None)
+        if got is not None and codec.canonical(got_c) == codec.canonical(exp_c):
             stats[key + ("pass",)] += 1
         else:
             stats[key + ("fail",)] += 1
