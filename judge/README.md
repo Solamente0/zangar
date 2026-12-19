@@ -75,6 +75,8 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 - Not compared yet (known limits): the Python type of a template's output (always text), an
   exception's args/cause beyond its message, execution time, behavior that needs the clock or
   randomness (those cases are dropped, so `now`/`timesince` without an argument are uncovered).
+- Goldens were recorded on CPython 3.13: where Django passes through an error message that the
+  interpreter itself wrote (a `TypeError`, say), the expected text is CPython 3.13's wording.
 
 ## Commands (from the repo root)
 

@@ -42,17 +42,23 @@ inherited tests run once per subclass).
 
 Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | uniq -c`.
 
-**The verdict-changing number** (Stage 0 report: "well under about 30% → shrink the plan"):
+**The verdict-changing number** (Stage 0 report: "well under about 30% → shrink the plan")
+is measured over **all 18,045 upstream test methods**, not over the two packages built here:
 
-- In the two packages measured, **951 of 2262 tests (42%) are fully covered with nothing
-  outside the case**, or 50% counting every tier.
-- That clears the threshold *for these packages*. It says nothing yet about forms, URLs or
-  the ORM, which need their own extractors (or Layers B and C).
+- Measured so far: **951 of 18,045 ≈ 5%** fully covered with nothing outside the case
+  (1,134 ≈ 6% counting every tier). Within the two packages it is 951 of 2262 (42%).
+- Projection if every Layer A package covers as well as these two: about 12–19% of all
+  methods (Layer A holds 7,262 methods).
+- **So the threshold is unanswered.** Layer A alone cannot reach it; it is decided by the SQL
+  goldens and by Layers B and C, which are not built.
 - "Full" is conservative: it needs every record kept **and** a clean source scan
   (`judge/extract/scan_tests.py`).
 
-All 215 upstream test packages are assigned a layer in `judge/coverage/packages.tsv`; none is
-unassigned (the script fails otherwise):
+All 215 upstream test packages are **assigned** a layer in `judge/coverage/packages.tsv`; none
+is unassigned (the script fails otherwise). Assigned is not covered: only part of two Layer A
+packages is covered today.
+
+| Layer (assigned, not covered) | Packages | Methods |
 
 | Layer | Packages | Methods |
 |---|---|---|
@@ -97,7 +103,10 @@ The `parse_date` and `D` breakages are each caught by a single case: coverage th
 **Other checks.**
 - **Recorder transparency** (`judge/reports/recorder-outcomes.md`): 2262 tests, 0 outcome
   differences with and without recorders.
-- **Determinism:** goldens built from recording runs 1+2 and 2+3 are byte-identical.
+- **Determinism:** goldens built from recording runs 1+2 and 2+3 are byte-identical. This holds
+  for rebuilds on the same day; recording on another day may drop or add date-dependent cases.
+- **Date rollover:** replaying all goldens with the clock moved ahead (`faketime '+3 days'`,
+  `'+13 days'`, `'+400 days'`) passes 4108/4108 each time.
 - **Dropped cases:** every dropped case is listed in `judge/goldens/not-emitted.tsv` with its
   reason (281 rows).
 
@@ -122,6 +131,7 @@ read-only, reading the code and goldens rather than my conclusions.
 | 9 | Python object protocol not visible, e.g. `str(mark_safe(x))` keeps its type (`test_mark_safe_str`) | **Open (accepted).** Python dunder semantics; the Rust type design decides it |
 | 10 | Template output type (SafeString vs str), exception args/cause, execution time not compared | **Open (accepted).** Listed in `judge/README.md` as known limits |
 | 11 | "Builtin" cases depend on `environment.json` settings and the `en` locale formats | **Accepted.** The Zangar driver must load `environment.json`; locale data is part of the port |
+| 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Accepted.** Zangar must reproduce that wording where Django passes it through; goldens are tied to CPython 3.13 |
 
 The fixes were not re-reviewed by a fresh pair of reviewers. A resample is recommended when
 Layer A is extended to the next package.
