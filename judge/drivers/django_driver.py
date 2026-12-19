@@ -4,7 +4,7 @@ Protocol (judge/README.md "Driver protocol"): one JSON case per stdin line, one 
 answer per stdout line, same order. The future Rust driver (zangar) speaks the same
 protocol, so judge/run.py treats both the same way.
 
-  in : {"id", "kind": "template"|"call", "input": {...}, "ambient": {...}}
+  in : {"id", "kind": "template"|"call"|"method", "input": {...}, "ambient": {...}}
   out: {"id", "result": {"output": str} | {"value": encoded} | {"error": {"type", "message"}}}
 
 --mutant NAME applies one deliberate behavior change from judge/drivers/mutants.py, to
@@ -114,8 +114,7 @@ def outcome(fn):
     except codec.Unencodable as e:
         result = {"driver_error": "result not encodable: %s" % e}
     except Exception as e:
-        t = type(e)
-        result = {"error": {"type": "%s.%s" % (t.__module__, t.__qualname__), "message": str(e)}}
+        result = {"error": codec.error_record(e)}
     if WARNED:
         result["warnings"] = WARNED
     WARNED = None
@@ -137,6 +136,11 @@ def run_case(case):
             if tz is not None:
                 timezone.activate(tz)
             try:
+                if amb.get("frozen_time") is not None:  # recorded under django.test.utils.freeze_time
+                    from django.test.utils import freeze_time
+
+                    with freeze_time(codec.decode(amb["frozen_time"])):
+                        return execute(case["kind"], case["input"], case.get("repeat", 1))
                 return execute(case["kind"], case["input"], case.get("repeat", 1))
             finally:
                 timezone.deactivate()
@@ -181,6 +185,15 @@ def execute(kind, inp, repeat):
 
         def call():
             value = fn(*codec.decode(inp["args"]), **codec.decode(inp["kwargs"]))
+            if isinstance(value, types.GeneratorType):
+                return {"value": {"$iter": codec.encode(list(value))}}
+            return {"value": codec.encode(value)}
+
+        return outcome(call)
+    if kind == "method":  # construct the receiver from its recorded constructor call, call once
+        def call():
+            receiver = codec.decode(inp["self"])
+            value = getattr(receiver, inp["method"])(*codec.decode(inp["args"]), **codec.decode(inp["kwargs"]))
             if isinstance(value, types.GeneratorType):
                 return {"value": {"$iter": codec.encode(list(value))}}
             return {"value": codec.encode(value)}

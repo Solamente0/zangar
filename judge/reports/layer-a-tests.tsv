@@ -1,4 +1,1088 @@
 test	status	cases_emitted	records_dropped	coverage	not_captured
+forms_tests.field_tests.test_base.BasicFieldsTests.test_cooperative_multiple_inheritance	pass	0	0	none	call:<call>.__init__,call:ComplexField,call:super
+forms_tests.field_tests.test_base.BasicFieldsTests.test_field_deepcopies_widget_instance	pass	0	0	none	call:CustomChoiceField,call:TestForm
+forms_tests.field_tests.test_base.BasicFieldsTests.test_field_sets_widget_is_required	pass	0	0	none	attribute
+forms_tests.field_tests.test_base.DisabledFieldTests.test_disabled_field_has_changed_always_false	pass	1	0	full-builtin	
+forms_tests.field_tests.test_booleanfield.BooleanFieldTest.test_boolean_picklable	pass	0	0	none	
+forms_tests.field_tests.test_booleanfield.BooleanFieldTest.test_booleanfield_changed	pass	12	0	full-builtin	
+forms_tests.field_tests.test_booleanfield.BooleanFieldTest.test_booleanfield_clean_1	pass	9	0	full-builtin	
+forms_tests.field_tests.test_booleanfield.BooleanFieldTest.test_booleanfield_clean_2	pass	12	0	full-builtin	
+forms_tests.field_tests.test_booleanfield.BooleanFieldTest.test_disabled_has_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_1	pass	5	0	partial	attribute
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_2	pass	5	0	partial	attribute
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_3	pass	3	0	partial	attribute
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_4	pass	4	0	partial	attribute
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_5	pass	4	0	partial	attribute
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_disabled	pass	0	0	none	call:Form
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_length_not_int	pass	0	0	none	
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_strip	pass	4	0	full-builtin	
+forms_tests.field_tests.test_charfield.CharFieldTest.test_charfield_widget_attrs	pass	12	0	full-builtin	
+forms_tests.field_tests.test_charfield.CharFieldTest.test_clean_non_string	pass	0	2	none-unencodable	call:StringWrapper
+forms_tests.field_tests.test_charfield.CharFieldTest.test_null_characters_prohibited	pass	1	0	full-builtin	
+forms_tests.field_tests.test_charfield.CharFieldTest.test_strip_before_checking_empty	pass	1	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_1	pass	5	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_2	pass	5	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_3	pass	2	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_4	pass	7	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_grouped_mapping	pass	0	4	none-unencodable	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_mapping	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_callable_may_evaluate_to_different_values	pass	0	0	none	call:ChoiceFieldForm
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_choices_default	pass	0	0	none	attribute
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_disabled	pass	0	0	none	call:Form
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_enumeration	pass	0	2	none-unencodable	attribute
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping	pass	4	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_grouped_mapping_inner_dict	pass	4	0	full-builtin	
+forms_tests.field_tests.test_choicefield.ChoiceFieldTest.test_choicefield_mapping	pass	1	0	full-builtin	
+forms_tests.field_tests.test_combofield.ComboFieldTest.test_combofield_1	pass	0	5	none-unencodable	
+forms_tests.field_tests.test_combofield.ComboFieldTest.test_combofield_2	pass	0	5	none-unencodable	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_1	pass	17	0	full-builtin	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_2	pass	2	0	partial	operator
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_3	pass	6	0	full-builtin	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_4	pass	7	0	full-builtin	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_5	pass	1	0	full-builtin	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_datefield.DateFieldTest.test_datefield_strptime	pass	0	0	none	attribute,call:f.strptime
+forms_tests.field_tests.test_datefield.DateFieldTest.test_form_field	pass	0	0	none	call:<expr>.as_hidden,call:GetDate,call:a.is_valid,call:b.is_valid,call:c.is_valid,call:d.as_p,call:e.is_valid
+forms_tests.field_tests.test_datefield.DateFieldTest.test_form_label_association	pass	0	0	none	call:GetDate,call:a.as_p
+forms_tests.field_tests.test_datefield.DateFieldTest.test_l10n_date_changed	pass	2	0	partial	call:GetDate,call:GetDateShowHiddenInitial,call:has_changed
+forms_tests.field_tests.test_datefield.DateFieldTest.test_l10n_invalid_date_in	pass	0	0	none	call:GetDate,call:a.is_valid
+forms_tests.field_tests.test_datetimefield.DateTimeFieldTest.test_datetimefield_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_datetimefield.DateTimeFieldTest.test_datetimefield_clean	pass	36	0	full-builtin	
+forms_tests.field_tests.test_datetimefield.DateTimeFieldTest.test_datetimefield_clean_input_formats	pass	7	0	full-builtin	
+forms_tests.field_tests.test_datetimefield.DateTimeFieldTest.test_datetimefield_clean_invalid	pass	5	0	full-builtin	
+forms_tests.field_tests.test_datetimefield.DateTimeFieldTest.test_datetimefield_not_required	pass	2	0	partial	operator
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_1	pass	20	0	partial	attribute,call:Form
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_2	pass	3	0	partial	attribute
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_3	pass	6	0	partial	attribute,call:Form
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_4	pass	1	0	full-builtin	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_5	pass	5	0	full-builtin	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_6	pass	2	0	full-builtin	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_changed	pass	4	0	full-environment	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_localized	pass	0	0	none	call:Form
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_scientific	pass	4	0	full-builtin	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_step_size_min_value	pass	3	0	partial	attribute,call:Form
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_support_decimal_separator	pass	2	0	full-environment	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_support_thousands_separator	pass	2	0	full-environment	
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_decimalfield_widget_attrs	pass	5	0	partial	call:Form
+forms_tests.field_tests.test_decimalfield.DecimalFieldTest.test_enter_a_number_error	pass	16	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_durationfield_clean	pass	8	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_durationfield_clean_not_required	pass	1	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_durationfield_integer_value	pass	1	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_durationfield_prepare_value	pass	4	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_durationfield_render	pass	0	0	none	call:Form
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_overflow	pass	2	0	full-builtin	
+forms_tests.field_tests.test_durationfield.DurationFieldTest.test_overflow_translation	pass	1	0	full-environment	
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_email_regexp_for_performance	pass	1	0	full-builtin	
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_emailfield_1	pass	5	0	partial	attribute,call:Form
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_emailfield_min_max_length	pass	3	0	partial	call:Form
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_emailfield_not_required	pass	5	0	full-builtin	
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_emailfield_strip_on_none_value	pass	2	0	full-builtin	
+forms_tests.field_tests.test_emailfield.EmailFieldTest.test_emailfield_unable_to_set_strip_kwarg	pass	0	0	none	
+forms_tests.field_tests.test_filefield.FileFieldTest.test_disabled_has_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_filefield.FileFieldTest.test_file_picklable	pass	0	0	none	
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_1	pass	8	7	partial	call:SimpleUploadedFile,operator
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_2	pass	2	2	partial	call:SimpleUploadedFile
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_3	pass	0	1	none-unencodable	call:SimpleUploadedFile
+forms_tests.field_tests.test_filefield.FileFieldTest.test_filefield_changed	pass	4	0	full-builtin	
+forms_tests.field_tests.test_filefield.MultipleFileFieldTest.test_file_multiple	pass	0	1	none-unencodable	call:MultipleFileField,call:SimpleUploadedFile
+forms_tests.field_tests.test_filefield.MultipleFileFieldTest.test_file_multiple_empty	pass	0	2	none-unencodable	call:MultipleFileField,call:SimpleUploadedFile
+forms_tests.field_tests.test_filefield.MultipleFileFieldTest.test_file_multiple_validation	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_allow_folders	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_clean	pass	2	0	partial	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_fix_os_paths	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_match	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_no_options	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_nonexistent_path	pass	0	0	none	
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_recursive	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_recursive_folders_without_files	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_recursive_no_folders_or_files	pass	0	0	none	call:x.removeprefix
+forms_tests.field_tests.test_filepathfield.FilePathFieldTest.test_set_choices_picks_up_new_files	pass	0	0	none	attribute,call:<call>.close,call:f.set_choices,call:open,call:tempfile.TemporaryDirectory
+forms_tests.field_tests.test_floatfield.FloatFieldHTMLTest.test_float_field_rendering_passes_client_side_validation	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_1	pass	15	0	partial	attribute,call:Form
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_2	pass	3	0	partial	attribute
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_3	pass	4	0	partial	attribute,call:Form
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_4	pass	5	0	partial	attribute,call:Form
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_changed	pass	3	0	full-environment	
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_localized	pass	0	0	none	call:Form
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_step_size_min_value	pass	3	0	partial	attribute
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_support_decimal_separator	pass	2	0	full-environment	
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_support_thousands_separator	pass	2	0	full-environment	
+forms_tests.field_tests.test_floatfield.FloatFieldTest.test_floatfield_widget_attrs	pass	0	0	none	call:Form
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_as_generic	pass	14	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_as_generic_not_required	pass	14	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_as_ipv4_only	pass	9	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_as_ipv6_only	pass	14	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_invalid_arguments	pass	0	0	none	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_max_length_custom	pass	1	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_max_length_validation_error	pass	4	0	full-builtin	
+forms_tests.field_tests.test_genericipaddressfield.GenericIPAddressFieldTest.test_generic_ipaddress_normalization	pass	5	0	full-builtin	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_corrupted_image	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_file_extension_validation	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_imagefield_annotate_with_bitmap_image_after_clean	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_imagefield_annotate_with_image_after_clean	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_widget_attrs_accept_false	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_widget_attrs_accept_specified	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_imagefield.ImageFieldTest.test_widget_attrs_default_accept	skip	0	0	not-run:skip	
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_1	pass	11	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_2	pass	9	0	partial	attribute,operator
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_3	pass	6	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_4	pass	6	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_5	pass	8	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_6	pass	3	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_big_num	pass	3	0	full-builtin	
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_float	pass	7	0	full-builtin	
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_localized	pass	0	0	none	call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_step_size_min_value	pass	3	0	partial	attribute,call:Form
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_subclass	pass	0	0	none	call:MyIntegerField
+forms_tests.field_tests.test_integerfield.IntegerFieldTest.test_integerfield_unicode_number	pass	1	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_converted_value	pass	14	2	partial	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_custom_encoder_decoder	pass	0	2	none-unencodable	call:<call>.__init__,call:super
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_custom_widget_attribute	pass	0	0	none	call:CustomJSONField
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_custom_widget_kwarg	pass	0	0	none	attribute
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_formfield_disabled	pass	0	0	none	call:JSONForm,call:form.as_p
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_has_changed	pass	2	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_invalid	pass	1	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_prepare_value	pass	6	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_redisplay_none_input	pass	0	0	none	call:<expr>.value,call:JSONForm,call:form.as_p
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_redisplay_wrong_input	pass	0	0	none	call:JSONForm,call:form.as_p
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_valid	pass	1	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_valid_empty	pass	2	0	full-builtin	
+forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_widget	pass	0	0	none	attribute
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_disabled_has_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_multiplechoicefield_1	pass	11	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_multiplechoicefield_2	pass	11	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_multiplechoicefield_3	pass	8	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_multiplechoicefield_changed	pass	7	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_validate_duplicated_invalid_values	pass	1	0	full-builtin	
+forms_tests.field_tests.test_multiplechoicefield.MultipleChoiceFieldTest.test_validate_duplicated_values	pass	1	0	full-builtin	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_bad_choice	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_clean	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_clean_disabled_multivalue	pass	0	0	none	call:ComplexField,call:ComplexFieldForm,call:form.full_clean
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_disabled_has_changed	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_form_as_table	pass	0	0	none	call:ComplexFieldForm,call:form.as_table
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_form_as_table_data	pass	0	0	none	call:ComplexFieldForm,call:form.as_table
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_form_cleaned_data	pass	0	0	none	call:ComplexFieldForm,call:form.is_valid
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_first_widget	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_last_widget	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_no_initial	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_has_changed_same	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_no_value	pass	0	1	none-unencodable	
+forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest.test_render_required_attributes	pass	0	0	none	call:PartiallyRequiredForm,call:form.as_p,call:form.is_valid
+forms_tests.field_tests.test_nullbooleanfield.NullBooleanFieldTest.test_nullbooleanfield_2	pass	0	0	none	call:HiddenNullBooleanForm
+forms_tests.field_tests.test_nullbooleanfield.NullBooleanFieldTest.test_nullbooleanfield_3	pass	0	0	none	call:HiddenNullBooleanForm,call:f.full_clean
+forms_tests.field_tests.test_nullbooleanfield.NullBooleanFieldTest.test_nullbooleanfield_4	pass	0	0	none	call:MySQLNullBooleanForm,call:f.full_clean
+forms_tests.field_tests.test_nullbooleanfield.NullBooleanFieldTest.test_nullbooleanfield_changed	pass	12	0	full-builtin	
+forms_tests.field_tests.test_nullbooleanfield.NullBooleanFieldTest.test_nullbooleanfield_clean	pass	11	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_change_regex_after_init	pass	0	2	none-unencodable	attribute
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_empty_value	pass	4	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_get_regex	pass	0	0	none	attribute,call:re.compile
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_1	pass	6	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_2	pass	4	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_3	pass	5	0	partial	call:re.compile
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_4	pass	6	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_strip	pass	2	0	full-builtin	
+forms_tests.field_tests.test_regexfield.RegexFieldTest.test_regexfield_unicode_characters	pass	1	0	full-builtin	
+forms_tests.field_tests.test_slugfield.SlugFieldTest.test_empty_value	pass	4	0	full-builtin	
+forms_tests.field_tests.test_slugfield.SlugFieldTest.test_slugfield_normalization	pass	1	0	full-builtin	
+forms_tests.field_tests.test_slugfield.SlugFieldTest.test_slugfield_unicode_normalization	pass	7	0	full-builtin	
+forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest.test_form_as_table	pass	0	0	none	call:TestForm,call:f.as_table
+forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest.test_splitdatetimefield_1	pass	7	0	partial	attribute
+forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest.test_splitdatetimefield_2	pass	13	0	full-builtin	
+forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest.test_splitdatetimefield_changed	pass	4	0	full-builtin	
+forms_tests.field_tests.test_timefield.TimeFieldTest.test_timefield_1	pass	6	0	full-builtin	
+forms_tests.field_tests.test_timefield.TimeFieldTest.test_timefield_2	pass	5	0	full-builtin	
+forms_tests.field_tests.test_timefield.TimeFieldTest.test_timefield_3	pass	3	0	full-builtin	
+forms_tests.field_tests.test_timefield.TimeFieldTest.test_timefield_changed	pass	3	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_1	pass	2	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_2	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_3	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_4	pass	2	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_5	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_6	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_has_changed	pass	6	0	partial	call:get_blank_choice_label
+forms_tests.field_tests.test_typedchoicefield.TypedChoiceFieldTest.test_typedchoicefield_special_coerce	pass	0	3	none-unencodable	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_1	pass	2	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_2	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_3	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_4	pass	2	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_5	pass	2	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_6	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_7	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_has_changed	pass	1	0	full-builtin	
+forms_tests.field_tests.test_typedmultiplechoicefield.TypedMultipleChoiceFieldTest.test_typedmultiplechoicefield_special_coerce	pass	0	3	none-unencodable	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_custom_validator_longer_max_length	pass	0	1	none-unencodable	call:CustomLongURLValidator,call:CustomURLField
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_assume_scheme	pass	3	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_assume_scheme_when_colons	pass	16	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_clean	pass	35	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_clean_invalid	pass	23	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_clean_not_required	pass	2	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_clean_required	pass	2	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_non_hierarchical_schemes_unchanged_in_to_python	pass	6	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_strip_on_none_value	pass	2	0	full-builtin	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_unable_to_set_strip_kwarg	pass	0	0	none	
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_widget	pass	0	0	none	call:Form
+forms_tests.field_tests.test_urlfield.URLFieldTest.test_urlfield_widget_max_min_length	pass	3	0	partial	call:Form
+forms_tests.field_tests.test_uuidfield.UUIDFieldTest.test_clean_value_with_dashes	pass	1	0	full-builtin	
+forms_tests.field_tests.test_uuidfield.UUIDFieldTest.test_uuidfield_1	pass	1	0	full-builtin	
+forms_tests.field_tests.test_uuidfield.UUIDFieldTest.test_uuidfield_2	pass	2	0	full-builtin	
+forms_tests.field_tests.test_uuidfield.UUIDFieldTest.test_uuidfield_3	pass	1	0	full-builtin	
+forms_tests.field_tests.test_uuidfield.UUIDFieldTest.test_uuidfield_4	pass	1	0	full-builtin	
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_booleanfield	pass	1	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_charfield	pass	3	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_choicefield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_datefield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_datetimefield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_decimalfield	pass	7	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_emailfield	pass	4	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_error_messages_escaping	pass	0	0	none	call:Context,call:ModelMultipleChoiceField,call:SomeForm,render
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_filefield	pass	2	2	partial	attribute,call:SimpleUploadedFile,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_floatfield	pass	4	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_generic_ipaddressfield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_integerfield	pass	4	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_multiplechoicefield	pass	3	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_regexfield	pass	4	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_splitdatetimefield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_subclassing_errorlist	pass	2	0	partial	call:TestForm,call:ValidationError,call:self.as_divs
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_timefield	pass	2	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_urlfield	pass	3	0	partial	attribute,call:the_callable
+forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield	pass	0	2	none-unencodable	call:ChoiceModel.objects.create,call:ModelChoiceField,call:ModelMultipleChoiceField,call:the_callable
+forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield_value_placeholder	pass	0	1	none-unencodable	call:ModelChoiceField,call:the_callable
+forms_tests.tests.test_forms.CustomBoundFieldTest.test_field_custom_bound_field	pass	0	0	none	call:BoundFieldWithTwoColonsCharField,call:Context,call:CustomFieldBoundFieldPerson,render
+forms_tests.tests.test_forms.CustomBoundFieldTest.test_form_custom_boundfield	pass	0	0	none	call:Context,call:CustomBoundFieldPerson,render
+forms_tests.tests.test_forms.CustomBoundFieldTest.test_renderer_custom_bound_field	pass	0	0	none	call:Context,call:Person,render
+forms_tests.tests.test_forms.FormsTestCase.test_accessing_clean	pass	0	0	none	call:UserForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_aria_describedby_called_multiple_times	pass	0	0	none	call:TestForm,call:f.add_error
+forms_tests.tests.test_forms.FormsTestCase.test_aria_describedby_custom_widget_id	pass	0	0	none	call:UserRegistration
+forms_tests.tests.test_forms.FormsTestCase.test_aria_describedby_property	pass	0	0	none	call:TestForm,call:TestFormHidden,call:TestFormWithAttrs,call:TestFormWithoutHelpText
+forms_tests.tests.test_forms.FormsTestCase.test_as_widget_custom_aria_describedby	pass	0	0	none	call:<expr>.as_widget,call:FoodForm
+forms_tests.tests.test_forms.FormsTestCase.test_auto_id	pass	0	0	none	call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_auto_id_false	pass	0	0	none	call:Person,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_auto_id_on_form_and_field	pass	0	0	none	call:PersonNew,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_auto_id_true	pass	0	0	none	call:Person,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_baseform_repr	pass	0	0	none	call:Person,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_baseform_repr_dont_trigger_validation	pass	0	0	none	call:Person,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_blank_choice_dash	pass	0	0	none	call:SomeForm,call:f.as_p,call:get_blank_choice_label,call:textwrap.dedent
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_bool	pass	0	0	none	call:TestForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_css_classes	pass	0	0	none	call:Person,call:field.css_classes
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_empty_label	pass	0	0	none	call:SomeForm,call:boundfield.label_tag,call:boundfield.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_id_for_label	pass	0	0	none	call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_id_for_label_override_by_attrs	pass	0	0	none	call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_initial_called_once	pass	0	0	none	attribute,call:MyForm,call:name.value
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_invalid_index	pass	0	0	none	call:TestForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag	pass	1	0	partial	call:SomeForm,call:boundfield.label_tag,call:boundfield.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag_custom_widget_id_for_label	pass	0	0	none	call:<expr>.label_tag,call:<expr>.legend_tag,call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag_no_id	pass	0	0	none	call:SomeForm,call:boundfield.label_tag,call:boundfield.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_slice	pass	0	0	none	call:BeatleForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_subwidget_id_for_label	pass	0	0	none	call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_value_disabled_callable_initial	pass	0	0	none	call:<expr>.value,call:PersonForm
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_values	pass	0	0	none	call:<expr>.value,call:UserRegistration
+forms_tests.tests.test_forms.FormsTestCase.test_boundfield_widget_type	pass	0	0	none	call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_callable_initial_data	pass	0	0	none	call:UserRegistration,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_changed_data	pass	0	0	none	call:PedanticField,call:Person,call:Person2,call:ValidationError,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_changing_cleaned_data_in_clean	pass	0	0	none	call:UserForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_changing_cleaned_data_nothing_returned	pass	0	0	none	call:UserForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_checkbox_auto_id	pass	0	0	none	call:SongForm
+forms_tests.tests.test_forms.FormsTestCase.test_class_prefix	pass	0	0	none	call:Person
+forms_tests.tests.test_forms.FormsTestCase.test_cleaned_data_only_fields	pass	0	0	none	call:Person,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_custom_boundfield	pass	0	0	none	call:CustomField,call:SampleForm
+forms_tests.tests.test_forms.FormsTestCase.test_custom_empty_values	pass	0	0	none	call:CustomJSONField,call:JSONForm,call:form.full_clean,call:super,call:to_python
+forms_tests.tests.test_forms.FormsTestCase.test_datetime_changed_data_callable_with_microseconds	pass	0	0	none	call:DateTimeForm
+forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_bound_field	pass	0	0	none	call:DateTimeForm,call:FakeTime
+forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_microseconds	pass	0	0	none	call:DateTimeForm,call:FakeTime
+forms_tests.tests.test_forms.FormsTestCase.test_dynamic_construction	pass	0	0	none	attribute,call:<call>.__init__,call:Form.__init__,call:MyForm,call:Person,call:my_form.as_table,call:p.as_table,call:super,operator
+forms_tests.tests.test_forms.FormsTestCase.test_dynamic_initial_data	pass	0	0	none	call:UserRegistration,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_empty_data_files_multi_value_dict	pass	0	0	none	call:Person
+forms_tests.tests.test_forms.FormsTestCase.test_empty_dict	pass	0	0	none	call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_empty_permitted	pass	0	0	none	call:PriceForm,call:SongForm,call:form.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_empty_permitted_and_use_required_attribute	pass	0	0	none	call:Person
+forms_tests.tests.test_forms.FormsTestCase.test_empty_querydict_args	pass	0	0	none	call:Person
+forms_tests.tests.test_forms.FormsTestCase.test_error_dict	pass	0	0	none	call:MyForm,call:ValidationError,call:form.errors.as_json,call:form.errors.as_text,call:form.errors.as_ul,call:form.errors.get_json_data,call:form.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_error_dict_as_json_escape_html	pass	0	0	none	call:MyForm,call:ValidationError,call:form.errors.as_json,call:form.errors.get_json_data,call:form.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_error_escaping	pass	0	0	none	call:TestForm,call:ValidationError,call:form.as_ul,call:form.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_error_html_required_html_classes	pass	0	0	none	call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_error_list	pass	0	0	none	call:ErrorList,call:ValidationError,call:e.as_json,call:e.as_text,call:e.as_ul,call:e.get_json_data
+forms_tests.tests.test_forms.FormsTestCase.test_error_list_class_has_one_class_specified	pass	0	0	none	call:ErrorList,call:ValidationError,call:e.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_error_list_class_not_specified	pass	0	0	none	call:ErrorList,call:ValidationError,call:e.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_error_list_with_hidden_field_errors_has_correct_class	pass	0	0	none	call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_error_list_with_non_field_errors_has_correct_class	pass	0	0	none	call:<call>.as_text,call:Person,call:ValidationError,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul,call:p.non_field_errors
+forms_tests.tests.test_forms.FormsTestCase.test_escaping	pass	3	0	partial	call:EscapingForm,call:ValidationError,call:f.as_table
+forms_tests.tests.test_forms.FormsTestCase.test_explicit_field_order	pass	0	0	none	call:<call>.__init__,call:TestForm,call:TestFormInit,call:TestFormMissing,call:TestFormParent,call:TestFormRemove,call:self.order_fields,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_extracting_hidden_and_visible	pass	0	0	none	call:SongForm,call:form.hidden_fields,call:form.visible_fields
+forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages	pass	0	0	none	call:<call>.__init__,call:CustomCharField,call:copy.deepcopy,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_field_named_data	pass	0	0	none	call:DataForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_field_order	pass	0	0	none	call:TestForm,call:p.as_table
+forms_tests.tests.test_forms.FormsTestCase.test_fieldset_aria_describedby	pass	0	0	none	call:FieldsetForm
+forms_tests.tests.test_forms.FormsTestCase.test_fieldset_custom_aria_describedby	pass	0	0	none	call:FieldsetForm
+forms_tests.tests.test_forms.FormsTestCase.test_filefield_initial_callable	pass	0	0	none	call:FileForm
+forms_tests.tests.test_forms.FormsTestCase.test_filefield_with_fileinput_required	pass	0	0	none	call:FileForm,call:f.as_table
+forms_tests.tests.test_forms.FormsTestCase.test_form	pass	0	0	none	call:Person,call:p.as_div,call:p.errors.as_text,call:p.errors.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_form_html_attributes	pass	0	0	none	call:UserRegistration,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_form_with_disabled_fields	pass	0	0	none	call:<expr>.value,call:PersonForm,call:PersonFormFieldInitial,call:form.is_valid,operator
+forms_tests.tests.test_forms.FormsTestCase.test_form_with_iterable_boundfield	pass	0	0	none	call:BeatleForm
+forms_tests.tests.test_forms.FormsTestCase.test_form_with_iterable_boundfield_id	pass	0	0	none	call:<expr>.tag,call:BeatleForm
+forms_tests.tests.test_forms.FormsTestCase.test_form_with_noniterable_boundfield	pass	0	0	none	call:BeatleForm
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_choices	pass	0	0	none	call:FrameworkForm
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_file_fields	pass	0	0	none	call:FileForm,call:SimpleUploadedFile,call:f.as_table,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_multiple_choice	pass	0	0	none	call:SongForm,call:f.as_p,call:f.as_table,call:f.as_ul,render
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_null_boolean	pass	0	0	none	call:Person
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_prefixes	pass	0	0	none	call:Person,call:p.as_ul,call:p.is_valid,call:p1.is_valid,call:p2.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_forms_with_radio	pass	0	0	none	call:FrameworkForm,call:f.as_p,call:f.as_table,call:f.as_ul,render
+forms_tests.tests.test_forms.FormsTestCase.test_get_initial_for_field	pass	0	0	none	call:PersonForm,call:form.get_initial_for_field
+forms_tests.tests.test_forms.FormsTestCase.test_has_error	pass	0	0	none	call:UserRegistration,call:ValidationError,call:f.has_error,call:self.cleaned_data.get
+forms_tests.tests.test_forms.FormsTestCase.test_help_text	pass	0	0	none	call:UserRegistration,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_help_text_html_safe	pass	0	0	none	call:UserRegistration,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_hidden_data	pass	0	0	none	call:<expr>.as_hidden,call:MessageForm,call:SongForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_hidden_initial_gets_id	pass	0	0	none	call:<call>.as_table,call:MyForm
+forms_tests.tests.test_forms.FormsTestCase.test_hidden_widget	pass	0	0	none	call:Person,call:TestForm,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_hidden_widget_does_not_have_aria_describedby	pass	0	0	none	call:TestForm
+forms_tests.tests.test_forms.FormsTestCase.test_html_output_with_hidden_input_field_errors	pass	0	0	none	call:TestForm,call:f.as_p,call:f.as_table,call:f.as_ul,call:self.add_error,render
+forms_tests.tests.test_forms.FormsTestCase.test_html_safe	pass	0	0	none	call:<expr>.__html__,call:SimpleForm,call:form.__html__,call:hasattr
+forms_tests.tests.test_forms.FormsTestCase.test_id_on_field	pass	0	0	none	call:PersonNew,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_initial_data	pass	0	0	none	call:UserRegistration,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_initial_datetime_values	pass	0	0	none	call:<expr>.value,call:DateTimeForm,call:unbound.get_initial_for_field,operator
+forms_tests.tests.test_forms.FormsTestCase.test_iterable_boundfield_select	pass	0	0	none	call:<expr>.tag,call:BeatleForm
+forms_tests.tests.test_forms.FormsTestCase.test_label_attrs_not_localized	pass	0	0	none	call:Person,call:field.label_tag,call:field.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_label_does_not_include_new_line	pass	0	0	none	call:Person,call:field.label_tag,call:field.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_label_has_required_css_class	pass	0	0	none	call:<expr>.label_tag,call:<expr>.legend_tag,call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_label_split_datetime_not_displayed	pass	0	0	none	call:EventForm,call:form.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_label_suffix	pass	0	0	none	call:FavoriteForm,call:f.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_label_suffix_override	pass	0	0	none	call:SomeForm,call:boundfield.label_tag,call:boundfield.legend_tag
+forms_tests.tests.test_forms.FormsTestCase.test_legend_has_required_css_class_multiple_render	pass	0	0	none	call:<expr>.legend_tag,call:SomeForm
+forms_tests.tests.test_forms.FormsTestCase.test_multipart_encoded_form	pass	0	0	none	call:<call>.is_multipart,call:FormWithFile,call:FormWithImage,call:FormWithoutFile
+forms_tests.tests.test_forms.FormsTestCase.test_multiple_checkbox_render	pass	0	0	none	call:SongForm,call:f.as_p,call:f.as_table,call:f.as_ul,render
+forms_tests.tests.test_forms.FormsTestCase.test_multiple_choice_checkbox	pass	0	0	none	call:SongForm
+forms_tests.tests.test_forms.FormsTestCase.test_multiple_choice_list_data	pass	0	0	none	call:MultiValueDictLike,call:SongForm
+forms_tests.tests.test_forms.FormsTestCase.test_multiple_hidden	pass	0	0	none	call:MultiValueDictLike,call:SongForm,call:SongFormHidden,call:f.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_deep_copy	pass	0	0	none	call:<call>.__init__,call:ChoicesField,call:copy.deepcopy,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_field_validation	pass	0	0	none	call:<call>.__init__,call:NameField,call:NameForm,call:ValidationError,call:form.full_clean,call:form.is_valid,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_initial_data	pass	0	0	none	call:<call>.__init__,call:DateAgeField,call:DateAgeForm,call:has_changed,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields	pass	0	28	none-unencodable	call:<call>.__init__,call:PhoneField,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields_rendering	pass	0	0	none	call:<call>.__init__,call:PhoneField,call:PhoneForm,call:form.as_p,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_only_hidden_fields	pass	0	0	none	call:HiddenForm,call:f.as_p,call:f.as_table
+forms_tests.tests.test_forms.FormsTestCase.test_optional_data	pass	0	0	none	call:OptionalPersonForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_remove_cached_field	pass	0	0	none	call:<call>.__init__,call:TestForm,call:super
+forms_tests.tests.test_forms.FormsTestCase.test_select_aria_describedby	pass	0	0	none	call:TestForm
+forms_tests.tests.test_forms.FormsTestCase.test_specifying_labels	pass	0	0	none	call:<call>.as_p,call:Questions,call:UserRegistration,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_subclassing_forms	pass	0	0	none	call:Beatle,call:Musician,call:Person,call:b.as_ul,call:m.as_ul,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_textarea_aria_describedby	pass	0	0	none	call:TestForm
+forms_tests.tests.test_forms.FormsTestCase.test_unbound_form	pass	0	0	none	call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_unicode_values	pass	0	0	none	call:<expr>.errors.as_text,call:<expr>.errors.as_ul,call:Person,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul,call:p.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_update_error_dict	pass	0	0	none	call:CodeForm,call:ErrorList,call:ValidationError,call:e.update_error_dict,call:form.is_valid,call:self._errors.items,call:self.error_class
+forms_tests.tests.test_forms.FormsTestCase.test_use_required_attribute_false	pass	0	0	none	call:MyForm,call:form.as_p,call:form.as_table,call:form.as_ul,render
+forms_tests.tests.test_forms.FormsTestCase.test_use_required_attribute_true	pass	0	0	none	call:MyForm,call:form.as_p,call:form.as_table,call:form.as_ul,render
+forms_tests.tests.test_forms.FormsTestCase.test_validating_multiple_fields	pass	0	0	none	call:UserRegistration,call:ValidationError,call:f.add_error,call:f.as_table,call:f.as_ul,call:self.add_error,call:self.cleaned_data.get,render
+forms_tests.tests.test_forms.FormsTestCase.test_validators_independence	pass	0	0	none	attribute,call:MyForm,operator
+forms_tests.tests.test_forms.FormsTestCase.test_various_boolean_values	pass	0	0	none	call:SignupForm,call:f.is_valid
+forms_tests.tests.test_forms.FormsTestCase.test_widget_attrs_custom_aria_describedby	pass	0	0	none	call:UserRegistration,call:p.as_div,call:p.as_p,call:p.as_table,call:p.as_ul
+forms_tests.tests.test_forms.FormsTestCase.test_widget_output	pass	0	0	none	call:<expr>.as_hidden,call:<expr>.as_text,call:<expr>.as_textarea,call:ContactForm
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_accessing_clean	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_aria_describedby_called_multiple_times	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_aria_describedby_custom_widget_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_aria_describedby_property	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_as_widget_custom_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_false	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_on_form_and_field	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_true	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_baseform_repr	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_baseform_repr_dont_trigger_validation	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_blank_choice_dash	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_bool	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_css_classes	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_empty_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_id_for_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_id_for_label_override_by_attrs	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_initial_called_once	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_invalid_index	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag_custom_widget_id_for_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag_no_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_slice	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_subwidget_id_for_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_value_disabled_callable_initial	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_values	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_widget_type	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_callable_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changed_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changing_cleaned_data_in_clean	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changing_cleaned_data_nothing_returned	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_checkbox_auto_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_class_prefix	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_cleaned_data_only_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_custom_boundfield	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_custom_empty_values	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_changed_data_callable_with_microseconds	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_clean_disabled_callable_initial_bound_field	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_clean_disabled_callable_initial_microseconds	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_dynamic_construction	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_dynamic_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_data_files_multi_value_dict	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_dict	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_permitted	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_permitted_and_use_required_attribute	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_querydict_args	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_dict	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_dict_as_json_escape_html	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_escaping	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_html_required_html_classes	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_class_has_one_class_specified	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_class_not_specified	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_with_hidden_field_errors_has_correct_class	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_with_non_field_errors_has_correct_class	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_escaping	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_explicit_field_order	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_extracting_hidden_and_visible	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_deep_copy_error_messages	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_named_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_order	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_fieldset_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_fieldset_custom_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_filefield_initial_callable	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_filefield_with_fileinput_required	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_html_attributes	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_disabled_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_iterable_boundfield	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_iterable_boundfield_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_noniterable_boundfield	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_choices	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_file_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_multiple_choice	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_null_boolean	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_prefixes	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_radio	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_get_initial_for_field	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_has_error	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_help_text	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_help_text_html_safe	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_initial_gets_id	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_widget	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_widget_does_not_have_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_html_output_with_hidden_input_field_errors	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_html_safe	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_id_on_field	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_initial_datetime_values	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_iterable_boundfield_select	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_attrs_not_localized	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_does_not_include_new_line	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_has_required_css_class	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_split_datetime_not_displayed	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_suffix	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_suffix_override	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_legend_has_required_css_class_multiple_render	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multipart_encoded_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_checkbox_render	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_choice_checkbox	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_choice_list_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_hidden	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_deep_copy	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_field_validation	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_optional_subfields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_optional_subfields_rendering	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_only_hidden_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_optional_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_remove_cached_field	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_select_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_specifying_labels	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_subclassing_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_textarea_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_unbound_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_unicode_values	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_update_error_dict	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_use_required_attribute_false	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_use_required_attribute_true	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_validating_multiple_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_validators_independence	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_various_boolean_values	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_widget_attrs_custom_aria_describedby	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.Jinja2FormsTestCase.test_widget_output	skip	0	0	not-run:skip	
+forms_tests.tests.test_forms.OverrideTests.test_custom_renderer_error_dict	pass	0	0	none	call:CustomRenderer,call:Form,call:form.add_error,call:form.full_clean,call:super,render
+forms_tests.tests.test_forms.OverrideTests.test_custom_renderer_field_template_name	pass	0	0	none	call:Context,call:Person,render
+forms_tests.tests.test_forms.OverrideTests.test_custom_renderer_template_name	pass	0	0	none	call:Context,call:Person,render
+forms_tests.tests.test_forms.OverrideTests.test_cyclic_context_boundfield_render	pass	0	0	none	call:FirstNameForm,render
+forms_tests.tests.test_forms.OverrideTests.test_errorlist_override	pass	0	0	none	call:CommentForm,call:f.as_p
+forms_tests.tests.test_forms.OverrideTests.test_legend_tag	pass	0	0	none	call:CustomFrameworkForm
+forms_tests.tests.test_forms.OverrideTests.test_per_form_template_name	pass	0	0	none	call:Context,call:Person,render
+forms_tests.tests.test_forms.RendererTests.test_attribute_class	pass	0	0	none	call:CustomForm
+forms_tests.tests.test_forms.RendererTests.test_attribute_instance	pass	0	0	none	call:CustomForm
+forms_tests.tests.test_forms.RendererTests.test_attribute_override	pass	0	0	none	call:CustomForm,call:CustomRenderer
+forms_tests.tests.test_forms.RendererTests.test_boundfield_fallback	pass	0	0	none	call:<expr>.as_field_group,call:RendererWithoutBoundFieldClassAttribute,call:UserForm
+forms_tests.tests.test_forms.RendererTests.test_default	pass	0	0	none	call:Form,call:get_default_renderer
+forms_tests.tests.test_forms.RendererTests.test_get_context_errors	pass	0	0	none	call:CustomRenderer,call:Form,call:get_context,operator
+forms_tests.tests.test_forms.RendererTests.test_kwarg_class	pass	0	0	none	call:CustomRenderer,call:Form
+forms_tests.tests.test_forms.RendererTests.test_kwarg_instance	pass	0	0	none	call:CustomRenderer,call:Form
+forms_tests.tests.test_forms.TemplateTests.test_basic_processing_in_view	pass	0	0	none	call:Context,call:UserRegistration,call:ValidationError,call:form.is_valid,call:my_function,call:self.cleaned_data.get,render
+forms_tests.tests.test_forms.TemplateTests.test_custom_field_render_template	pass	0	0	none	call:MyForm,render
+forms_tests.tests.test_forms.TemplateTests.test_custom_field_template	pass	0	0	none	call:MyForm,render
+forms_tests.tests.test_forms.TemplateTests.test_iterate_checkboxes	pass	0	0	none	call:Context,call:SongForm,render
+forms_tests.tests.test_forms.TemplateTests.test_iterate_radios	pass	0	0	none	call:Context,call:FrameworkForm,render
+forms_tests.tests.test_forms.TemplateTests.test_templates_with_forms	pass	0	0	none	call:Context,call:UserRegistration,call:ValidationError,call:self.cleaned_data.get,render
+forms_tests.tests.test_formsets.AllValidTests.test_invalid	pass	0	0	none	call:ChoiceFormSet,call:all_valid,call:formset_factory
+forms_tests.tests.test_formsets.AllValidTests.test_valid	pass	0	0	none	call:ChoiceFormSet,call:all_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max	pass	0	0	none	call:AbsoluteMaxFavoriteDrinksFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_invalid	pass	0	0	none	call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_with_max_num	pass	0	0	none	call:LimitedFavoriteDrinksFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_basic_formset	pass	0	0	none	call:formset.is_valid,call:formset_class,call:has_changed,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_blank_form_unfilled	pass	0	0	none	call:formset.is_valid,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_can_delete_extra_formset_forms	pass	0	0	none	call:ChoiceFormFormset,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_clean_hook	pass	0	0	none	call:FavoriteDrinksFormSet,call:formset.is_valid,call:formset.non_form_errors
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_custom_renderer	pass	0	0	none	call:ChoiceFormSet,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_default_absolute_max	pass	0	0	none	call:FavoriteDrinksFormSet,call:formset.is_valid,call:formset.non_form_errors
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_delete_prefilled_data	pass	0	0	none	call:formset.is_valid,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_disable_delete_extra_formset_forms	pass	0	0	none	call:ChoiceFormFormset,call:formset._should_delete_form,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_displaying_more_than_one_blank_form	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_ordered_fields	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_permitted_ignored_empty_form	pass	0	0	none	call:ArticleFormSet
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_default_renderer	pass	0	0	none	call:ChoiceFormSet,call:CustomRenderer,call:formset_factory,call:get_default_renderer
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_default_renderer_class	pass	0	0	none	call:ChoiceFormSet,call:formset_factory,call:get_default_renderer
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_empty_form	pass	0	0	none	call:FormSet,call:formset_factory,call:hasattr
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset	pass	0	0	none	call:FormSet,call:formset_factory,call:hasattr
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset_dynamic	pass	0	0	none	call:DynamicFormSet,call:formset_factory,call:hasattr
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_calls_forms_is_valid	pass	0	0	none	call:<call>.is_valid,call:AnotherChoiceFormSet,call:formset.is_valid,call:formset_factory,call:super
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_error_class	pass	0	0	none	call:FavoriteDrinksFormSet
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_has_changed	pass	0	0	none	call:formset_class,call:has_changed,call:invalid_formset.is_valid,call:kwargs.setdefault,call:prefixed,call:valid_formset.is_valid
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_initial_data	pass	0	0	none	call:form.as_ul,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_iteration	pass	0	0	none	call:<call>.__getitem__,call:ChoiceFormset,call:ReverseChoiceFormset,call:formset_factory,call:super
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_name	pass	0	0	none	call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_nonzero	pass	0	0	none	call:ChoiceFormset,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_splitdatetimefield	pass	0	0	none	call:SplitDateTimeFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count	pass	0	0	none	call:formset.total_error_count,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors	pass	0	0	none	call:ChoiceFormSet,call:formset.total_error_count,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag_custom_error	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory,call:has_changed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_unchanged_forms	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory,call:has_changed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation	pass	0	0	none	call:formset.is_valid,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation_count	pass	0	0	none	call:Counter,call:formset.is_valid,call:formset_class,call:func,call:kwargs.setdefault,call:make_method_counter,call:mock.patch,call:prefixed,mock
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_custom_widget	pass	0	0	none	call:ArticleFormSet,call:form.as_ul,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form	pass	0	0	none	call:FavoriteDrinkFormset,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag	pass	0	0	none	call:CheckFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_ordering_and_deletion	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering_custom_widget	pass	0	0	none	call:ArticleFormSet,call:form.as_ul,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_hard_limit_on_instantiated_forms	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_html_safe	pass	0	0	none	call:formset.__html__,call:formset_class,call:hasattr,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_increase_hard_limit	pass	0	0	none	call:ChoiceFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_invalid_deleted_form_with_ordering	pass	0	0	none	call:FavoriteDrinkFormset,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limited_max_forms_two	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_extra_lest_than_max_num	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_max_forms	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_field_names	pass	0	0	none	
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_prefix	pass	0	0	none	call:FavoriteDrinksFormSet
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_with_initial_data	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero_with_initial	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_data	pass	0	0	none	call:ChoiceFormSet,call:form.as_ul,call:formset.empty_form.as_ul,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_form_result_in_one	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_than_max_num	pass	0	0	none	call:LimitedFavoriteDrinkFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors	pass	0	0	none	call:FavoriteDrinksFormSet,call:formset.is_valid,call:formset.non_form_errors
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors_run_full_clean	pass	0	0	none	call:ChoiceFormSet,call:ValidationError,call:formset.non_form_errors,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_ordering_blank_fieldsets	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr	pass	0	0	none	call:formset_class,call:formset_factory,call:invalid_formset.full_clean,call:invalid_formset_non_form_errors_only.full_clean,call:kwargs.setdefault,call:partially_invalid_formset.full_clean,call:prefixed,call:valid_formset.full_clean
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr_do_not_trigger_validation	pass	0	0	none	call:formset.is_valid,call:formset_class,call:kwargs.setdefault,call:mock.patch.object,call:mocked_full_clean.assert_called,call:mocked_full_clean.assert_not_called,call:prefixed,mock
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled	pass	0	0	none	call:formset.is_valid,call:formset_class,call:kwargs.setdefault,call:prefixed
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled_2	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_single_form_completed	pass	0	0	none	call:ChoiceFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_can_be_overridden	pass	0	0	none	call:ChoiceFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_uses_renderer_value	pass	0	0	none	call:ChoiceFormSet,call:formset_factory
+forms_tests.tests.test_formsets.FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion	pass	0	0	none	call:CheckFormSet,call:formset.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_div	pass	0	0	none	call:self.formset.as_div
+forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_p	pass	0	0	none	call:self.formset.as_p
+forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_table	pass	0	0	none	call:self.formset.as_table
+forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_ul	pass	0	0	none	call:self.formset.as_ul
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_invalid	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_with_max_num	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_basic_formset	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_blank_form_unfilled	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_can_delete_extra_formset_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_clean_hook	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_custom_renderer	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_default_absolute_max	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_delete_prefilled_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_disable_delete_extra_formset_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_displaying_more_than_one_blank_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_ordered_fields	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_permitted_ignored_empty_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_default_renderer	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_default_renderer_class	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_empty_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset_dynamic	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_calls_forms_is_valid	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_error_class	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_has_changed	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_iteration	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_name	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_nonzero	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_splitdatetimefield	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag_custom_error	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_unchanged_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation_count	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_custom_widget	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_ordering_and_deletion	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering_custom_widget	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_hard_limit_on_instantiated_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_html_safe	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_increase_hard_limit	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_invalid_deleted_form_with_ordering	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limited_max_forms_two	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_extra_lest_than_max_num	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_max_forms	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_field_names	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_prefix	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_with_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero_with_initial	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_form_result_in_one	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_than_max_num	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors_run_full_clean	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_ordering_blank_fieldsets	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr_do_not_trigger_validation	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled_2	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_single_form_completed	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_can_be_overridden	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_uses_renderer_value	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_div	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_p	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_table	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_ul	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_multipart	pass	0	0	none	call:<call>,call:<call>.is_multipart,call:formset_factory
+forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_valid	pass	0	0	none	call:EmptyFsetWontValidateFormset,call:ValidationError,call:formset.is_valid,call:formset2.is_valid,call:formset_factory
+forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_media	pass	0	0	none	call:<call>,call:formset_factory
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_customize_management_form_error	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_empty_forms_are_unbound	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_form_errors_are_caught_by_formset	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_management_form_invalid_data	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_no_data_error	skip	0	0	not-run:skip	
+forms_tests.tests.test_formsets.TestIsBoundBehavior.test_with_management_data_attrs_work_fine	skip	0	0	not-run:skip	
+forms_tests.tests.test_i18n.FormsI18nTests.test_blank_choice_label	pass	0	0	none	call:SomeForm,call:f.as_p,call:get_blank_choice_label,call:textwrap.dedent
+forms_tests.tests.test_i18n.FormsI18nTests.test_lazy_labels	pass	0	0	none	call:SomeForm,call:f.as_p
+forms_tests.tests.test_i18n.FormsI18nTests.test_non_ascii_choices	pass	0	0	none	call:SomeForm,call:f.as_p
+forms_tests.tests.test_i18n.FormsI18nTests.test_non_ascii_label	pass	0	0	none	call:<expr>.label_tag,call:<expr>.legend_tag,call:SomeForm
+forms_tests.tests.test_i18n.FormsI18nTests.test_select_translated_text	pass	0	0	none	call:CopyForm
+forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_blank_choice_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_lazy_labels	skip	0	0	not-run:skip	
+forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_non_ascii_choices	skip	0	0	not-run:skip	
+forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_non_ascii_label	skip	0	0	not-run:skip	
+forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_select_translated_text	skip	0	0	not-run:skip	
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_dateField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_dateField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_localized_dateField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomDateInputFormatsTests.test_localized_dateField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_dateTimeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_dateTimeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_localized_dateTimeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomDateTimeInputFormatsTests.test_localized_dateTimeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_localized_timeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_localized_timeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_timeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.CustomTimeInputFormatsTests.test_timeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField	pass	4	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField_with_inputformat	pass	5	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField_with_inputformat	pass	5	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField	pass	4	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField_with_inputformat	pass	5	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField_with_inputformat	pass	6	2	partial	
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField	pass	4	2	partial	
+forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField_with_inputformat	pass	4	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField	pass	3	2	partial	
+forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField_with_inputformat	pass	3	2	partial	
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_combine_media	pass	0	0	none	call:MyWidget1,call:MyWidget2
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_construction	pass	0	0	none	operator
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_media_deduplication	pass	0	0	none	operator
+forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class	pass	0	1	none-unencodable	call:SimpleJS,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_css_deduplication	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_empty	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_invalid_type	pass	0	0	none	call:InvalidType,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_add_js_deduplication	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_combine_media	pass	0	0	none	call:MyWidget1,call:MyWidget2,call:MyWidget3,call:MyWidget4
+forms_tests.tests.test_media.FormsMediaTestCase.test_construction	pass	0	0	none	call:MyWidget,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_form_media	pass	0	0	none	call:AnotherForm,call:Context,call:FormWithMedia,call:MyForm,call:MyWidget1,call:MyWidget2,call:MyWidget3,render
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe	pass	0	0	none	attribute,call:hasattr,call:media.__html__,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_css	pass	1	0	partial	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_deduplication	pass	2	0	partial	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_js	pass	1	0	partial	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe_string_merging	pass	2	0	partial	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_deduplication	pass	0	0	none	operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_dsl	pass	0	0	none	call:MyWidget1
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance	pass	0	0	none	call:MyWidget7,call:MyWidget8
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_extends	pass	0	0	none	call:MyWidget11
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_from_property	pass	0	0	none	call:MyWidget10,call:MyWidget9,call:property
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_single_type	pass	0	0	none	call:MyWidget12
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_property	pass	0	0	none	call:MyWidget4,call:MyWidget5,call:property,call:super,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_media_property_parent_references	pass	0	0	none	call:MyWidget6,call:property,call:super,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge	pass	0	0	none	call:Media.merge
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_css_three_way	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way2	pass	0	0	none	attribute,operator
+forms_tests.tests.test_media.FormsMediaTestCase.test_merge_warning	pass	0	0	none	call:Media.merge
+forms_tests.tests.test_media.FormsMediaTestCase.test_multi_media	pass	0	0	none	call:MultimediaWidget
+forms_tests.tests.test_media.FormsMediaTestCase.test_multi_widget	pass	0	0	none	call:<call>.__init__,call:MyMultiWidget,call:super
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_attrs_conflict	pass	0	0	none	render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_string_path_with_attrs	pass	0	0	none	render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_css_with_attrs	pass	0	0	none	render
+forms_tests.tests.test_media.FormsMediaTestCase.test_render_js_with_attrs	pass	0	0	none	render
+forms_tests.tests.test_media.MediaAssetTestCase.test_eq	pass	0	0	none	
+forms_tests.tests.test_media.MediaAssetTestCase.test_hash	pass	0	0	none	call:hash,operator
+forms_tests.tests.test_media.MediaAssetTestCase.test_init	pass	0	0	none	attribute
+forms_tests.tests.test_media.MediaAssetTestCase.test_path	pass	0	0	none	attribute
+forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_conflict	pass	0	0	none	render
+forms_tests.tests.test_media.MediaAssetTestCase.test_render_attrs_multiple_conflicts	pass	0	0	none	render
+forms_tests.tests.test_media.MediaAssetTestCase.test_repr	pass	0	0	none	operator
+forms_tests.tests.test_media.MediaAssetTestCase.test_str	pass	0	0	none	operator
+forms_tests.tests.test_media.ScriptTestCase.test_init_with_src_kwarg	pass	0	0	none	attribute
+forms_tests.tests.test_media.ScriptTestCase.test_render_attrs_conflict	pass	0	0	none	render
+forms_tests.tests.test_media.ScriptTestCase.test_render_with_attrs	pass	0	0	none	render
+forms_tests.tests.test_media.ScriptTestCase.test_str	pass	0	0	none	operator
+forms_tests.tests.test_media.StylesheetTestCase.test_init_with_href_kwarg	pass	0	0	none	attribute
+forms_tests.tests.test_media.StylesheetTestCase.test_render_attrs_conflict	pass	0	0	none	render
+forms_tests.tests.test_media.StylesheetTestCase.test_render_with_attrs	pass	0	0	none	render
+forms_tests.tests.test_media.StylesheetTestCase.test_str	pass	0	0	none	operator
+forms_tests.tests.test_renderers.BaseTemplateRendererTests.test_get_renderer	pass	0	0	none	attribute,render
+forms_tests.tests.test_renderers.DjangoTemplatesTests.test_installed_apps_template_found	pass	0	0	none	call:os.path.abspath,call:os.path.dirname,call:self.renderer,render
+forms_tests.tests.test_renderers.Jinja2Tests.test_installed_apps_template_found	skip	0	0	not-run:skip	
+forms_tests.tests.test_renderers.TemplatesSettingTests.test_installed_apps_template_found	pass	0	0	none	call:os.path.abspath,call:os.path.dirname,call:self.renderer,render
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_copy	pass	0	0	none	call:ErrorDict,call:ErrorList,call:ValidationError,call:copy.deepcopy,call:e.as_data,call:e_copy.as_data
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_copy_attributes	pass	0	0	none	call:CustomRenderer,call:ErrorDict
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_html_safe	pass	0	0	none	call:ErrorDict,call:e.__html__,call:hasattr
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_is_dict	pass	0	0	none	call:ErrorDict
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_is_json_serializable	pass	0	0	none	call:ErrorDict,call:ErrorList,call:ValidationError
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_list_copy	pass	0	0	none	call:ErrorList,call:ValidationError,call:e.as_data,call:e_copy.as_data
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_list_copy_attributes	pass	0	0	none	call:CustomRenderer,call:ErrorList
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_list_html_safe	pass	0	0	none	call:ErrorList,call:e.__html__,call:hasattr
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_field_mixin_as_hidden_must_be_implemented	pass	0	0	none	call:RenderableFieldMixin,call:mixin.as_hidden
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_field_mixin_as_widget_must_be_implemented	pass	0	0	none	call:RenderableFieldMixin,call:mixin.as_widget
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_flatatt	pass	0	0	none	call:flatatt
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_flatatt_no_side_effects	pass	0	0	none	call:flatatt
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_get_context_must_be_implemented	pass	0	0	none	call:RenderableMixin,call:get_context
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_pretty_name	pass	0	0	none	call:pretty_name
+forms_tests.tests.test_utils.FormsUtilsTestCase.test_validation_error	pass	1	0	partial	call:ErrorDict,call:ErrorList,call:ValidationError,call:VeryBadError,operator
+forms_tests.tests.test_validators.TestFieldWithValidators.test_all_errors_get_reported	pass	1	0	partial	call:UserForm,call:form.is_valid
+forms_tests.tests.test_validators.TestFieldWithValidators.test_field_validators_can_be_any_iterable	pass	0	0	none	call:UserForm,call:form.is_valid
+forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_char_field	pass	1	0	partial	attribute,call:MyForm,call:form.is_valid,operator
+forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_decimal_field	pass	0	0	none	call:MyForm,call:form.is_valid
+forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_file_field	pass	0	0	none	call:MyForm,call:SimpleUploadedFile,call:form.is_valid
+forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_integer_field	pass	0	0	none	call:MyForm,call:form.is_valid,operator
+forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_null_character	pass	0	0	none	call:MyForm,call:form.is_valid
+forms_tests.tests.test_widgets.LiveWidgetTests.test_textarea_trailing_newlines	skip	0	0	not-run:skip	
+forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_char	pass	0	0	none	call:EmptyCharLabelChoiceForm,call:f.as_p
+forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_char_none	pass	0	0	none	call:EmptyCharLabelNoneChoiceForm,call:f.as_p
+forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_integer	pass	0	0	none	call:EmptyIntegerLabelChoiceForm,call:f.as_p
+forms_tests.tests.tests.EmptyLabelTestCase.test_get_display_value_on_none	pass	0	0	none	call:ChoiceModel.objects.create,call:m.get_choice_integer_display
+forms_tests.tests.tests.EmptyLabelTestCase.test_html_rendering_of_prepopulated_models	pass	0	0	none	call:ChoiceModel,call:EmptyIntegerLabelChoiceForm,call:f.as_p
+forms_tests.tests.tests.EmptyLabelTestCase.test_save_empty_label_forms	pass	0	0	none	call:<call>,call:f.is_valid,call:f.save,call:form,call:getattr
+forms_tests.tests.tests.FormsModelTestCase.test_boundary_conditions	pass	0	0	none	call:BoundaryForm,call:f.is_valid
+forms_tests.tests.tests.FormsModelTestCase.test_formfield_initial	pass	0	0	none	call:<expr>.as_widget,call:Defaults,call:DefaultsForm,call:ExcludingForm,call:f.is_valid,call:f.save,operator
+forms_tests.tests.tests.FormsModelTestCase.test_unicode_filename	pass	0	0	none	call:FileForm,call:FileModel.objects.create,call:SimpleUploadedFile,call:f.is_valid,call:m.delete,call:m.file.delete
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_char	skip	0	0	not-run:skip	
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_char_none	skip	0	0	not-run:skip	
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_integer	skip	0	0	not-run:skip	
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_get_display_value_on_none	skip	0	0	not-run:skip	
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_html_rendering_of_prepopulated_models	skip	0	0	not-run:skip	
+forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_save_empty_label_forms	skip	0	0	not-run:skip	
+forms_tests.tests.tests.ManyToManyExclusionTestCase.test_m2m_field_exclusion	pass	0	0	none	call:ChoiceFieldExclusionForm,call:ChoiceFieldModel.objects.create,call:ChoiceOptionModel.objects.create,call:form.is_valid,call:form.save
+forms_tests.tests.tests.ModelFormCallableModelDefault.test_callable_default_hidden_widget_value_not_overridden	pass	0	0	none	call:FieldWithCallableDefaultsModelForm,call:form.as_p
+forms_tests.tests.tests.ModelFormCallableModelDefault.test_callable_initial_value	pass	0	0	none	call:<call>.as_p,call:ChoiceFieldForm,call:ChoiceOptionModel.objects.create
+forms_tests.tests.tests.ModelFormCallableModelDefault.test_initial_instance_value	pass	0	0	none	call:<call>.as_p,call:ChoiceFieldForm,call:ChoiceOptionModel.objects.create,call:ChoiceOptionModel.objects.exclude
+forms_tests.tests.tests.ModelFormCallableModelDefault.test_no_empty_option	pass	0	0	none	call:ChoiceFieldForm,call:ChoiceOptionModel.objects.create
+forms_tests.tests.tests.RelatedModelFormTests.test_invalid_loading_order	pass	0	0	none	call:ModelFormMetaclass,call:models.ForeignKey
+forms_tests.tests.tests.RelatedModelFormTests.test_valid_loading_order	pass	0	0	none	call:ModelFormMetaclass,call:issubclass,call:models.ForeignKey
+forms_tests.tests.tests.TestTicket14567.test_empty_queryset_return	pass	0	0	none	call:ChoiceOptionModel.objects.create,call:OptionalMultiChoiceModelForm,call:form.is_valid
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_get_context_does_not_mutate_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_exception	pass	0	1	none-unencodable	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_check_test	pass	0	4	none-unencodable	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_false	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_int	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_true	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_render_value	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_from_datadict	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_from_datadict_string_int	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxinput.CheckboxInputTest.test_value_omitted_from_data	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_doesnt_localize_input_value	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_label	pass	0	1	none-unencodable	call:TestForm,call:bound_field.label_tag,call:bound_field.legend_tag
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_nested_choices	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_nested_choices_without_id	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_render_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_render_value	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_render_value_multiple	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_separate_ids	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_separate_ids_constructor	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_use_required_attribute	pass	3	0	partial	call:self.widget
+forms_tests.widget_tests.test_checkboxselectmultiple.CheckboxSelectMultipleTest.test_value_omitted_from_data	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_deepcopy	pass	0	0	none	call:copy.deepcopy,call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_optgroups_integer_choices	pass	0	0	none	call:<call>.optgroups,call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_options	pass	0	0	none	call:<call>.options,call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_list	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_choicewidget.ChoiceWidgetTest.test_renders_required_when_possible_to_select_empty_field_str	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_checked_returns_false_only_if_not_required	pass	0	1	none-unencodable	attribute,call:SimpleUploadedFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders	pass	0	1	none-unencodable	call:FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders_only_if_initial	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_clear_input_renders_only_if_not_required	pass	0	1	none-unencodable	attribute,call:FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_fieldset	pass	0	0	none	call:FakeFieldFile,call:TestForm,render
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_does_not_mask_exceptions	pass	0	1	none-unencodable	call:FailingURLFieldFile,call:ValueError
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_html_escaped	pass	0	1	none-unencodable	call:StrangeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_multiple_error	pass	0	0	none	
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_as_subwidget	pass	0	1	none-unencodable	call:FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_checked	pass	0	1	none-unencodable	call:FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_disabled	pass	0	1	none-unencodable	call:FakeFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_render_no_disabled	pass	0	0	none	call:FakeFieldFile,call:TestForm,logging,render
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_return_false_if_url_does_not_exists	pass	0	1	none-unencodable	call:NoURLFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_url_as_property	pass	0	1	none-unencodable	call:URLFieldFile
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_use_required_attribute	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_clearablefileinput.ClearableFileInputTest.test_value_omitted_from_data	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_colorinput.ColorInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_format	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_l10n	pass	1	0	full-environment	
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_render_value	pass	1	0	partial	operator
+forms_tests.widget_tests.test_dateinput.DateInputTest.test_string	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_l10n	pass	1	0	full-environment	
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_formatted	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_datetimeinput.DateTimeInputTest.test_render_value	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_multiple_default	pass	0	0	none	call:MultipleFileInput
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_multiple_error	pass	0	0	none	
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_render	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_use_required_attribute	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_from_datadict_multiple	pass	0	2	none-unencodable	call:MultipleFileInput,call:SimpleUploadedFile
+forms_tests.widget_tests.test_fileinput.FileInputTest.test_value_omitted_from_data	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_hiddeninput.HiddenInputTest.test_use_required_attribute	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_input.InputTests.test_attrs_with_type	pass	1	1	partial	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs_constructor	pass	4	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_attrs_multiple	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_increment_id	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_multiple	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiplehiddeninput.MultipleHiddenInputTest.test_render_single	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_constructor_attrs	pass	0	1	none-unencodable	call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_constructor_attrs_with_type	pass	0	2	none-unencodable	call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_deepcopy	pass	0	0	none	call:DeepCopyWidget,call:copy.deepcopy
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_fieldset	pass	0	0	none	call:ComplexField,call:TestForm,render
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_needs_multipart_false	pass	0	0	none	attribute,call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_needs_multipart_true	pass	0	0	none	attribute,call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_nested_multiwidget	pass	0	1	none-unencodable	call:ComplexMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_no_whitespace_between_widgets	pass	0	1	none-unencodable	call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_subwidgets_name	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_text_inputs	pass	0	4	none-unencodable	call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_from_datadict_subwidgets_name	pass	4	0	full-builtin	
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_omitted_from_data	pass	0	4	none-unencodable	call:MyMultiWidget
+forms_tests.widget_tests.test_multiwidget.MultiWidgetTest.test_value_omitted_from_data_subwidgets_name	pass	4	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_l10n	pass	1	0	full-environment	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_false	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_true	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_1	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_2	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_3	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_false	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_true	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_nullbooleanselect.NullBooleanSelectTest.test_render_value_unknown	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_numberinput.NumberInputTests.test_attrs_not_localized	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_numberinput.NumberInputTests.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render_ignore_value	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_passwordinput.PasswordInputTest.test_render_value_true	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_constructor	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_constructor_generator	pass	0	1	none-unencodable	call:get_choices,call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_escaping	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_optgroup	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_inner	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_select_outer	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_choices_unicode	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_class_attrs	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_compare_to_str	pass	3	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_constructor_attrs	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_deepcopy	pass	0	0	none	call:copy.deepcopy,call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_doesnt_localize_input_value	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_nested_choices	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_optgroups_integer_choices	pass	0	0	none	call:<call>.optgroups,call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_options	pass	0	0	none	call:<call>.options,call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render_as_subwidget	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render_attrs	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render_label_value	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_render_selected	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_renders_required_when_possible_to_select_empty_field_list	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_renders_required_when_possible_to_select_empty_field_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_radioselect.RadioSelectTest.test_renders_required_when_possible_to_select_empty_field_str	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_searchinput.SearchInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_choices_constructor	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_choices_constructor_generator	pass	0	2	none-unencodable	call:get_choices
+forms_tests.widget_tests.test_select.SelectTest.test_choices_escaping	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_choices_optgroup	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_choices_select_inner	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_choices_select_outer	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_choices_unicode	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_compare_to_str	pass	3	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_constructor_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_select.SelectTest.test_deepcopy	pass	0	0	none	call:copy.deepcopy,call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_doesnt_localize_option_value	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_doesnt_render_required_when_impossible_to_select_empty_field	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_doesnt_render_required_when_no_choices_are_available	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_select.SelectTest.test_optgroups	pass	0	0	none	call:<call>.optgroups,call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_optgroups_integer_choices	pass	0	0	none	call:<call>.optgroups,call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_options	pass	0	0	none	call:<call>.options,call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_render	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_render_as_subwidget	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_render_label_value	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_render_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_render_selected	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_renders_required_when_possible_to_select_empty_field_list	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_renders_required_when_possible_to_select_empty_field_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_select.SelectTest.test_renders_required_when_possible_to_select_empty_field_str	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_input_format	pass	6	0	full-environment	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_months	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_format_value	pass	16	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_l10n	pass	5	0	partial	attribute
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_datetime	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_invalid_date	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_none	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_string	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_empty_label	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_required	pass	0	0	none	call:GetNotRequiredDate,call:GetRequiredDate
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict	pass	9	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_omitted_from_data	pass	5	0	full-builtin	
+forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_years_rendered_without_separator	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_compare_string	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_format_value	pass	3	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_multiple_options_same_value	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_multiple_values_invalid	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_optgroup_select_multiple	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_render_multiple_selected	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_render_none	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_render_selected	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_render_value_label	pass	1	0	partial	call:self.widget
+forms_tests.widget_tests.test_selectmultiple.SelectMultipleTest.test_value_omitted_from_data	pass	2	0	partial	call:self.widget
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_constructor_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_constructor_different_attrs	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_formatting	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_date_and_time	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_datetime	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splitdatetimewidget.SplitDateTimeWidgetTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_constructor_different_attrs	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_fieldset_with_unhidden_field	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_l10n	pass	1	0	full-environment	
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_splithiddendatetimewidget.SplitHiddenDateTimeWidgetTest.test_render_value	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_telinput.TelInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_escaping	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_textarea.TextareaTest.test_mark_safe	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_render_empty	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textarea.TextareaTest.test_render_required	pass	0	1	none-unencodable	attribute
+forms_tests.widget_tests.test_textinput.TextInputTest.test_attrs_precedence	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_attrs_safestring	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_constructor_attrs	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_boolean	pass	2	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_custom_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_quoted	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_unicode	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_render_value	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_textinput.TextInputTest.test_use_required_attribute	pass	3	0	full-builtin	
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_fieldset	pass	0	0	none	call:TestForm,render
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_format	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_l10n	pass	1	0	full-environment	
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_render_none	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_render_value	pass	3	0	partial	operator
+forms_tests.widget_tests.test_timeinput.TimeInputTest.test_string	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_widget.WidgetTests.test_attr_false_not_rendered	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_widget.WidgetTests.test_format_value	pass	4	1	partial	call:DatabaseDefault,call:Value
+forms_tests.widget_tests.test_widget.WidgetTests.test_no_trailing_newline_in_attrs	pass	1	0	full-builtin	
+forms_tests.widget_tests.test_widget.WidgetTests.test_value_omitted_from_data	pass	2	0	full-builtin	
+signing.tests.TestBase62.test_base62	pass	406	0	full-builtin	
+signing.tests.TestSigner.test_base64_hmac_default_algorithm_deprecation	pass	1	0	full-builtin	
+signing.tests.TestSigner.test_custom_algorithm	pass	1	0	full-builtin	
+signing.tests.TestSigner.test_decode_detects_tampering	pass	0	11	none-unencodable	call:transform
+signing.tests.TestSigner.test_default_keys_verification	pass	2	0	full-builtin	
+signing.tests.TestSigner.test_dumps_loads	pass	0	18	none-unencodable	
+signing.tests.TestSigner.test_invalid_algorithm	pass	1	0	full-builtin	
+signing.tests.TestSigner.test_invalid_sep	pass	0	0	none	
+signing.tests.TestSigner.test_sign_unsign	pass	10	0	full-builtin	
+signing.tests.TestSigner.test_sign_unsign_ignore_secret_key_fallbacks	pass	2	0	full-builtin	
+signing.tests.TestSigner.test_sign_unsign_multiple_keys	pass	2	0	full-builtin	
+signing.tests.TestSigner.test_sign_unsign_non_string	pass	6	4	partial	call:datetime.date.today
+signing.tests.TestSigner.test_sign_unsign_object	pass	9	0	full-builtin	
+signing.tests.TestSigner.test_signature	pass	9	0	partial	attribute,operator
+signing.tests.TestSigner.test_signature_with_salt	pass	4	0	partial	attribute
+signing.tests.TestSigner.test_unsign_detects_tampering	pass	6	0	partial	call:transform
+signing.tests.TestSigner.test_valid_sep	pass	3	0	full-builtin	
+signing.tests.TestSigner.test_verify_with_non_default_key	pass	2	0	full-builtin	
+signing.tests.TestSigner.test_works_with_non_ascii_keys	pass	1	0	full-builtin	
+signing.tests.TestTimestampSigner.test_timestamp_signer	pass	6	0	full-environment	
 template_tests.filter_tests.test_add.AddTests.test_add01	pass	3	0	full-builtin	
 template_tests.filter_tests.test_add.AddTests.test_add02	pass	3	0	full-builtin	
 template_tests.filter_tests.test_add.AddTests.test_add03	pass	3	0	full-builtin	
@@ -6,8 +1090,8 @@ template_tests.filter_tests.test_add.AddTests.test_add04	pass	3	0	full-builtin
 template_tests.filter_tests.test_add.AddTests.test_add05	pass	3	0	full-builtin	
 template_tests.filter_tests.test_add.AddTests.test_add06	pass	3	0	full-builtin	
 template_tests.filter_tests.test_add.AddTests.test_add07	pass	3	0	full-builtin	
-template_tests.filter_tests.test_add.AddTests.test_add08	pass	0	6	none-unencodable	call:gettext_lazy
-template_tests.filter_tests.test_add.AddTests.test_add09	pass	0	6	none-unencodable	call:gettext_lazy
+template_tests.filter_tests.test_add.AddTests.test_add08	pass	3	0	full-builtin	
+template_tests.filter_tests.test_add.AddTests.test_add09	pass	3	0	full-builtin	
 template_tests.filter_tests.test_add.FunctionTests.test_add	pass	1	0	full-builtin	
 template_tests.filter_tests.test_addslashes.AddslashesTests.test_addslashes01	pass	4	0	full-builtin	
 template_tests.filter_tests.test_addslashes.AddslashesTests.test_addslashes02	pass	4	0	full-builtin	
@@ -268,7 +1352,7 @@ template_tests.filter_tests.test_stringformat.StringformatTests.test_stringforma
 template_tests.filter_tests.test_stringformat.StringformatTests.test_stringformat02	pass	4	0	full-builtin	
 template_tests.filter_tests.test_striptags.FunctionTests.test_non_string_input	pass	1	0	full-builtin	
 template_tests.filter_tests.test_striptags.FunctionTests.test_strip	pass	1	0	full-builtin	
-template_tests.filter_tests.test_striptags.FunctionTests.test_strip_lazy_string	pass	0	1	none-unencodable	call:lazystr
+template_tests.filter_tests.test_striptags.FunctionTests.test_strip_lazy_string	pass	1	0	partial	call:lazystr
 template_tests.filter_tests.test_striptags.StriptagsTests.test_striptags01	pass	4	0	full-builtin	
 template_tests.filter_tests.test_striptags.StriptagsTests.test_striptags02	pass	4	0	full-builtin	
 template_tests.filter_tests.test_time.FunctionTests.test_inputs	pass	2	0	partial	call:time_filter
@@ -279,7 +1363,7 @@ template_tests.filter_tests.test_time.TimeTests.test_time01	pass	2	10	partial
 template_tests.filter_tests.test_time.TimeTests.test_time02	pass	2	10	partial	call:self.now_tz.tzinfo.tzname
 template_tests.filter_tests.test_time.TimeTests.test_time03	pass	6	4	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time04	pass	5	4	partial	
-template_tests.filter_tests.test_time.TimeTests.test_time05	pass	5	4	partial	
+template_tests.filter_tests.test_time.TimeTests.test_time05	pass	2	10	partial	
 template_tests.filter_tests.test_time.TimeTests.test_time06	pass	5	4	partial	
 template_tests.filter_tests.test_timesince.FunctionTests.test_explicit_date	pass	1	0	full-builtin	
 template_tests.filter_tests.test_timesince.FunctionTests.test_no_args	pass	1	0	full-builtin	
@@ -300,8 +1384,8 @@ template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	pass	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14	pass	2	10	partial	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince15	pass	2	10	partial	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince16	pass	2	10	partial	
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	pass	5	4	partial	
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	pass	5	4	partial	
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	pass	2	10	partial	
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	pass	2	10	partial	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	pass	2	10	partial	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince20	pass	5	4	partial	
 template_tests.filter_tests.test_timeuntil.FunctionTests.test_explicit_date	pass	1	0	full-builtin	
@@ -321,8 +1405,8 @@ template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09	pass	
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	pass	2	10	partial	
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	pass	2	10	partial	
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	pass	2	10	partial	
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	pass	5	4	partial	
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14	pass	5	4	partial	
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	pass	2	10	partial	
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14	pass	2	10	partial	
 template_tests.filter_tests.test_title.FunctionTests.test_non_string_input	pass	1	0	full-builtin	
 template_tests.filter_tests.test_title.FunctionTests.test_title	pass	1	0	full-builtin	
 template_tests.filter_tests.test_title.FunctionTests.test_unicode	pass	1	0	full-builtin	
@@ -357,7 +1441,7 @@ template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate_
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_autoescape	pass	1	0	full-builtin	
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_autoescape_off	pass	1	0	full-builtin	
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_list	pass	1	0	full-builtin	
-template_tests.filter_tests.test_unordered_list.FunctionTests.test_list_gettext	pass	0	1	none-unencodable	call:gettext_lazy
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_list_gettext	pass	1	0	full-builtin	
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested	pass	1	0	full-builtin	
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested2	pass	1	0	full-builtin	
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested3	pass	1	0	full-builtin	
@@ -440,7 +1524,7 @@ template_tests.filter_tests.test_wordwrap.FunctionTests.test_indent	pass	1	0	ful
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_indent2	pass	1	0	full-builtin	
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_non_string_input	pass	1	0	full-builtin	
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap	pass	1	0	full-builtin	
-template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_lazy_string	pass	0	1	none-unencodable	call:lazystr
+template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_lazy_string	pass	1	0	partial	call:lazystr
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_long_text	pass	1	0	full-builtin	
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_preserve_newlines	pass	3	0	full-builtin	
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_preserve_whitespace	pass	4	0	full-builtin	
@@ -681,13 +1765,13 @@ template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_nonce_is_e
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_with_nonce_in_context	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_css_and_js	pass	0	0	none	call:Context,call:Media,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_output_is_safe	pass	0	0	none	call:Context,call:Media,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_script_with_conflicting_nonce_raises	pass	0	0	none	call:Context,call:Media,call:Script,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,call:Media,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_nonce_in_context	pass	0	0	none	call:Context,call:Media,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_script_object	pass	0	0	none	call:Context,call:Media,call:Script,render
-template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,call:Media,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_css_and_js	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_output_is_safe	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_script_with_conflicting_nonce_raises	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_csp_nonce_none	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_nonce_in_context	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_with_script_object	pass	0	0	none	call:Context,render
+template_tests.syntax_tests.test_csp_nonce_attr.CspNonceTagWithMediaTests.test_without_csp_nonce_in_context	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle01	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle05	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_cycle.CycleTagTests.test_cycle07	pass	0	0	none	call:self.engine.get_template
@@ -1108,27 +2192,27 @@ template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystrin
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_dict	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_dict_list_values	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_empty_get_params	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_empty_params	pass	0	24	none-unencodable	call:QueryDict,call:RequestContext,call:self.request_factory.get
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_empty_params	pass	0	24	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_lists_with_replacement	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple_args_override	pass	0	6	none-unencodable	call:QueryDict
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple_args_override	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_multiple_lists	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_non_empty_get_params	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_non_mapping_args	pass	0	24	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_non_string_dict_keys	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_all_params	pass	0	12	none-unencodable	call:RequestContext,call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_all_params_custom_querydict	pass	0	6	none-unencodable	call:QueryDict
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_all_params_custom_querydict	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_from_dict	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_nonexistent	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict	pass	0	6	none-unencodable	call:QueryDict,call:RequestContext,call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict_many	pass	0	18	none-unencodable	call:QueryDict,call:RequestContext,call:qd_empty_list.setlist,call:qd_list_none.setlist,call:self.request_factory.get
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_remove_querydict_many	pass	0	18	none-unencodable	call:RequestContext,call:qd_empty_list.setlist,call:qd_list_none.setlist,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_replace	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_request_get_ignored	pass	0	12	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_same_arg	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_variable	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict	pass	0	6	none-unencodable	call:self.request_factory.get
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict_and_no_request	pass	0	6	none-unencodable	call:QueryDict
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict_and_no_request	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_without_request_or_explicit_query_dict	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup02	pass	3	0	full-builtin	
@@ -1289,7 +2373,7 @@ template_tests.test_autoreloader.TemplateReloadTests.test_template_dirs_normaliz
 template_tests.test_autoreloader.TemplateReloadTests.test_watch_for_template_changes	pass	0	0	none	call:autoreload.watch_for_template_changes,call:mock.MagicMock,call:mock.call,mock
 template_tests.test_base.DebugLexerTests.test_tokenize	pass	0	0	none	call:<call>.tokenize,call:self.lexer_class
 template_tests.test_base.LexerTests.test_tokenize	pass	0	0	none	call:<call>.tokenize,call:self.lexer_class
-template_tests.test_base.TemplateTests.test_lazy_template_string	pass	0	0	none	call:Context,call:gettext_lazy,render
+template_tests.test_base.TemplateTests.test_lazy_template_string	pass	0	0	none	call:Context,render
 template_tests.test_base.TemplateTests.test_repr	pass	0	0	none	render
 template_tests.test_base.VariableDoesNotExistTests.test_str	pass	0	0	none	call:VariableDoesNotExist
 template_tests.test_base.VariableTests.test_integer_literals	pass	0	0	none	call:Variable
@@ -1489,7 +2573,7 @@ template_tests.test_partials.PartialTagsTests.test_context_available_in_response
 template_tests.test_partials.PartialTagsTests.test_full_template_from_loader	pass	0	0	none	render
 template_tests.test_partials.PartialTagsTests.test_invalid_template_name_raises_template_does_not_exist	pass	0	0	none	render
 template_tests.test_partials.PartialTagsTests.test_partial_engine_assignment_with_real_template	pass	0	0	none	render
-template_tests.test_partials.PartialTagsTests.test_partials_use_cached_loader_when_configured	pass	0	0	none	call:DjangoTemplates,call:mock.patch.object,call:mock_get_contents.assert_called_once,call:os.path.dirname,mock,operator,render
+template_tests.test_partials.PartialTagsTests.test_partials_use_cached_loader_when_configured	pass	0	0	none	attribute,call:mock.patch.object,call:mock_get_contents.assert_called_once,call:os.path.dirname,mock,operator,render
 template_tests.test_partials.PartialTagsTests.test_response_with_multiple_parts	pass	0	0	none	call:HttpResponse,call:response_with_multiple_writes.write
 template_tests.test_partials.PartialTagsTests.test_template_source_warning	pass	0	0	none	render
 template_tests.test_partials.RobustPartialHandlingTests.test_nested_partials_rendering_with_context	pass	0	0	none	call:Context,call:Origin,render
@@ -1506,11 +2590,11 @@ template_tests.test_response.SimpleTemplateResponseTest.test_headers	pass	0	0	no
 template_tests.test_response.SimpleTemplateResponseTest.test_iteration_rendered	pass	0	0	none	call:SimpleTemplateResponse,render
 template_tests.test_response.SimpleTemplateResponseTest.test_iteration_unrendered	pass	0	0	none	call:SimpleTemplateResponse,call:iteration,render
 template_tests.test_response.SimpleTemplateResponseTest.test_kwargs	pass	0	0	none	call:SimpleTemplateResponse,render
-template_tests.test_response.SimpleTemplateResponseTest.test_pickling	pass	0	0	none	call:SimpleTemplateResponse,call:getattr,call:hasattr,call:pickle.dumps,call:pickle.loads,render
-template_tests.test_response.SimpleTemplateResponseTest.test_pickling_cookie	pass	0	0	none	call:SimpleTemplateResponse,call:pickle.dumps,call:pickle.loads,render
+template_tests.test_response.SimpleTemplateResponseTest.test_pickling	pass	0	0	none	call:SimpleTemplateResponse,call:getattr,call:hasattr,operator,render
+template_tests.test_response.SimpleTemplateResponseTest.test_pickling_cookie	pass	0	0	none	call:SimpleTemplateResponse,operator,render
 template_tests.test_response.SimpleTemplateResponseTest.test_post_callbacks	pass	0	0	none	call:SimpleTemplateResponse,call:response.add_post_render_callback,render
 template_tests.test_response.SimpleTemplateResponseTest.test_render	pass	0	0	none	call:SimpleTemplateResponse,render
-template_tests.test_response.SimpleTemplateResponseTest.test_repickling	pass	0	0	none	call:SimpleTemplateResponse,call:pickle.dumps,call:pickle.loads,render
+template_tests.test_response.SimpleTemplateResponseTest.test_repickling	pass	0	0	none	call:SimpleTemplateResponse,render
 template_tests.test_response.SimpleTemplateResponseTest.test_set_content	pass	0	0	none	call:SimpleTemplateResponse,render
 template_tests.test_response.SimpleTemplateResponseTest.test_template_resolving	pass	0	0	none	call:SimpleTemplateResponse,render
 template_tests.test_response.SimpleTemplateResponseTest.test_using	skip	0	0	not-run:skip	
@@ -1518,10 +2602,10 @@ template_tests.test_response.TemplateResponseTest.test_args	pass	0	0	none	call:T
 template_tests.test_response.TemplateResponseTest.test_context_processor_priority	pass	0	0	none	call:TemplateResponse,call:self.factory.get,render
 template_tests.test_response.TemplateResponseTest.test_headers	pass	0	0	none	call:TemplateResponse,call:self.factory.get
 template_tests.test_response.TemplateResponseTest.test_kwargs	pass	0	0	none	call:TemplateResponse,call:self.factory.get,render
-template_tests.test_response.TemplateResponseTest.test_pickling	pass	0	0	none	call:TemplateResponse,call:getattr,call:hasattr,call:pickle.dumps,call:pickle.loads,call:self.factory.get,render
+template_tests.test_response.TemplateResponseTest.test_pickling	pass	0	0	none	call:TemplateResponse,call:getattr,call:hasattr,call:self.factory.get,operator,render
 template_tests.test_response.TemplateResponseTest.test_render	pass	0	0	none	call:TemplateResponse,call:self.factory.get,render
 template_tests.test_response.TemplateResponseTest.test_render_with_requestcontext	pass	0	0	none	call:TemplateResponse,call:self.factory.get,render
-template_tests.test_response.TemplateResponseTest.test_repickling	pass	0	0	none	call:SimpleTemplateResponse,call:pickle.dumps,call:pickle.loads,render
+template_tests.test_response.TemplateResponseTest.test_repickling	pass	0	0	none	call:SimpleTemplateResponse,render
 template_tests.test_response.TemplateResponseTest.test_using	skip	0	0	not-run:skip	
 template_tests.test_smartif.SmartIfTests.test_in	pass	0	0	none	call:<call>.eval,call:<call>.parse,call:IfParser
 template_tests.test_smartif.SmartIfTests.test_not	pass	0	0	none	call:<call>.eval,call:<call>.parse,call:IfParser,call:var.eval
@@ -1658,26 +2742,26 @@ utils_tests.test_choices.ChoiceIteratorTests.test_not_equal_subset	pass	0	0	none
 utils_tests.test_choices.ChoiceIteratorTests.test_not_equal_superset	pass	0	0	none	call:SimpleChoiceIterator
 utils_tests.test_choices.ChoiceIteratorTests.test_not_implemented_error_on_missing_iter	pass	0	0	none	call:InvalidChoiceIterator
 utils_tests.test_choices.FlattenChoicesTests.test_empty	pass	0	0	none	call:flatten_choices,call:generator
-utils_tests.test_choices.FlattenChoicesTests.test_nested_choices	pass	0	0	none	call:_,call:flatten_choices
-utils_tests.test_choices.FlattenChoicesTests.test_non_empty	pass	0	0	none	call:_,call:flatten_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable	pass	0	0	none	call:_,call:get_choices_spy.assert_called_once,call:get_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable_non_canonical	pass	0	0	none	call:_,call:get_choices_spy.assert_called_once,call:get_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_choices	pass	0	0	none	call:_,call:normalize_choices
+utils_tests.test_choices.FlattenChoicesTests.test_nested_choices	pass	0	0	none	call:flatten_choices
+utils_tests.test_choices.FlattenChoicesTests.test_non_empty	pass	0	0	none	call:flatten_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable	pass	0	0	none	call:get_choices_spy.assert_called_once,call:get_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_callable_non_canonical	pass	0	0	none	call:get_choices_spy.assert_called_once,call:get_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_choices	pass	0	0	none	call:normalize_choices
 utils_tests.test_choices.NormalizeFieldChoicesTests.test_empty	pass	0	0	none	call:generator,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_non_canonical	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_set	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator	pass	0	0	none	call:_,call:generator,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator_non_canonical	pass	0	0	none	call:_,call:generator,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_mapping	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable	pass	0	0	none	call:_,call:get_media_choices_spy.assert_called_once,call:get_media_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable_non_canonical	pass	0	0	none	call:_,call:get_media_choices_spy.assert_called_once,call:get_media_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable_non_canonical	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator	pass	0	0	none	call:_,call:generate_audio_choices,call:generate_media_choices,call:generate_video_choices,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator_non_canonical	pass	0	0	none	call:_,call:generator,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mapping	pass	0	0	none	call:_,call:normalize_choices
-utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mixed_mapping_and_iterable	pass	0	0	none	call:_,call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_non_canonical	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterable_set	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator	pass	0	0	none	call:generator,call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_iterator_non_canonical	pass	0	0	none	call:generator,call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_mapping	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable	pass	0	0	none	call:get_media_choices_spy.assert_called_once,call:get_media_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_callable_non_canonical	pass	0	0	none	call:get_media_choices_spy.assert_called_once,call:get_media_choices_spy.assert_not_called,call:mock.Mock,call:normalize_choices,mock
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterable_non_canonical	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator	pass	0	0	none	call:generate_audio_choices,call:generate_media_choices,call:generate_video_choices,call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_iterator_non_canonical	pass	0	0	none	call:generator,call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mapping	pass	0	0	none	call:normalize_choices
+utils_tests.test_choices.NormalizeFieldChoicesTests.test_nested_mixed_mapping_and_iterable	pass	0	0	none	call:normalize_choices
 utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_callable_returned_unmodified	pass	0	0	none	call:normalize_choices
 utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_from_iterator_returned_unmodified	pass	0	0	none	call:<expr>,call:normalize_choices
 utils_tests.test_choices.NormalizeFieldChoicesTests.test_unsupported_values_returned_unmodified	pass	0	0	none	call:normalize_choices
@@ -1729,27 +2813,27 @@ utils_tests.test_datastructures.DeferredSubDictTests.test_reflects_changes_in_pa
 utils_tests.test_datastructures.DictWrapperTests.test_dictwrapper	pass	0	0	none	call:DictWrapper
 utils_tests.test_datastructures.ImmutableListTests.test_custom_warning	pass	0	0	none	call:ImmutableList,call:d.__setitem__
 utils_tests.test_datastructures.ImmutableListTests.test_sort	pass	0	0	none	call:ImmutableList,call:d.sort
-utils_tests.test_datastructures.MultiValueDictTests.test_appendlist	pass	0	0	none	call:MultiValueDict,call:d.appendlist,call:d.getlist
-utils_tests.test_datastructures.MultiValueDictTests.test_copy	pass	0	0	none	call:MultiValueDict,call:copy_func
-utils_tests.test_datastructures.MultiValueDictTests.test_deepcopy	pass	0	0	none	call:MultiValueDict,call:copy.deepcopy
-utils_tests.test_datastructures.MultiValueDictTests.test_dict_translation	pass	0	0	none	call:MultiValueDict
-utils_tests.test_datastructures.MultiValueDictTests.test_getlist_default	pass	0	0	none	call:MultiValueDict,call:object,call:x.getlist
-utils_tests.test_datastructures.MultiValueDictTests.test_getlist_doesnt_mutate	pass	0	0	none	call:MultiValueDict,call:x.getlist
-utils_tests.test_datastructures.MultiValueDictTests.test_getlist_none_empty_values	pass	0	0	none	call:MultiValueDict,call:x.getlist
-utils_tests.test_datastructures.MultiValueDictTests.test_internal_getlist_does_mutate	pass	0	0	none	call:MultiValueDict,call:x._getlist
-utils_tests.test_datastructures.MultiValueDictTests.test_multivaluedict	pass	0	0	none	call:MultiValueDict,call:d.__getitem__,call:d.getlist,call:d.lists,call:d.setlist,call:d.setlistdefault
-utils_tests.test_datastructures.MultiValueDictTests.test_pickle	pass	0	0	none	call:MultiValueDict,call:pickle.dumps,call:pickle.loads
-utils_tests.test_datastructures.MultiValueDictTests.test_repr	pass	0	0	none	call:MultiValueDict
-utils_tests.test_datastructures.MultiValueDictTests.test_setdefault	pass	0	0	none	call:MultiValueDict,call:x.lists,call:x.setdefault
-utils_tests.test_datastructures.MultiValueDictTests.test_setitem	pass	0	0	none	call:MultiValueDict,call:x.lists
-utils_tests.test_datastructures.MultiValueDictTests.test_update_dict_arg	pass	0	0	none	call:MultiValueDict,call:x.lists
-utils_tests.test_datastructures.MultiValueDictTests.test_update_kwargs	pass	0	0	none	call:MultiValueDict,call:x.lists
-utils_tests.test_datastructures.MultiValueDictTests.test_update_multivaluedict_arg	pass	0	0	none	call:MultiValueDict,call:x.lists
-utils_tests.test_datastructures.MultiValueDictTests.test_update_no_args	pass	0	0	none	call:MultiValueDict,call:x.lists
-utils_tests.test_datastructures.MultiValueDictTests.test_update_raises_correct_exceptions	pass	0	0	none	call:MultiValueDict
-utils_tests.test_datastructures.MultiValueDictTests.test_update_too_many_args	pass	0	0	none	call:MultiValueDict
-utils_tests.test_datastructures.MultiValueDictTests.test_update_with_empty_iterable	pass	0	0	none	call:MultiValueDict
-utils_tests.test_datastructures.MultiValueDictTests.test_update_with_iterable_of_pairs	pass	0	0	none	call:MultiValueDict
+utils_tests.test_datastructures.MultiValueDictTests.test_appendlist	pass	0	0	none	call:d.appendlist,call:d.getlist
+utils_tests.test_datastructures.MultiValueDictTests.test_copy	pass	0	0	none	call:copy_func
+utils_tests.test_datastructures.MultiValueDictTests.test_deepcopy	pass	0	0	none	call:copy.deepcopy
+utils_tests.test_datastructures.MultiValueDictTests.test_dict_translation	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_getlist_default	pass	0	0	none	call:object,call:x.getlist
+utils_tests.test_datastructures.MultiValueDictTests.test_getlist_doesnt_mutate	pass	0	0	none	call:x.getlist
+utils_tests.test_datastructures.MultiValueDictTests.test_getlist_none_empty_values	pass	0	0	none	call:x.getlist
+utils_tests.test_datastructures.MultiValueDictTests.test_internal_getlist_does_mutate	pass	0	0	none	call:x._getlist
+utils_tests.test_datastructures.MultiValueDictTests.test_multivaluedict	pass	0	0	none	call:d.__getitem__,call:d.getlist,call:d.lists,call:d.setlist,call:d.setlistdefault
+utils_tests.test_datastructures.MultiValueDictTests.test_pickle	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_repr	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_setdefault	pass	0	0	none	call:x.lists,call:x.setdefault
+utils_tests.test_datastructures.MultiValueDictTests.test_setitem	pass	0	0	none	call:x.lists
+utils_tests.test_datastructures.MultiValueDictTests.test_update_dict_arg	pass	0	0	none	call:x.lists
+utils_tests.test_datastructures.MultiValueDictTests.test_update_kwargs	pass	0	0	none	call:x.lists
+utils_tests.test_datastructures.MultiValueDictTests.test_update_multivaluedict_arg	pass	0	0	none	call:x.lists
+utils_tests.test_datastructures.MultiValueDictTests.test_update_no_args	pass	0	0	none	call:x.lists
+utils_tests.test_datastructures.MultiValueDictTests.test_update_raises_correct_exceptions	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_update_too_many_args	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_update_with_empty_iterable	pass	0	0	none	
+utils_tests.test_datastructures.MultiValueDictTests.test_update_with_iterable_of_pairs	pass	0	0	none	
 utils_tests.test_datastructures.OrderedSetTests.test_bool	pass	0	0	none	call:OrderedSet
 utils_tests.test_datastructures.OrderedSetTests.test_contains	pass	0	0	none	call:OrderedSet
 utils_tests.test_datastructures.OrderedSetTests.test_discard	pass	0	0	none	call:OrderedSet,call:s.discard
@@ -1826,19 +2910,19 @@ utils_tests.test_duration.TestParseISODurationRoundtrip.test_simple	pass	2	0	ful
 utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_encoding	pass	1	0	full-builtin	
 utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_exception	pass	0	2	none-unencodable	call:ValueError
 utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_memory_view	pass	0	1	none-unencodable	call:memoryview,operator
-utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_strings_only	pass	1	0	partial	call:datetime.date.today
+utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_strings_only	pass	0	2	none-unencodable	call:datetime.date.today
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_DjangoUnicodeDecodeError	pass	1	0	full-builtin	
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception	pass	0	1	none-unencodable	call:MyString
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_lazy	pass	0	1	none-unencodable	call:SimpleLazyObject,operator
 utils_tests.test_encoding.TestEncodingUtils.test_get_default_encoding	pass	0	1	none-unencodable	call:mock.patch,mock
 utils_tests.test_encoding.TestEncodingUtils.test_repercent_broken_unicode_recursion_error	pass	1	0	partial	call:sys.getrecursionlimit
 utils_tests.test_encoding.TestEncodingUtils.test_repercent_broken_unicode_small_fragments	pass	0	1	none-unencodable	call:inspect.currentframe,call:mock.patch,call:quote,mock
-utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	pass	2	2	partial	call:Test,call:gettext_lazy
-utils_tests.test_encoding.TestEncodingUtils.test_smart_str	pass	2	2	partial	call:Test,call:gettext_lazy
+utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	pass	3	1	partial	call:Test
+utils_tests.test_encoding.TestEncodingUtils.test_smart_str	pass	3	1	partial	call:Test
 utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_complementarity	pass	22	0	full-builtin	
 utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_escape_uri_path	pass	3	0	full-builtin	
 utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_filepath_to_uri	pass	2	2	partial	call:Path
-utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_iri_to_uri	pass	8	2	partial	call:gettext_lazy,call:quote_plus
+utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_iri_to_uri	pass	9	0	partial	call:quote_plus
 utils_tests.test_encoding.TestRFC3987IEncodingUtils.test_uri_to_iri	pass	18	0	full-builtin	
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_atom1_mime_type	pass	0	0	none	call:feedgenerator.Atom1Feed
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_atom_add_item	pass	0	0	none	call:feed.add_item,call:feed.writeString,call:feedgenerator.Atom1Feed
@@ -1855,8 +2939,8 @@ utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date	pass	1	0	ful
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date_with_timezone	pass	2	0	full-builtin	
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rfc3339_date_without_time	pass	1	0	full-builtin	
 utils_tests.test_feedgenerator.FeedgeneratorTests.test_rss_mime_type	pass	0	0	none	call:feedgenerator.Rss201rev2Feed
-utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_attribute_escaping	pass	0	0	none	call:feedgenerator.Stylesheet
-utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_keeps_lazy_urls	pass	0	0	none	call:SimpleLazyObject,call:feedgenerator.Stylesheet,call:m.assert_called_once,call:m.assert_not_called,call:mock.Mock,mock
+utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_attribute_escaping	pass	0	0	none	operator
+utils_tests.test_feedgenerator.FeedgeneratorTests.test_stylesheet_keeps_lazy_urls	pass	0	0	none	call:SimpleLazyObject,call:m.assert_called_once,call:m.assert_not_called,call:mock.Mock,mock,operator
 utils_tests.test_functional.FunctionalTests.test_cached_property	pass	0	0	none	call:Class,call:SubClass,call:cached_property,call:callable,call:get,call:getattr,call:object
 utils_tests.test_functional.FunctionalTests.test_cached_property_auto_name	pass	0	0	none	call:Class,call:SubClass,call:cached_property,call:callable,call:get,call:getattr,call:object
 utils_tests.test_functional.FunctionalTests.test_cached_property_reuse_different_names	pass	0	0	none	
@@ -1888,7 +2972,7 @@ utils_tests.test_functional.FunctionalTests.test_lazy_str_cast_mixed_result_type
 utils_tests.test_hashable.TestHashable.test_count_equal	pass	2	0	full-builtin	
 utils_tests.test_hashable.TestHashable.test_equal	pass	9	0	full-builtin	
 utils_tests.test_hashable.TestHashable.test_unhashable	pass	0	1	none-unencodable	call:Unhashable
-utils_tests.test_html.TestUtilsHtml.test_conditional_escape	pass	3	1	partial	call:lazystr
+utils_tests.test_html.TestUtilsHtml.test_conditional_escape	pass	4	0	partial	call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_escape	pass	26	20	partial	call:function,call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_escapejs	pass	9	9	partial	call:function,call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_format_html	pass	3	0	full-builtin	
@@ -1899,7 +2983,7 @@ utils_tests.test_html.TestUtilsHtml.test_html_safe	pass	0	1	none-unencodable	cal
 utils_tests.test_html.TestUtilsHtml.test_html_safe_defines_html_error	pass	0	1	none-unencodable	
 utils_tests.test_html.TestUtilsHtml.test_html_safe_doesnt_define_str	pass	0	1	none-unencodable	
 utils_tests.test_html.TestUtilsHtml.test_html_safe_subclass	pass	0	1	none-unencodable	call:Subclass,call:subclass_obj.__html__
-utils_tests.test_html.TestUtilsHtml.test_json_script	pass	2	2	partial	call:lazystr
+utils_tests.test_html.TestUtilsHtml.test_json_script	pass	4	0	partial	call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_json_script_custom_encoder	pass	0	1	none-unencodable	
 utils_tests.test_html.TestUtilsHtml.test_json_script_without_id	pass	1	0	full-builtin	
 utils_tests.test_html.TestUtilsHtml.test_linebreaks	pass	4	4	partial	call:function,call:lazystr
@@ -1951,7 +3035,7 @@ utils_tests.test_http.URLEncodeTests.test_dict_with_bytearray	pass	1	0	full-buil
 utils_tests.test_http.URLEncodeTests.test_dict_with_bytes_values	pass	1	0	full-builtin	
 utils_tests.test_http.URLEncodeTests.test_dict_with_sequence_of_bytes	pass	1	0	full-builtin	
 utils_tests.test_http.URLEncodeTests.test_generator	pass	0	2	none-unencodable	
-utils_tests.test_http.URLEncodeTests.test_multivaluedict	pass	0	1	none-unencodable	call:MultiValueDict
+utils_tests.test_http.URLEncodeTests.test_multivaluedict	pass	1	0	full-builtin	
 utils_tests.test_http.URLEncodeTests.test_none	pass	1	0	full-builtin	
 utils_tests.test_http.URLEncodeTests.test_none_in_generator	pass	0	1	none-unencodable	call:gen
 utils_tests.test_http.URLEncodeTests.test_none_in_sequence	pass	1	0	full-builtin	
@@ -1995,7 +3079,7 @@ utils_tests.test_ipv6.TestUtilsIPv6.test_validates_incorrect_plain_address	pass	
 utils_tests.test_ipv6.TestUtilsIPv6.test_validates_incorrect_with_non_string	pass	7	0	full-builtin	
 utils_tests.test_ipv6.TestUtilsIPv6.test_validates_incorrect_with_v4mapping	pass	6	0	full-builtin	
 utils_tests.test_json.JSONNormalizeTestCase.test_bytes_decode_error	pass	0	0	none	call:normalize_json
-utils_tests.test_json.JSONNormalizeTestCase.test_converts_json_types	pass	0	0	none	call:UserList,call:defaultdict,call:json.dumps,call:normalize_json
+utils_tests.test_json.JSONNormalizeTestCase.test_converts_json_types	pass	0	0	none	call:UserList,call:defaultdict,call:normalize_json
 utils_tests.test_json.JSONNormalizeTestCase.test_encode_error	pass	0	0	none	call:normalize_json,call:object
 utils_tests.test_lazyobject.LazyObjectTestCase.test_bool	pass	0	0	none	call:AdHocLazyObject,call:object
 utils_tests.test_lazyobject.LazyObjectTestCase.test_bytes	pass	0	0	none	call:AdHocLazyObject
@@ -2022,13 +3106,13 @@ utils_tests.test_lazyobject.LazyObjectTestCase.test_hash	pass	0	0	none	call:AdHo
 utils_tests.test_lazyobject.LazyObjectTestCase.test_iter	pass	0	0	none	call:AdHocLazyObject,call:IterObject
 utils_tests.test_lazyobject.LazyObjectTestCase.test_len	pass	0	0	none	call:AdHocLazyObject
 utils_tests.test_lazyobject.LazyObjectTestCase.test_lt	pass	0	0	none	call:AdHocLazyObject
-utils_tests.test_lazyobject.LazyObjectTestCase.test_pickle	pass	0	0	none	call:AdHocLazyObject,call:Foo,call:pickle.dumps,call:pickle.loads
+utils_tests.test_lazyobject.LazyObjectTestCase.test_pickle	pass	0	0	none	call:AdHocLazyObject,call:Foo
 utils_tests.test_lazyobject.LazyObjectTestCase.test_setattr	pass	0	0	none	call:AdHocLazyObject,call:Foo
 utils_tests.test_lazyobject.LazyObjectTestCase.test_setattr2	pass	0	0	none	call:AdHocLazyObject,call:Foo
 utils_tests.test_lazyobject.LazyObjectTestCase.test_setitem	pass	0	0	none	call:AdHocLazyObject
 utils_tests.test_lazyobject.LazyObjectTestCase.test_text	pass	0	0	none	call:AdHocLazyObject
-utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase.test_pickle_model	pass	0	0	none	call:Category.objects.create,call:CategoryInfo.objects.create,call:SimpleLazyObject,call:pickle.dumps,call:pickle.loads,call:warnings.catch_warnings
-utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase.test_pickle_with_reduce	pass	0	0	none	call:BaseBaz,call:Baz,call:BazProxy,call:SimpleLazyObject,call:pickle.dumps,call:pickle.loads
+utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase.test_pickle_model	pass	0	0	none	call:Category.objects.create,call:CategoryInfo.objects.create,call:SimpleLazyObject,call:warnings.catch_warnings
+utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase.test_pickle_with_reduce	pass	0	0	none	call:BaseBaz,call:Baz,call:BazProxy,call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_add	pass	0	0	none	call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_bool	pass	0	0	none	call:SimpleLazyObject,call:object
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_bytes	pass	0	0	none	call:SimpleLazyObject
@@ -2058,7 +3142,7 @@ utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_len	pass	0	0	none	call
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_list_set	pass	0	0	none	call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_lt	pass	0	0	none	call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_none	pass	0	0	none	call:SimpleLazyObject
-utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_pickle	pass	0	0	none	call:Foo,call:SimpleLazyObject,call:pickle.dumps,call:pickle.loads
+utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_pickle	pass	0	0	none	call:Foo,call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_radd	pass	0	0	none	call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_repr	pass	0	0	none	call:SimpleLazyObject
 utils_tests.test_lazyobject.SimpleLazyObjectTestCase.test_repr_bound_method	pass	0	0	none	call:<call>.__init__,call:MyLazyGenerator,call:super
@@ -2135,13 +3219,13 @@ utils_tests.test_safestring.SafeStringTest.test_mark_safe_as_decorator	pass	0	1	
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_decorator_does_not_affect_dunder_html	pass	0	1	none-unencodable	
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_decorator_does_not_affect_promises	pass	0	1	none-unencodable	call:<call>,call:html_str,call:lazy
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy	pass	0	1	none-unencodable	call:Context,call:lazystr,operator,render
-utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_i18n	pass	0	1	none-unencodable	call:Context,call:gettext_lazy,render
+utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_i18n	pass	0	1	none-unencodable	call:Context,render
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_lazy_result_implements_dunder_html	pass	0	1	none-unencodable	call:<call>.__html__,call:lazystr
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_html	pass	0	1	none-unencodable	call:Context,call:customescape,render
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_object_implementing_dunder_str	pass	0	1	none-unencodable	call:Context,call:Obj,render
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_result_implements_dunder_html	pass	1	0	partial	call:<call>.__html__
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_str	pass	1	0	partial	operator
-utils_tests.test_simplelazyobject.TestUtilsSimpleLazyObjectDjangoTestCase.test_pickle	pass	0	0	none	call:SimpleLazyObject,call:User.objects.create_user,call:pickle.dumps
+utils_tests.test_simplelazyobject.TestUtilsSimpleLazyObjectDjangoTestCase.test_pickle	pass	0	0	none	call:SimpleLazyObject,call:User.objects.create_user
 utils_tests.test_termcolors.TermColorTests.test_bad_color	pass	7	0	full-builtin	
 utils_tests.test_termcolors.TermColorTests.test_bad_option	pass	2	0	full-builtin	
 utils_tests.test_termcolors.TermColorTests.test_bad_palette	pass	1	0	full-builtin	
@@ -2167,13 +3251,13 @@ utils_tests.test_termcolors.TermColorTests.test_reverse_override	pass	1	0	full-b
 utils_tests.test_termcolors.TermColorTests.test_role_case	pass	2	0	full-builtin	
 utils_tests.test_termcolors.TermColorTests.test_simple_palette	pass	3	0	full-builtin	
 utils_tests.test_text.TestUtilsText.test_compress_sequence	pass	0	1	none-unencodable	call:<call>.iterencode,call:gzip.decompress,call:json.JSONEncoder,operator
-utils_tests.test_text.TestUtilsText.test_format_lazy	pass	0	6	none-unencodable	call:gettext_lazy,call:lazystr,call:override
+utils_tests.test_text.TestUtilsText.test_format_lazy	pass	6	0	partial	call:lazystr,call:override
 utils_tests.test_text.TestUtilsText.test_get_text_list	pass	6	0	partial	call:override
 utils_tests.test_text.TestUtilsText.test_get_valid_filename	pass	3	1	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_normalize_newlines	pass	4	1	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_phone2numeric	pass	1	0	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_slugify	pass	15	0	partial	call:sys.intern
-utils_tests.test_text.TestUtilsText.test_smart_split	pass	12	1	partial	call:lazystr
+utils_tests.test_text.TestUtilsText.test_smart_split	pass	13	0	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_truncate_chars	pass	0	0	none	call:<call>.chars,call:lazystr,call:nfc.chars,call:nfd.chars,call:text.Truncator,call:truncator.chars
 utils_tests.test_text.TestUtilsText.test_truncate_chars_escapes_final_append	pass	0	0	none	call:<call>.chars,call:text.Truncator
 utils_tests.test_text.TestUtilsText.test_truncate_chars_html	pass	0	0	none	call:text.Truncator,call:truncator.chars
@@ -2186,7 +3270,7 @@ utils_tests.test_text.TestUtilsText.test_truncate_words	pass	0	0	none	call:lazys
 utils_tests.test_text.TestUtilsText.test_unescape_string_literal	pass	4	4	partial	call:lazystr
 utils_tests.test_text.TestUtilsText.test_unescape_string_literal_invalid_value	pass	3	0	full-builtin	
 utils_tests.test_text.TestUtilsText.test_wrap	pass	7	1	partial	call:lazystr
-utils_tests.test_timesince.TZAwareTimesinceTests.test_both_date_objects	pass	5	0	partial	call:datetime.date.today
+utils_tests.test_timesince.TZAwareTimesinceTests.test_both_date_objects	pass	2	6	partial	call:datetime.date.today
 utils_tests.test_timesince.TZAwareTimesinceTests.test_date_objects	pass	2	2	partial	call:datetime.date.today
 utils_tests.test_timesince.TZAwareTimesinceTests.test_depth	pass	30	0	full-builtin	
 utils_tests.test_timesince.TZAwareTimesinceTests.test_depth_invalid	pass	3	0	full-builtin	
@@ -2205,7 +3289,7 @@ utils_tests.test_timesince.TZAwareTimesinceTests.test_naive_datetime_with_tzinfo
 utils_tests.test_timesince.TZAwareTimesinceTests.test_other_units	pass	8	0	full-builtin	
 utils_tests.test_timesince.TZAwareTimesinceTests.test_second_before_equal_first_humanize_time_strings	pass	2	3	partial	call:npgettext_lazy
 utils_tests.test_timesince.TZAwareTimesinceTests.test_thousand_years_ago	pass	4	0	partial	call:self.t.replace
-utils_tests.test_timesince.TimesinceTests.test_both_date_objects	pass	3	0	partial	call:datetime.date.today
+utils_tests.test_timesince.TimesinceTests.test_both_date_objects	pass	0	6	none-unencodable	call:datetime.date.today
 utils_tests.test_timesince.TimesinceTests.test_date_objects	pass	0	2	none-unencodable	call:datetime.date.today
 utils_tests.test_timesince.TimesinceTests.test_depth	pass	28	0	full-builtin	
 utils_tests.test_timesince.TimesinceTests.test_depth_invalid	pass	1	0	full-builtin	
@@ -2261,3 +3345,18 @@ utils_tests.test_tree.NodeTests.test_len	pass	0	0	none
 utils_tests.test_tree.NodeTests.test_negate	pass	0	0	none	call:self.node1.negate
 utils_tests.test_tree.NodeTests.test_repr	pass	0	0	none	
 utils_tests.test_tree.NodeTests.test_str	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_basic_equality	pass	0	0	none	mock
+validators.tests.TestValidatorEquality.test_decimal_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_domain_name_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_email_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_file_extension_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_prohibit_null_characters_validator_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_regex_equality	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_regex_equality_blank	pass	0	0	none	
+validators.tests.TestValidatorEquality.test_regex_equality_nocache	pass	0	0	none	call:re.purge
+validators.tests.TestValidators.test_max_length_validator_message	pass	1	0	full-builtin	
+validators.tests.TestValidators.test_message_dict	pass	0	0	none	call:ValidationError
+validators.tests.TestValidators.test_message_list	pass	0	0	none	call:ValidationError
+validators.tests.TestValidators.test_regex_validator_flags	pass	0	0	none	call:re.compile
+validators.tests.TestValidators.test_single_message	pass	0	0	none	call:ValidationError
+validators.tests.TestValidators.test_validators	skip	0	0	not-run:skip	

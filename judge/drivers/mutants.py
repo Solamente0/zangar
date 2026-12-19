@@ -162,6 +162,63 @@ def _warm_cache_stale():
     cached.Loader.get_template = get_template
 
 
+@mutant("signer-separator", "output format: Signer.sign joins value and signature with ';' instead of sep")
+def _signer_separator():
+    from django.core import signing
+
+    orig = signing.Signer.sign
+
+    def sign(self, value):
+        signed = orig(self, value)
+        head, _, sig = signed.rpartition(self.sep)
+        return head + ";" + sig
+
+    signing.Signer.sign = sign
+
+
+@mutant("field-required-message", "error message: a required form field's message is reworded")
+def _field_required_message():
+    from django.forms import fields
+
+    fields.Field.default_error_messages = dict(fields.Field.default_error_messages, required="This field is needed.")
+
+
+@mutant("text-input-type", "widget attribute: TextInput renders type=\"txt\"")
+def _text_input_type():
+    from django.forms import widgets
+
+    widgets.TextInput.input_type = "txt"
+
+
+@mutant("max-length-boundary", "off by one: MaxLengthValidator rejects a value of exactly max length")
+def _max_length_boundary():
+    from django.core import validators
+
+    validators.MaxLengthValidator.compare = lambda self, a, b: a >= b
+
+
+@mutant("timestamp-max-age-boundary", "off by one (clock input): TimestampSigner rejects a signature exactly max_age old")
+def _timestamp_max_age():
+    import datetime
+    import time
+
+    from django.core import signing
+
+    def unsign(self, value, max_age=None):
+        result = signing.Signer.unsign(self, value)
+        value, timestamp = result.rsplit(self.sep, 1)
+        timestamp = signing.b62_decode(timestamp)
+        if max_age is not None:
+            if isinstance(max_age, datetime.timedelta):
+                max_age = max_age.total_seconds()
+            age = time.time() - timestamp
+            if age >= max_age:
+                raise signing.SignatureExpired("Signature age %s > %s seconds" % (age, max_age))
+        return value
+
+    signing.TimestampSigner.unsign = unsign
+
+
 def apply(name):
     if name not in MUTANTS:
         raise SystemExit("unknown mutant %r; known: %s" % (name, ", ".join(sorted(MUTANTS))))

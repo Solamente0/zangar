@@ -39,7 +39,9 @@ def main():
     for label, opts in [("sorted by id", ()), ("reverse order", ("--order", "reverse")),
                         ("shuffled (seed 1)", ("--order", "shuffle:1")),
                         ("template_tests only", ("--package", "template_tests")),
-                        ("utils_tests only", ("--package", "utils_tests"))]:
+                        ("utils_tests only", ("--package", "utils_tests")),
+                        ("forms_tests only", ("--package", "forms_tests")),
+                        ("signing + validators only", ("--package", "signing,validators"))]:
         passed, total, failed, _ = judge([], opts)
         clean_ok = failed == 0 and passed == total
         ok &= clean_ok

@@ -121,10 +121,23 @@ def template_tier(inp, amb):
     return ("fixture-library", ["fixture:libraries"]) if fixture else ("builtin", [])
 
 
+ENV_RENDERERS = {"django.forms.renderers.TemplatesSetting": "env:templates-setting-renderer",
+                 "django.forms.renderers.Jinja2": "env:jinja2-renderer",
+                 "django.forms.renderers.Jinja2DivFormRenderer": "env:jinja2-renderer"}
+
+
 def call_tier(inp, amb):
+    """Function and method cases. Widget rendering through DjangoTemplates uses Django's own
+    form templates (part of the port): builtin. Renderers that read the project's TEMPLATES
+    setting or Jinja2 are environment."""
+    reasons = []
     if amb["language"] not in ENGLISH:
-        return "environment", ["env:locale-" + str(amb["language"])]
-    return "builtin", []
+        reasons.append("env:locale-" + str(amb["language"]))
+    text = codec.canonical(inp)
+    reasons += sorted({r for path, r in ENV_RENDERERS.items() if '"%s"' % path in text})
+    if amb.get("frozen_time") is not None:
+        reasons.append("env:frozen-time")
+    return ("environment", reasons) if reasons else ("builtin", [])
 
 
 def package_of(test_id):
@@ -158,6 +171,8 @@ def main(paths):
                 t = per_test[test]
                 if r["kind"] == "test":
                     continue
+                if r["kind"] == "method":  # for resolving the scanner's method:NAME reasons
+                    t["methods"] = t.get("methods", set()) | {r.get("method")}
                 if status != "pass":
                     dropped.append((test, r["kind"], "test-status:" + status))
                     continue
@@ -243,7 +258,17 @@ def main(paths):
 
     scanner = scan_tests.Scanner(os.path.join(ROOT, "reference", "django", "tests"))
     for test, t in per_test.items():
-        t["unseen"] = scanner.unrecorded(test) if statuses.get(test) == "pass" else []
+        unseen = scanner.unrecorded(test) if statuses.get(test) == "pass" else []
+        made = t.pop("methods", set())
+        resolved = set()
+        for reason in unseen:  # a recorded method the test called but no record of it exists
+            if reason.startswith("method:"):
+                name = reason[len("method:"):]
+                if name not in made:
+                    resolved.add("render" if name == "render" else "call:" + name)
+            else:
+                resolved.add(reason)
+        t["unseen"] = sorted(resolved)
         ids = t.pop("cid", set())
         live = [cases[i] for i in ids if i in cases]
         t["emitted"] = len(live)

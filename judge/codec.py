@@ -13,8 +13,18 @@ import base64
 import datetime
 import decimal
 import json
+import importlib
 import math
+import re
+import uuid
 from collections import OrderedDict
+
+# Django objects that are encoded as their constructor call ({"$obj": class, args, kwargs}).
+# record.py stashes the constructor arguments on every instance of these classes; an object
+# is encodable only if rebuilding it from those arguments gives the same state (fingerprint).
+OBJECT_MODULES = ("django.forms.fields", "django.forms.widgets", "django.forms.renderers",
+                  "django.core.signing", "django.core.validators")
+INIT_ATTRS = ("_zangar_init", "_constructor_args")  # ours, and @deconstructible's
 
 
 class Unencodable(Exception):
@@ -24,6 +34,125 @@ class Unencodable(Exception):
 def _type_name(v):
     t = type(v)
     return "%s.%s" % (t.__module__, t.__qualname__)
+
+
+def _path(v):
+    return "%s.%s" % (v.__module__, v.__qualname__)
+
+
+def _importable(path, v):
+    """True if `path` (module.name) imports back to v (or to a wrapper of v)."""
+    modname, _, name = path.rpartition(".")
+    if modname == "builtins":
+        import builtins
+
+        return isinstance(v, type) and getattr(builtins, name, None) is v
+    if not modname.startswith("django.") or "<" in path:
+        return False
+    try:
+        got = getattr(importlib.import_module(modname), name)
+    except (ImportError, AttributeError):
+        return False
+    return got is v or getattr(got, "__wrapped__", None) is v
+
+
+def _resolve(path):
+    modname, _, name = path.rpartition(".")
+    if modname == "builtins":
+        import builtins
+
+        got = getattr(builtins, name)
+        if not isinstance(got, type):
+            raise ValueError("only builtin types can be decoded: %r" % path)
+        return got
+    if not modname.startswith("django."):
+        raise ValueError("only django.* names can be decoded: %r" % path)
+    return getattr(importlib.import_module(modname), name)
+
+
+def init_args(v):
+    d = getattr(v, "__dict__", None) or {}
+    for attr in INIT_ATTRS:
+        if attr in d:
+            return d[attr]
+    return None
+
+
+def fingerprint(v, _seen=()):
+    """Structural state of a value, for "is this object exactly as constructed?" checks.
+    Constructor stashes and cached_property caches are not state."""
+    from django.utils.functional import LazyObject, Promise, cached_property, empty
+
+    if id(v) in _seen or len(_seen) > 12:
+        return "<cycle>"
+    seen = _seen + (id(v),)
+    t = type(v)
+    if v is None or t in (bool, int, float, str, bytes, decimal.Decimal, datetime.date,
+                          datetime.datetime, datetime.time, datetime.timedelta, uuid.UUID):
+        return (t.__name__, repr(v))
+    if t in (list, tuple):
+        return (t.__name__, tuple(fingerprint(x, seen) for x in v))
+    if isinstance(v, dict) and t.__module__ in ("builtins", "collections"):
+        return (t.__name__, tuple((fingerprint(k, seen), fingerprint(x, seen)) for k, x in v.items()))
+    if t in (set, frozenset):
+        return (t.__name__, tuple(sorted(repr(fingerprint(x, seen)) for x in v)))
+    if isinstance(v, type):
+        return ("class", _path(v))
+    if isinstance(v, Promise):
+        return ("lazy", str(v))
+    if isinstance(v, LazyObject):
+        if v._wrapped is empty:
+            v._setup()
+        return fingerprint(v._wrapped, seen)  # a lazy wrapper behaves as what it wraps
+    if isinstance(v, re.Pattern):
+        return ("re", v.pattern, v.flags)
+    if callable(v) and not hasattr(v, "__dict__") or t.__name__ in ("function", "method", "builtin_function_or_method"):
+        return ("callable", getattr(v, "__module__", None), getattr(v, "__qualname__", repr(t)))
+    d = getattr(v, "__dict__", None)
+    if d is None:
+        return (_path(t), repr(v))
+    items = []
+    if isinstance(v, dict):  # dict subclasses (MultiValueDict ...): contents, then attributes
+        items.append(("<items>", tuple((fingerprint(k, seen), fingerprint(x, seen)) for k, x in dict.items(v))))
+    elif isinstance(v, (list, tuple)):
+        items.append(("<items>", tuple(fingerprint(x, seen) for x in v)))
+    for k in sorted(d):
+        if k in INIT_ATTRS or isinstance(getattr(t, k, None), (cached_property, __import__("functools").cached_property)):
+            continue
+        items.append((k, fingerprint(d[k], seen)))
+    return (_path(t), tuple(items))
+
+
+def _encode_object(v, d):
+    args = init_args(v)
+    if args is None:
+        raise Unencodable(_type_name(v) + " (no constructor arguments recorded)")
+    enc = {"$obj": _path(type(v)), "args": encode(list(args[0]), d), "kwargs": encode(dict(args[1]), d)}
+    import warnings
+
+    try:
+        with warnings.catch_warnings():  # rebuilding must not warn into the test's own capture
+            warnings.simplefilter("ignore")
+            rebuilt = decode(enc)
+    except Exception as e:
+        raise Unencodable("%s (cannot be rebuilt: %s)" % (_type_name(v), type(e).__name__))
+    if fingerprint(rebuilt) != fingerprint(v):
+        raise Unencodable(_type_name(v) + " (state changed after construction)")
+    return enc
+
+
+def error_record(e):
+    """An exception as the judge compares it: exact type and message; for ValidationError
+    also every message and code (forms tests assert on codes)."""
+    t = type(e)
+    rec = {"type": "%s.%s" % (t.__module__, t.__qualname__), "message": str(e)}
+    if rec["type"] == "django.core.exceptions.ValidationError":
+        if hasattr(e, "error_dict"):
+            rec["validation"] = {"$dict": [[k, [[str(m), x.code] for x in errs for m in x.messages]]
+                                           for k, errs in e.error_dict.items()]}
+        else:
+            rec["validation"] = [[str(m), x.code] for x in e.error_list for m in x.messages]
+    return rec
 
 
 def _offset(off):
@@ -96,7 +225,41 @@ def encode(v, _depth=0):
     if isinstance(v, datetime.tzinfo) and t.__module__ in ("zoneinfo", "datetime"):
         return {"$tzinfo": _tz(v)}
     # Django string types: checked by exact type, never by isinstance on str subclasses.
+    if t is uuid.UUID:
+        return {"$uuid": str(v)}
+    if isinstance(v, re.Pattern) and t is re.Pattern:
+        return {"$regex": encode(v.pattern, d), "flags": v.flags}
+    if isinstance(v, type):
+        if _importable(_path(v), v):
+            return {"$class": _path(v)}
+        raise Unencodable("class " + _path(v))
+    if t.__name__ == "function":
+        if _importable("%s.%s" % (v.__module__, v.__name__), v):
+            return {"$func": "%s.%s" % (v.__module__, v.__name__)}
+        raise Unencodable("function " + getattr(v, "__qualname__", "?"))
     name = _type_name(v)
+    if name.startswith("django."):
+        from django.utils.datastructures import MultiValueDict
+        from django.utils.functional import LazyObject, Promise, empty
+
+        if isinstance(v, Promise):
+            func, args, kw, *results = v.__reduce__()[1]
+            if results != [str]:
+                raise Unencodable("lazy object of " + repr(results))
+            return {"$lazy": encode(func, d), "args": encode(list(args), d), "kwargs": encode(dict(kw), d)}
+        if isinstance(v, LazyObject):  # _lazy_re_compile: a lazily compiled regex
+            if v._wrapped is empty:
+                v._setup()
+            if type(v._wrapped) is re.Pattern:
+                return encode(v._wrapped, d)
+            raise Unencodable(name)
+        if name == "django.http.request.QueryDict":
+            return {"$querydict": [[encode(k, d), encode(list(vs), d)] for k, vs in v.lists()],
+                    "mutable": v._mutable, "encoding": v.encoding}
+        if type(v) is MultiValueDict:
+            return {"$multivaluedict": [[encode(k, d), encode(list(vs), d)] for k, vs in v.lists()]}
+        if type(v).__module__ in OBJECT_MODULES:
+            return _encode_object(v, d)
     if name == "django.utils.safestring.SafeString":
         return {"$safe": str.__str__(v)}
     raise Unencodable(name)
@@ -158,6 +321,33 @@ def decode(v):
         from django.utils.safestring import SafeString
 
         return SafeString(x)
+    if tag == "$uuid":
+        return uuid.UUID(x)
+    if tag == "$regex":
+        return re.compile(decode(x), v["flags"])
+    if tag in ("$class", "$func"):
+        return _resolve(x)
+    if tag == "$lazy":
+        from django.utils.functional import lazy
+
+        return lazy(decode(x), str)(*decode(v["args"]), **decode(v["kwargs"]))
+    if tag == "$querydict":
+        from django.http import QueryDict
+
+        q = QueryDict(mutable=True, encoding=v["encoding"])
+        for k, vs in x:
+            q.setlist(decode(k), decode(vs))
+        q._mutable = v["mutable"]
+        return q
+    if tag == "$multivaluedict":
+        from django.utils.datastructures import MultiValueDict
+
+        return MultiValueDict({decode(k): decode(vs) for k, vs in x})
+    if tag == "$obj":
+        cls = _resolve(x)
+        if not isinstance(cls, type) or cls.__module__ not in OBJECT_MODULES:
+            raise ValueError("not a constructible class: %r" % x)
+        return cls(*decode(v["args"]), **decode(v["kwargs"]))
     raise ValueError("unknown tag %r" % tag)
 
 

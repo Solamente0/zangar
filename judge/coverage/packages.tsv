@@ -76,7 +76,7 @@ fixtures_regress	61	0	0	0	61	0	C		planned	0	0	0	0	0
 flatpages_tests	54	6	0	33	15	0	B	C	planned	0	0	0	0	0	
 force_insert_update	13	0	0	0	13	0	C		planned	0	0	0	0	0	
 foreign_object	75	2	0	0	69	4	C		planned	0	0	0	0	0	
-forms_tests	838	798	0	0	24	16	A		planned	0	0	0	0	0	
+forms_tests	838	798	0	0	24	16	A		built (Layer A)	1064	211	0	13	154	
 from_db_value	6	0	0	0	6	0	C		planned	0	0	0	0	0	
 generic_inline_admin	23	8	0	8	0	7	A	B	planned	0	0	0	0	0	
 generic_relations	88	1	0	0	83	4	C		planned	0	0	0	0	0	
@@ -177,7 +177,7 @@ shell	28	17	0	0	0	11	A		planned	0	0	0	0	0
 shortcuts	9	4	0	5	0	0	B	A	planned	0	0	0	0	0	
 signals	34	23	0	0	8	3	A	C	planned	0	0	0	0	0	
 signed_cookies_tests	12	9	0	0	0	3	A		planned	0	0	0	0	0	
-signing	20	20	0	0	0	0	A		planned	0	0	0	0	0	
+signing	20	20	0	0	0	0	A		built (Layer A)	20	12	0	1	4	
 sitemaps_tests	51	0	0	44	7	0	B		planned	0	0	0	0	0	
 sites_framework	5	2	0	0	3	0	C	A	planned	0	0	0	0	0	
 sites_tests	28	4	0	0	24	0	C		planned	0	0	0	0	0	
@@ -190,7 +190,7 @@ syndication_tests	36	0	0	30	6	0	B		planned	0	0	0	0	0
 tasks	85	77	0	0	2	6	A		planned	0	0	0	0	0	
 template_backends	31	28	0	1	1	1	A		planned	0	0	0	0	0	
 template_loader	22	21	0	1	0	0	A		planned	0	0	0	0	0	
-template_tests	1533	481	966	3	24	59	A		built (Layer A)	1563	744	54	128	71	
+template_tests	1533	481	966	3	24	59	A		built (Layer A)	1563	653	150	128	74	
 templates	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
 test_client	119	14	0	99	4	2	B		planned	0	0	0	0	0	
 test_client_regress	109	11	0	94	2	2	B		planned	0	0	0	0	0	
@@ -207,9 +207,9 @@ update_only_fields	20	0	0	0	20	0	C		planned	0	0	0	0	0
 urlpatterns	45	45	0	0	0	0	A		planned	0	0	0	0	0	
 urlpatterns_reverse	116	96	0	14	1	5	A		planned	0	0	0	0	0	
 user_commands	54	45	0	0	0	9	A		planned	0	0	0	0	0	
-utils_tests	641	344	0	0	209	88	A	C	built (Layer A)	699	207	0	1	53	
+utils_tests	641	344	0	0	209	88	A	C	built (Layer A)	699	195	0	1	64	
 validation	63	5	0	0	41	17	C		planned	0	0	0	0	0	
-validators	15	6	0	0	8	1	C	A	planned	0	0	0	0	0	
+validators	15	6	0	0	8	1	C	A	built (Layer A)	15	1	0	0	0	
 version	5	5	0	0	0	0	A		planned	0	0	0	0	0	
 view_tests	185	69	0	89	7	20	B	A	planned	0	0	0	0	0	
 wsgi	7	4	0	0	0	3	A		planned	0	0	0	0	0	

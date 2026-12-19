@@ -26,7 +26,9 @@ TESTS = os.path.join(ROOT, "reference", "django", "tests")
 CENSUS = os.path.join(ROOT, "migration", "feasibility", "test-census.tsv")
 LAYER_A = os.path.join(ROOT, "judge", "reports", "layer-a-tests.tsv")
 OUT = os.path.join(ROOT, "judge", "coverage", "packages.tsv")
-BUILT = {"template_tests", "utils_tests"}  # packages with a Layer A extractor today
+# Packages with Layer A goldens today: whatever judge/extract/build.py wrote.
+BUILT = {f.split(".")[0] for f in os.listdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "goldens"))
+         if f.endswith(".jsonl")}
 WAIVED = {"gis_tests": "contrib.gis waived for v1 (Stage 0 gate)"}
 
 

@@ -47,7 +47,24 @@ UTILS_MODULES = [
     "django.utils.lorem_ipsum", "django.utils.timezone", "django.utils.regex_helper",
     "django.utils.hashable", "django.utils.feedgenerator", "django.utils.cache",
     "django.template.defaultfilters",  # filters called directly by filter_tests (e.g. urlize(...))
+    "django.core.signing", "django.core.validators",
 ]
+
+# Object seam ("method" records): methods of Django classes called from a test. The receiver
+# is encoded as its constructor call (codec "$obj"), so the class list must match
+# codec.OBJECT_MODULES. Base class -> recorded method names (wrapped wherever a class in
+# OBJECT_MODULES defines them).
+OBJECT_SEAMS = {
+    "django.forms.fields.Field": ("clean", "to_python", "validate", "run_validators", "has_changed",
+                                  "prepare_value", "widget_attrs", "bound_data"),
+    "django.forms.widgets.Widget": ("render", "value_from_datadict", "value_omitted_from_data",
+                                    "format_value", "id_for_label", "get_context",
+                                    "use_required_attribute"),
+    "django.core.signing.Signer": ("sign", "unsign", "signature", "sign_object", "unsign_object",
+                                   "timestamp"),
+    "django.forms.renderers.BaseRenderer": ("render",),
+}
+VALIDATOR_METHODS = ("__call__",)  # every class in django.core.validators that defines it
 
 STATE = threading.local()
 BUFFER = []
@@ -115,13 +132,14 @@ def ambient():
         # setting_changed signal leaves it behind, and time.localtime()-based code reads it.
         "process_tz": os.environ.get("TZ"),
         "settings": settings_overrides(),
+        # django.test.utils.freeze_time replaces time.time by a lambda the probe cannot see;
+        # the frozen instant is an input (only present while frozen, so other ids are stable).
+        **({"frozen_time": codec.encode(STATE.frozen)} if getattr(STATE, "frozen", None) is not None else {}),
     }
 
 
 def error_of(e):
-    t = type(e)
-    rec = {"type": "%s.%s" % (t.__module__, t.__qualname__), "message": sub_paths(str(e))}
-    return rec
+    return sub_paths(codec.error_record(e))
 
 
 CLOCK = {("datetime", "now"), ("datetime", "utcnow"), ("datetime", "today"), ("date", "today"),
@@ -220,9 +238,9 @@ def warn_hook():
     warnings.warn, warnings.warn_explicit = warn, warn_explicit
 
 
-def record(kind, build_input, run):
+def record(kind, build_input, run, **meta):
     """Encode inputs, run the real call, encode the result; always re-raise the real error."""
-    rec = {"kind": kind, "test": CURRENT["test"]}
+    rec = {"kind": kind, "test": CURRENT["test"], **meta}
     try:
         text = json.dumps(build_input(), ensure_ascii=False)  # tests-root paths at JSON-text level
         rec["input"] = json.loads(text.replace(json.dumps(TESTS)[1:-1], "$TESTS"))
@@ -237,7 +255,7 @@ def record(kind, build_input, run):
     sys.setprofile(probe)
     try:
         result = run()
-        if kind == "call" and isinstance(result, types.GeneratorType):
+        if kind in ("call", "method") and isinstance(result, types.GeneratorType):
             # Materialize so the result can be recorded; the test gets the same items, and an
             # error raised mid-iteration is re-raised to the test at the same point.
             items, late_error = [], None
@@ -262,7 +280,7 @@ def record(kind, build_input, run):
     STATE.busy = False
     if "skip" not in rec:
         try:
-            if kind == "call":  # tests-root paths inside the value, replaced at the JSON-text level
+            if kind in ("call", "method"):  # tests-root paths inside the value, replaced at the JSON-text level
                 text = json.dumps(encode_result(), ensure_ascii=False).replace(json.dumps(TESTS)[1:-1], "$TESTS")
                 rec["result"] = {"value": json.loads(text)}
             else:
@@ -354,6 +372,87 @@ def install_utils_recorder():
             setattr(mod, name, wrap_function(modname, name, obj))
 
 
+def wrap_method(name, fn):
+    if getattr(fn, "_zangar_wrapped", False):
+        return fn
+
+    @functools.wraps(fn)
+    def wrapper(self, *args, **kwargs):
+        if busy() or not from_tests(1):
+            return fn(self, *args, **kwargs)
+
+        def build():
+            if type(self).__module__ not in codec.OBJECT_MODULES:
+                # a test-defined subclass: its overrides are test code, not Django's
+                raise codec.Unencodable("receiver %s: not a recorded Django class" % codec._path(type(self)))
+            return {"self": codec.encode(self), "method": name,
+                    "args": codec.encode(list(args)), "kwargs": codec.encode(dict(kwargs))}
+
+        return record("method", build, lambda: fn(self, *args, **kwargs), method=name)
+
+    wrapper._zangar_wrapped = True
+    return wrapper
+
+
+def install_object_recorder():
+    """Stash constructor arguments on instances, wrap the recorded methods, and make test-defined
+    subclasses that override a recorded method produce a dropped record (so the test that relies
+    on the override cannot be counted as covered)."""
+    seams = []
+    for base_path, names in OBJECT_SEAMS.items():
+        modname, _, clsname = base_path.rpartition(".")
+        seams.append((getattr(importlib.import_module(modname), clsname), names, True))
+    validators = importlib.import_module("django.core.validators")
+    for obj in vars(validators).values():
+        if isinstance(obj, type) and obj.__module__ == validators.__name__ and "__call__" in vars(obj):
+            seams.append((obj, VALIDATOR_METHODS, False))  # @deconstructible stashes its args
+
+    for base, names, stash in seams:
+        if stash:
+            def __new__(cls, *args, **kwargs):
+                obj = object.__new__(cls)
+                obj.__dict__["_zangar_init"] = (args, kwargs)
+                return obj
+
+            base.__new__ = __new__
+        for modname in codec.OBJECT_MODULES:
+            mod = importlib.import_module(modname)
+            for cls in list(vars(mod).values()):
+                if isinstance(cls, type) and cls.__module__ == modname and issubclass(cls, base):
+                    for name in names:
+                        if name in vars(cls):
+                            setattr(cls, name, wrap_method(name, vars(cls)[name]))
+
+        def hook(cls, _names=names, _base=base, **kwargs):
+            super(_base, cls).__init_subclass__(**kwargs)
+            if cls.__module__ not in codec.OBJECT_MODULES:
+                for name in _names:
+                    if name in vars(cls):
+                        setattr(cls, name, wrap_method(name, vars(cls)[name]))
+
+        base.__init_subclass__ = classmethod(hook)
+
+
+def install_freeze_time_tracker():
+    import contextlib
+
+    from django.test import utils
+
+    orig = utils.freeze_time
+
+    @contextlib.contextmanager
+    def freeze_time(t):
+        previous = getattr(STATE, "frozen", None)
+        STATE.frozen = t
+        try:
+            with orig(t):
+                yield
+        finally:
+            STATE.frozen = previous
+
+    utils.freeze_time = freeze_time
+
+
 def snapshot_baseline():
     import warnings
 
@@ -428,9 +527,14 @@ def main():
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "test_sqlite")  # what runtests.py uses
     import django  # noqa: F401  (the 6.1.4 install in .venv)
 
-    install_patch_counter()
+    # The function recorder goes first: modules that import a recorded function by name
+    # (defaultfilters' `escape` ...) must get the wrapped one, so nothing else may import
+    # them earlier.
     install_utils_recorder()
     install_template_recorder()
+    install_patch_counter()
+    install_freeze_time_tracker()
+    install_object_recorder()
     warn_hook()
     install_test_tracker()
     sys.argv = [os.path.join(TESTS, "runtests.py"), "--parallel=1", "-v", "0", *labels]

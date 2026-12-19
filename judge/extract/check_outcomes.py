@@ -16,6 +16,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TESTS = os.path.join(ROOT, "reference", "django", "tests")
 LINE = re.compile(r"^(\S+) \(([\w.]+)\)(?: \S.*)? \.\.\. (ok|skipped|FAIL|ERROR|expected failure|unexpected success)")
 HEAD = re.compile(r"^(\S+) \(([\w.]+)\)\s*$")
+# A test with subtests that skip or fail prints "name (id) ... " and then one indented line
+# per such subtest; unittest counts the test as skipped (or failed) without a final word.
+OPEN = re.compile(r"^(\S+) \(([\w.]+)\) \.\.\. $")
+SUB = re.compile(r"^  \S+ \(([\w.]+)\) .*\.\.\. (skipped|FAIL|ERROR)")
 TAIL = re.compile(r" \.\.\. (ok|skipped|FAIL|ERROR|expected failure|unexpected success)")
 MAP = {"ok": "pass", "skipped": "skip", "FAIL": "fail", "ERROR": "fail",
        "expected failure": "expected-failure", "unexpected success": "fail"}
@@ -27,6 +31,16 @@ def main():
                        cwd=TESTS, capture_output=True, text=True)
     plain, pending = {}, None
     for line in p.stderr.splitlines():
+        sub = SUB.match(line)
+        if sub:
+            worst = "fail" if sub.group(2) in ("FAIL", "ERROR") else "skip"
+            if plain.get(sub.group(1)) != "fail":
+                plain[sub.group(1)] = worst
+            continue
+        opened = OPEN.match(line)
+        if opened:
+            pending = None
+            continue
         m = LINE.match(line)
         if m:
             plain[m.group(2)] = MAP[m.group(3)]
