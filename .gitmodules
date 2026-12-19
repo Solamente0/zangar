@@ -1,0 +1,10 @@
+[submodule "migration-kit"]
+	path = migration-kit
+	url = https://github.com/anthropics/code-migration-kit-with-claude-code
+	branch = main
+	shallow = true
+[submodule "reference/django"]
+	path = reference/django
+	url = https://github.com/django/django.git
+	shallow = true
+	branch = 6.1.4

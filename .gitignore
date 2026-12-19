@@ -1,0 +1,6 @@
+# .gitignore — local-only files for the Zangar workspace
+.venv/
+__pycache__/
+*.pyc
+target/
+.claude/settings.local.json

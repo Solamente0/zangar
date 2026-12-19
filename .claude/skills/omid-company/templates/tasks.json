@@ -1,0 +1,18 @@
+{
+  "job": "{{title}}",
+  "created": "{{date}}",
+  "rules": "Light registry for team jobs. Tasks are not deleted or reworded after the plan is set; new work is a new id. Workers set status and evidence only; the lead sets passes=true on checker evidence.",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "<imperative, one outcome>",
+      "owner": "lead | worker:<name>",
+      "files": ["<owned path or glob>"],
+      "depends_on": [],
+      "verify": "<command or user-level check>",
+      "status": "pending | in_progress | done | blocked",
+      "passes": false,
+      "evidence": ""
+    }
+  ]
+}

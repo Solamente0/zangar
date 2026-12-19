@@ -1,0 +1,27 @@
+{
+  "default_mode": "auto",
+  "stages": {
+    "plan": true,
+    "develop": true,
+    "test": true,
+    "qa": false,
+    "done": true
+  },
+  "budget_tokens": 450000,
+  "warn_at_tokens": 380000,
+  "warn_repeat_tokens": 30000,
+  "urgent_repeat_tokens": 20000,
+  "autocompact_pct": 50,
+  "caps": {
+    "max_workers": 4,
+    "max_parallel": 4,
+    "max_fix_iterations": 3
+  },
+  "models": {
+    "advisor": "advisor",
+    "worker": "sonnet",
+    "qa": "sonnet",
+    "fallback_reviewer": "opus"
+  },
+  "history_dir": "history"
+}
