@@ -5,8 +5,10 @@ The Django reference checkout is the specification and the judge is the referee;
 agents must never edit either (docs/zangar-guide.md §3, §7.3).
 
 - reference/ is always blocked.
-- judge/ is blocked unless the Claude Code process was started with
-  ZANGAR_JUDGE_UNLOCK=1 (only for sessions where the human is building the judge).
+- judge/ is writable only while it is being built (Stage 0b). Once the human signs off
+  the judge, judge/SEALED is committed and from then on judge/ is blocked. The seal
+  counts if the file exists on disk OR in the committed HEAD, so deleting it from the
+  working tree does not unseal anything. Changing a sealed judge is a human action.
 
 Edit/Write/NotebookEdit are checked by file path. Bash commands are parsed for write
 targets (redirects, rm/mv/cp destination, sed -i, git checkout/restore/...); it is a
@@ -19,9 +21,7 @@ import re
 import shlex
 import sys
 
-PROTECTED = ["reference"]
-if os.environ.get("ZANGAR_JUDGE_UNLOCK") != "1":
-    PROTECTED.append("judge")
+import subprocess
 
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2[ \t]*(?=\n|$)", re.S)
 WRITERS = {"rm", "mv", "touch", "mkdir", "rmdir", "chmod", "chown", "truncate", "tee", "unlink", "patch", "ln"}
@@ -68,9 +68,24 @@ def project_root():
     return os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 
 
+def judge_sealed(root):
+    if os.path.exists(os.path.join(root, "judge", "SEALED")):
+        return True
+    try:
+        r = subprocess.run(["git", "-C", root, "cat-file", "-e", "HEAD:judge/SEALED"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+        return r.returncode == 0
+    except Exception:
+        return True  # cannot tell: fail closed
+
+
+def protected_names(root):
+    return ["reference", "judge"] if judge_sealed(root) else ["reference"]
+
+
 def protected_hit(path, root):
     full = os.path.realpath(path if os.path.isabs(path) else os.path.join(root, path))
-    for name in PROTECTED:
+    for name in protected_names(root):
         base = os.path.join(root, name)
         if full == base or full.startswith(base + os.sep):
             return name
@@ -79,7 +94,7 @@ def protected_hit(path, root):
 
 def block(name, what):
     extra = "" if name == "reference" else (
-        " To build the judge, the human restarts Claude Code with ZANGAR_JUDGE_UNLOCK=1.")
+        " The judge is sealed (judge/SEALED); only the human changes a sealed judge.")
     sys.stderr.write(
         "Blocked by .claude/hooks/guard_paths.py: %s is under %s/ (read-only for agents).%s "
         "If a judge test looks wrong, write the reason in migration/judge-disputes.md and stop.\n"

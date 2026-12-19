@@ -117,7 +117,7 @@ python3 -m venv .venv && .venv/bin/pip install "Django==6.1.4"
 
 ## Guardrails (enforced by hooks, not by instructions)
 
-- `.claude/hooks/guard_paths.py` (PreToolUse) blocks writes to `reference/` always and to `judge/` unless Claude Code was started with `ZANGAR_JUDGE_UNLOCK=1` (only for judge-building sessions).
+- `.claude/hooks/guard_paths.py` (PreToolUse) blocks writes to `reference/` always, and to `judge/` once the judge is sealed: the human commits `judge/SEALED` at the Stage 0b sign-off, and from then on only the human changes the judge. Self-test: `bash .claude/hooks/test_guard_paths.sh`.
 - `.claude/hooks/rustfmt_edited.py` (PostToolUse) runs rustfmt on edited `.rs` files.
 - The kit's in-loop deny list (`migration-kit/templates/settings.json`) is NOT installed yet: the human merges it into `.claude/settings.json` before prompt 03, as the kit requires.
 
