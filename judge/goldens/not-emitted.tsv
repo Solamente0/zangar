@@ -17,6 +17,19 @@ template_tests.filter_tests.test_date.DateTests.test_date08	call	input-varies-be
 template_tests.filter_tests.test_date.DateTests.test_date09	call	input-varies-between-runs
 template_tests.filter_tests.test_date.DateTests.test_date_lazy	call	input-varies-between-runs
 template_tests.filter_tests.test_escape.EscapeTests.test_escape_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_escapejs.FunctionTests.test_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_filesizeformat.FunctionTests.test_formats	call	input: builtins.complex
+template_tests.filter_tests.test_filesizeformat.FunctionTests.test_localized_formats	call	input: builtins.complex
+template_tests.filter_tests.test_floatformat.FunctionTests.test_float_dunder_method	call	input: template_tests.filter_tests.test_floatformat.FunctionTests.test_float_dunder_method.<locals>.FloatWrapper
+template_tests.filter_tests.test_floatformat.FunctionTests.test_invalid_inputs	call	input: builtins.object
+template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg	call	input: builtins.object
+template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg_autoescape_off	call	input: builtins.object
+template_tests.filter_tests.test_linebreaks.FunctionTests.test_lazy_string_input	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_pluralize.FunctionTests.test_no_len_type	call	input: builtins.object
+template_tests.filter_tests.test_slice.FunctionTests.test_fail_silently	call	input: builtins.object
+template_tests.filter_tests.test_slugify.FunctionTests.test_slugify_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_stringformat.FunctionTests.test_invalid	call	input: builtins.object
+template_tests.filter_tests.test_striptags.FunctionTests.test_strip_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_time.TimeTests.test_time00	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time00_l10n	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time01	call	input-varies-between-runs
@@ -27,6 +40,7 @@ template_tests.filter_tests.test_time.TimeTests.test_time03	call	input-varies-be
 template_tests.filter_tests.test_time.TimeTests.test_time04	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time05	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time06	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.FunctionTests.test_since_now	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	call	input-varies-between-runs
@@ -63,6 +77,7 @@ template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	call	
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince20	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.FunctionTests.test_until_now	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error	call	input-varies-between-runs
@@ -93,6 +108,16 @@ template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	call	
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14	call	input-varies-between-runs
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_list_gettext	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested_generators	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_non_iterable_list_subclass	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_non_iterable_list_subclass.<locals>.NonIterableList
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem.<locals>.ULItem
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: builtins.generator
+template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off.<locals>.ULItem
+template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_words	call	irreproducible-on-reference
+template_tests.filter_tests.test_urlize.FunctionTests.test_lazystring	call	input: django.utils.functional.lazy.<locals>.__proxy__
+template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.syntax_tests.test_autoescape.AutoescapeTagTests.test_autoescape_tag09	template	input: template_tests.utils.UnsafeClass
 template_tests.syntax_tests.test_autoescape.AutoescapeTagTests.test_autoescape_tag10	template	input: template_tests.utils.SafeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_property_if_getitem_is_defined_in_metaclass	template	input: template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_property_if_getitem_is_defined_in_metaclass.<locals>.MealMeta

@@ -6,7 +6,8 @@ two seams and writes one raw JSON line per call:
 
 - "template": Engine.render_to_string(name, context) called from a test file. The record
   holds the full engine config (templates dict, debug, string_if_invalid, libraries ...).
-- "call": a public module-level function of a django.utils module in UTILS_MODULES,
+- "call": a public module-level function of a module in UTILS_MODULES (django.utils.* and
+  django.template.defaultfilters),
   called from a test file. The record holds the dotted name, args and kwargs.
 
 Each record also holds the ambient state the result depends on: active language, current
@@ -41,6 +42,7 @@ UTILS_MODULES = [
     "django.utils.formats", "django.utils.safestring", "django.utils.termcolors",
     "django.utils.lorem_ipsum", "django.utils.timezone", "django.utils.regex_helper",
     "django.utils.hashable", "django.utils.feedgenerator", "django.utils.cache",
+    "django.template.defaultfilters",  # filters called directly by filter_tests (e.g. urlize(...))
 ]
 
 STATE = threading.local()
