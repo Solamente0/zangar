@@ -190,7 +190,7 @@ syndication_tests	36	0	0	30	6	0	B		planned	0	0	0	0	0
 tasks	85	77	0	0	2	6	A		planned	0	0	0	0	0	
 template_backends	31	28	0	1	1	1	A		planned	0	0	0	0	0	
 template_loader	22	21	0	1	0	0	A		planned	0	0	0	0	0	
-template_tests	1533	481	966	3	24	59	A		built (Layer A)	1563	761	122	80	61	
+template_tests	1533	481	966	3	24	59	A		built (Layer A)	1563	744	54	128	71	
 templates	0	0	0	0	0	0	none		planned	0	0	0	0	0	no test methods
 test_client	119	14	0	99	4	2	B		planned	0	0	0	0	0	
 test_client_regress	109	11	0	94	2	2	B		planned	0	0	0	0	0	
@@ -207,7 +207,7 @@ update_only_fields	20	0	0	0	20	0	C		planned	0	0	0	0	0
 urlpatterns	45	45	0	0	0	0	A		planned	0	0	0	0	0	
 urlpatterns_reverse	116	96	0	14	1	5	A		planned	0	0	0	0	0	
 user_commands	54	45	0	0	0	9	A		planned	0	0	0	0	0	
-utils_tests	641	344	0	0	209	88	A	C	built (Layer A)	699	237	0	2	25	
+utils_tests	641	344	0	0	209	88	A	C	built (Layer A)	699	207	0	1	53	
 validation	63	5	0	0	41	17	C		planned	0	0	0	0	0	
 validators	15	6	0	0	8	1	C	A	planned	0	0	0	0	0	
 version	5	5	0	0	0	0	A		planned	0	0	0	0	0	

@@ -1,4 +1,5 @@
 test	kind	reason
+None	call	recorded-outside-a-test
 template_tests.filter_tests.test_add.AddTests.test_add08	template	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_add.AddTests.test_add09	template	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter01	template	input: template_tests.utils.UnsafeClass
@@ -26,6 +27,9 @@ template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg	call	in
 template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg_autoescape_off	call	input: builtins.object
 template_tests.filter_tests.test_linebreaks.FunctionTests.test_lazy_string_input	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_pluralize.FunctionTests.test_no_len_type	call	input: builtins.object
+template_tests.filter_tests.test_random.RandomTests.test_empty_list	template	hidden-state: reads-randomness
+template_tests.filter_tests.test_random.RandomTests.test_random01	template	hidden-state: reads-randomness
+template_tests.filter_tests.test_random.RandomTests.test_random02	template	hidden-state: reads-randomness
 template_tests.filter_tests.test_slice.FunctionTests.test_fail_silently	call	input: builtins.object
 template_tests.filter_tests.test_slugify.FunctionTests.test_slugify_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_stringformat.FunctionTests.test_invalid	call	input: builtins.object
@@ -40,13 +44,13 @@ template_tests.filter_tests.test_time.TimeTests.test_time03	call	input-varies-be
 template_tests.filter_tests.test_time.TimeTests.test_time04	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time05	call	input-varies-between-runs
 template_tests.filter_tests.test_time.TimeTests.test_time06	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.FunctionTests.test_since_now	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.FunctionTests.test_since_now	call	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince04	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince04	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince05	call	input-varies-between-runs
@@ -54,19 +58,19 @@ template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince05	templ
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince06	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince06	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince08	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince08	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince10	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince10	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	call	input-varies-between-runs
-template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	template	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14	template	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince15	call	input-varies-between-runs
@@ -76,34 +80,35 @@ template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince16	templ
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18	call	input-varies-between-runs
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	call	input-varies-between-runs
+template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince20	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.FunctionTests.test_until_now	call	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.FunctionTests.test_until_now	call	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil04	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil04	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil05	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil05	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil07	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil07	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	call	input-varies-between-runs
-template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	template	input-varies-between-runs
+template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11	template	hidden-state: reads-clock
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	call	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12	template	input-varies-between-runs
 template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13	call	input-varies-between-runs
@@ -115,7 +120,8 @@ template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	i
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem.<locals>.ULItem
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: builtins.generator
 template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off	call	input: template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off.<locals>.ULItem
-template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_words	call	irreproducible-on-reference
+template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_calls	call	hidden-state: mocked
+template_tests.filter_tests.test_urlize.FunctionTests.test_caching_repeated_words	call	hidden-state: mocked
 template_tests.filter_tests.test_urlize.FunctionTests.test_lazystring	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_lazy_string	call	input: django.utils.functional.lazy.<locals>.__proxy__
 template_tests.syntax_tests.test_autoescape.AutoescapeTagTests.test_autoescape_tag09	template	input: template_tests.utils.UnsafeClass
@@ -132,6 +138,16 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax38	temp
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_subscriptable_class	template	input: builtins.function
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_subscriptable_class	template	input: builtins.type
 template_tests.syntax_tests.test_basic.DeprecatedTests.test_double_dot_lookup	template	input: django.template.context.Context
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache03	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache04	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache05	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache06	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache07	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache08	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache16	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache17	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_cache18	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_cache.CacheTagTests.test_none_timeout	template	hidden-state: reads-clock
 template_tests.syntax_tests.test_cache.CacheTagTests.test_none_timeout	template	irreproducible-on-reference
 template_tests.syntax_tests.test_debug.DebugTests.test_modules	template	irreproducible-on-reference
 template_tests.syntax_tests.test_debug.DebugTests.test_non_ascii	template	input: django.contrib.auth.models.Group
@@ -151,14 +167,17 @@ template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_type_error
 template_tests.syntax_tests.test_if.IfTagTests.test_if_tag_shortcircuit01	template	input: template_tests.utils.TestObj
 template_tests.syntax_tests.test_if.IfTagTests.test_if_tag_shortcircuit02	template	input: template_tests.utils.TestObj
 template_tests.syntax_tests.test_include.IncludeTests.test_include_cache	template	input: builtins.range
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_multiple_paragraphs	template	nondeterministic-result:013605bbfe9501cb34e0
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_multiple_paragraphs	template	nondeterministic-result:901a6bc1151aaef453f8
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_multiple_paragraphs	template	nondeterministic-result:efbd8a1ee288973666fe
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_random	template	nondeterministic-result:a0cbf2ea28f0505d144e
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_random	template	nondeterministic-result:d22bb2963f50676027aa
-template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_random	template	nondeterministic-result:de38cc73edcf2ff812ac
+template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_multiple_paragraphs	template	hidden-state: reads-randomness
+template_tests.syntax_tests.test_lorem.LoremTagTests.test_lorem_random	template	hidden-state: reads-randomness
+template_tests.syntax_tests.test_now.NowTagTests.test_now01	template	hidden-state: reads-clock
 template_tests.syntax_tests.test_now.NowTagTests.test_now02	call	input-varies-between-runs
+template_tests.syntax_tests.test_now.NowTagTests.test_now02	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now03	template	hidden-state: reads-clock
 template_tests.syntax_tests.test_now.NowTagTests.test_now04	call	input-varies-between-runs
+template_tests.syntax_tests.test_now.NowTagTests.test_now04	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now05	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now06	template	hidden-state: reads-clock
+template_tests.syntax_tests.test_now.NowTagTests.test_now07	template	hidden-state: reads-clock
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add	template	input: django.template.context.RequestContext
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add_dict	template	input: django.template.context.RequestContext
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add_list	template	input: django.template.context.RequestContext
@@ -191,7 +210,7 @@ utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_exception	call	inpu
 utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_memory_view	call	input: builtins.memoryview
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception	call	input: utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception.<locals>.MyString
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_lazy	call	input: django.utils.functional.SimpleLazyObject
-utils_tests.test_encoding.TestEncodingUtils.test_get_default_encoding	call	irreproducible-on-reference
+utils_tests.test_encoding.TestEncodingUtils.test_get_default_encoding	call	hidden-state: mocked
 utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	call	input: utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes.<locals>.Test
 utils_tests.test_encoding.TestEncodingUtils.test_smart_str	call	input: django.utils.functional.lazy.<locals>.__proxy__
@@ -212,21 +231,22 @@ utils_tests.test_html.TestUtilsHtml.test_linebreaks	call	input: django.utils.fun
 utils_tests.test_html.TestUtilsHtml.test_strip_spaces_between_tags	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_html.TestUtilsHtml.test_strip_tags	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_html.TestUtilsHtml.test_urlize	call	input: django.utils.functional.lazy.<locals>.__proxy__
-utils_tests.test_http.HttpDateProcessingTests.test_parsing_rfc850	call	irreproducible-on-reference
+utils_tests.test_http.HttpDateProcessingTests.test_parsing_rfc850	call	hidden-state: mocked
+utils_tests.test_http.HttpDateProcessingTests.test_parsing_year_less_than_70	call	hidden-state: reads-clock
 utils_tests.test_http.URLEncodeTests.test_custom_iterable_not_doseq	call	input: utils_tests.test_http.URLEncodeTests.test_custom_iterable_not_doseq.<locals>.IterableWithStr
 utils_tests.test_http.URLEncodeTests.test_generator	call	input: builtins.range
 utils_tests.test_http.URLEncodeTests.test_multivaluedict	call	input: django.utils.datastructures.MultiValueDict
 utils_tests.test_http.URLEncodeTests.test_none_in_generator	call	input: builtins.generator
 utils_tests.test_ipv6.TestUtilsIPv6.test_validates_correct_with_ipv6_instance	call	input: ipaddress.IPv6Address
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_large_number_of_words	call	nondeterministic-result:97f1c39f65d814eeec5b
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_words_in_string	call	nondeterministic-result:83804e113d054d00ce9d
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_more_words_than_common	call	nondeterministic-result:83804e113d054d00ce9d
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_not_common_words	call	irreproducible-on-reference
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraph	call	irreproducible-on-reference
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraphs_not_common	call	irreproducible-on-reference
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence	call	nondeterministic-result:9a9bc7fdf6750804de2f
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_ending	call	nondeterministic-result:9a9bc7fdf6750804de2f
-utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_starts_with_capital	call	nondeterministic-result:9a9bc7fdf6750804de2f
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_large_number_of_words	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_common_words_in_string	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_more_words_than_common	call	hidden-state: reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_not_common_words	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraph	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_paragraphs_not_common	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence	call	hidden-state: mocked
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_ending	call	hidden-state: mocked,reads-randomness
+utils_tests.test_lorem_ipsum.LoremIpsumTests.test_sentence_starts_with_capital	call	hidden-state: reads-randomness
 utils_tests.test_numberformat.TestNumberFormat.test_decimal_subclass	call	input: utils_tests.test_numberformat.TestNumberFormat.test_decimal_subclass.<locals>.EuroDecimal
 utils_tests.test_safestring.SafeStringTest.test_add_lazy_safe_text_and_safe_text	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_safestring.SafeStringTest.test_mark_safe_as_decorator	call	input: builtins.function
@@ -245,17 +265,18 @@ utils_tests.test_text.TestUtilsText.test_normalize_newlines	call	input: django.u
 utils_tests.test_text.TestUtilsText.test_smart_split	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_text.TestUtilsText.test_unescape_string_literal	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_text.TestUtilsText.test_wrap	call	input: django.utils.functional.lazy.<locals>.__proxy__
+utils_tests.test_timesince.TZAwareTimesinceTests.test_date_objects	call	hidden-state: reads-clock
+utils_tests.test_timesince.TZAwareTimesinceTests.test_different_timezones	call	hidden-state: reads-clock
 utils_tests.test_timesince.TZAwareTimesinceTests.test_different_timezones	call	input-varies-between-runs
-utils_tests.test_timesince.TZAwareTimesinceTests.test_less_than_a_day_with_zoneinfo	call	input-varies-between-runs
-utils_tests.test_timesince.TZAwareTimesinceTests.test_less_than_a_day_with_zoneinfo	call	nondeterministic-result:97cc23547397580ff33f
+utils_tests.test_timesince.TZAwareTimesinceTests.test_less_than_a_day_with_zoneinfo	call	hidden-state: reads-clock
 utils_tests.test_timesince.TZAwareTimesinceTests.test_naive_datetime_with_tzinfo_attribute	call	input: tzinfo utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute.<locals>.naive
 utils_tests.test_timesince.TZAwareTimesinceTests.test_second_before_equal_first_humanize_time_strings	call	input: django.utils.functional.lazy.<locals>.__proxy__
+utils_tests.test_timesince.TimesinceTests.test_date_objects	call	hidden-state: reads-clock
+utils_tests.test_timesince.TimesinceTests.test_different_timezones	call	hidden-state: reads-clock
 utils_tests.test_timesince.TimesinceTests.test_different_timezones	call	input-varies-between-runs
-utils_tests.test_timesince.TimesinceTests.test_less_than_a_day_with_zoneinfo	call	input-varies-between-runs
-utils_tests.test_timesince.TimesinceTests.test_less_than_a_day_with_zoneinfo	call	nondeterministic-result:4097d720432d5a6c75e4
+utils_tests.test_timesince.TimesinceTests.test_less_than_a_day_with_zoneinfo	call	hidden-state: reads-clock
 utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute	call	input: tzinfo utils_tests.test_timesince.TimesinceTests.test_naive_datetime_with_tzinfo_attribute.<locals>.naive
 utils_tests.test_timesince.TimesinceTests.test_second_before_equal_first_humanize_time_strings	call	input: django.utils.functional.lazy.<locals>.__proxy__
-utils_tests.test_timezone.TimezoneTests.test_localdate	call	irreproducible-on-reference
+utils_tests.test_timezone.TimezoneTests.test_localdate	call	hidden-state: mocked
+utils_tests.test_timezone.TimezoneTests.test_now	call	hidden-state: reads-clock
 utils_tests.test_timezone.TimezoneTests.test_now	call	input-varies-between-runs
-utils_tests.test_timezone.TimezoneTests.test_now	call	nondeterministic-result:4097d720432d5a6c75e4
-utils_tests.test_timezone.TimezoneTests.test_now	call	nondeterministic-result:97cc23547397580ff33f

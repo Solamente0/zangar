@@ -15,6 +15,11 @@ Finally every case is replayed on real Django in a fresh process (judge/run.py);
 reference cannot reproduce from its recorded inputs is "irreproducible-on-reference".
 Anything else goes to not-emitted.tsv instead of the goldens.
 
+Coverage of an upstream test (reports/layer-a-tests.tsv) is "full-<tier>" only if every record
+it made became a golden AND judge/extract/scan_tests.py finds nothing in its source that the
+seams cannot see (mocks, logging, other renders, unrecorded calls ...); otherwise "partial",
+with the scanner's reasons in the not_captured column.
+
 Tiers (what a replayer needs besides the engine itself):
   builtin           nothing outside the case
   fixture-library   template tag/filter libraries defined in Django's test suite
@@ -33,6 +38,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "judge"))
+sys.path.insert(0, os.path.join(ROOT, "judge", "extract"))
 os.chdir(ROOT)
 import codec  # noqa: E402
 
@@ -86,15 +92,17 @@ def template_tier(inp, amb):
         reasons.add("env:template-files")
     if eng["context_processors"]:
         reasons.add("env:context-processors")
-    custom = {k for k, _ in eng["libraries"]["$dict"]}
+    custom = {k: v for k, v in eng["libraries"]["$dict"]}
     fixture = eng["builtins"] != DEFAULT_BUILTINS
     for src in templates.values():
         for m in LOAD_RE.finditer(src):
             words = m.group(1).split()
             libs = words[words.index("from") + 1:] if "from" in words else words
             for lib in libs:
-                if lib in custom:
+                if lib in custom and not str(custom[lib]).startswith("django."):
                     fixture = True
+                elif lib in custom:  # a shipped library registered through libraries=
+                    reasons.add("env:library-" + lib)
                 elif lib in SHIPPED_LIBRARIES:
                     reasons.add("env:library-" + lib)
                 else:
@@ -127,6 +135,9 @@ def main(paths):
     per_test = collections.defaultdict(lambda: {"emitted": 0, "dropped": 0, "tiers": set(), "status": None})
     statuses = {}
     seen = collections.defaultdict(set)  # case id -> indexes of the runs that produced it
+    # (run, test, case id) -> answers in call order. @setup renders each template twice with
+    # one engine (cached loader cold, then warm): the 2nd answer is the warm one.
+    occurrences = collections.defaultdict(list)
     for run, path in enumerate(paths):
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -136,6 +147,9 @@ def main(paths):
                         baseline = r["settings"]
                     continue
                 test, status = r["test"], r["test_status"]
+                if status == "outside-test":  # module import / setUpClass: no test to credit
+                    dropped.append((str(test), r["kind"], "recorded-outside-a-test"))
+                    continue
                 statuses[test] = status
                 t = per_test[test]
                 if r["kind"] == "test":
@@ -151,11 +165,9 @@ def main(paths):
                 cid = hashlib.sha256(codec.canonical(key).encode("utf-8")).hexdigest()[:20]
                 expected = r["result"]
                 seen[cid].add(run)
+                occurrences[(run, test, cid)].append(expected)
                 if cid in cases:
-                    c = cases[cid]
-                    if codec.canonical(c["expected"]) != codec.canonical(expected):
-                        conflicts.add(cid)
-                    c["origins"].add(test)
+                    cases[cid]["origins"].add(test)
                 else:
                     tier, reasons = (template_tier if r["kind"] == "template" else call_tier)(
                         r["input"], r["ambient"])
@@ -163,6 +175,25 @@ def main(paths):
                                       expected=expected, origins={test})
                 t["cid"] = t.get("cid", set()) | {cid}
 
+    # Expected answers: the first call of a (test, case) is "cold"; a second call of a template
+    # case is "warm" (same engine). Every occurrence, in every run and test, must agree.
+    by_case = collections.defaultdict(list)
+    for (run, test, cid), answers in occurrences.items():
+        by_case[cid].append(answers)
+    for cid, seqs in by_case.items():
+        c = cases[cid]
+        colds = {codec.canonical(seq[0]) for seq in seqs}
+        later = {codec.canonical(a) for seq in seqs for a in seq[2:]}
+        warms = {codec.canonical(seq[1]) for seq in seqs if len(seq) > 1}
+        if c["kind"] == "template":
+            if len(colds) != 1 or len(warms) > 1 or (later - warms):
+                conflicts.add(cid)
+                continue
+            if warms:
+                c["repeat"] = 2
+                c["expected"] = dict(c["expected"], warm=json.loads(warms.pop()))
+        elif len(colds | warms | later) != 1:
+            conflicts.add(cid)
     for cid in conflicts:
         c = cases.pop(cid)
         for test in sorted(c["origins"]):
@@ -184,16 +215,31 @@ def main(paths):
     # interpreter internals): it is not a golden. Such cases are listed, never silently dropped.
     import run
 
-    answers, _ = run.replay(sorted(cases.values(), key=lambda c: c["id"]),
-                            [sys.executable, "-B", "judge/drivers/django_driver.py"])
+    # Replayed twice, in id order and in reverse, so a case that only passes after some other
+    # case (leftover cache entries, process time zone ...) is caught.
+    driver = [sys.executable, "-B", "judge/drivers/django_driver.py"]
+    ordered = sorted(cases.values(), key=lambda c: c["id"])
+    answers, _ = run.replay(ordered, driver)
+    answers_rev, _ = run.replay(ordered[::-1], driver)
     for cid in sorted(cases):
-        if codec.canonical(answers.get(cid)) != codec.canonical(cases[cid]["expected"]):
+        want = codec.canonical(cases[cid]["expected"])
+        if codec.canonical(answers.get(cid)) != want or codec.canonical(answers_rev.get(cid)) != want:
             c = cases.pop(cid)
             for test in sorted(c["origins"]):
                 dropped.append((test, c["kind"], "irreproducible-on-reference"))
 
     # Per-test coverage after conflicts and irreproducible cases are removed.
+    import django
+    from django.conf import settings
+
+    if not settings.configured:  # the scanner imports the recorded modules to list their functions
+        settings.configure()
+        django.setup()
+    import scan_tests
+
+    scanner = scan_tests.Scanner(os.path.join(ROOT, "reference", "django", "tests"))
     for test, t in per_test.items():
+        t["unseen"] = scanner.unrecorded(test) if statuses.get(test) == "pass" else []
         ids = t.pop("cid", set())
         live = [cases[i] for i in ids if i in cases]
         t["emitted"] = len(live)
@@ -220,11 +266,11 @@ def main(paths):
         for row in sorted(set(dropped)):
             f.write("\t".join(row) + "\n")
     with open(os.path.join(REPORTS, "layer-a-tests.tsv"), "w", encoding="utf-8") as f:
-        f.write("test\tstatus\tcases_emitted\trecords_dropped\tcoverage\n")
+        f.write("test\tstatus\tcases_emitted\trecords_dropped\tcoverage\tnot_captured\n")
         for test in sorted(per_test):
             t = per_test[test]
-            f.write("%s\t%s\t%d\t%d\t%s\n" % (test, statuses[test], t["emitted"], t["dropped"],
-                                              classify(t, statuses[test])))
+            f.write("%s\t%s\t%d\t%d\t%s\t%s\n" % (test, statuses[test], t["emitted"], t["dropped"],
+                                                  classify(t, statuses[test]), ",".join(t["unseen"])))
     counts = collections.Counter(classify(t, statuses[k]) for k, t in per_test.items())
     print("cases:", len(cases), "conflicts:", len(conflicts), "not-emitted rows:", len(set(dropped)))
     print("tests by coverage:", dict(sorted(counts.items())))
@@ -236,7 +282,7 @@ def classify(t, status):
         return "not-run:" + status
     if t["emitted"] == 0:
         return "none" if t["dropped"] == 0 else "none-unencodable"
-    if t["dropped"]:
+    if t["dropped"] or t["unseen"]:  # a dropped record, or test code the seams cannot see
         return "partial"
     for tier in ("environment", "fixture-library", "builtin"):
         if tier in t["tiers"]:

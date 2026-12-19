@@ -22,15 +22,26 @@ Golden cases are recorded, not hand-written and not parsed from test source:
    - `call`: a public module-level function in `django.utils.*` (list in `UTILS_MODULES`)
      or `django.template.defaultfilters`, with args and kwargs.
    Each record carries the ambient state the answer depends on: active language, current
-   time zone, settings overridden at that moment. The suite's outcomes with recorders are
-   identical to a plain run (2262 tests, same 1 failure and 35 skips, both inherited:
-   the failure is a permissions test that cannot fail as root).
+   time zone, process `TZ`, settings overridden at that moment. Warnings raised during the
+   call are part of the answer. A profiling probe marks calls that read the clock, use
+   randomness or touch a mock; those are dropped (their answer is not a function of the
+   recorded inputs). Calls made from inside fixture tag libraries are not test calls.
+   `extract/check_outcomes.py` proves every test has the same outcome with and without the
+   recorders (`reports/recorder-outcomes.md`: 2262 tests, 0 differences; the 1 failure is
+   inherited: a permissions test that cannot fail as root).
 2. `extract/build.py` keeps a case only if (a) its upstream test passed, (b) every value has an
    exact typed encoding (`codec.py`, no `repr()` fallback), (c) two independent recording runs
    both produced it with the same answer, and (d) real Django reproduces it from the recorded
-   inputs alone in a fresh process. Everything dropped is listed with its reason in
-   `goldens/not-emitted.tsv`.
-3. Two builds from different recording runs are byte-identical (checked at Stage 0b).
+   inputs alone, in a fresh process, replayed in two different orders. Everything dropped is
+   listed with its reason in `goldens/not-emitted.tsv`.
+3. Template cases that `@setup` renders twice with one engine (cached loader cold, then warm)
+   carry `"repeat": 2`: the driver renders twice with the same engine and answers both.
+4. Two builds from different recording runs are byte-identical (checked at Stage 0b).
+
+**Coverage of an upstream test** (`reports/layer-a-tests.tsv`): `full-<tier>` only if every
+record it made became a golden *and* `extract/scan_tests.py` finds nothing in its source that
+the seams cannot see (mocks, logging, other render paths, any unrecorded call); otherwise
+`partial`, with the scanner's reasons. The scanner is conservative: it under-claims.
 
 ## Driver protocol
 
@@ -38,11 +49,17 @@ A driver is a command. It reads one JSON case per line on stdin and writes one J
 line on stdout:
 
 ```text
-in : {"id": "...", "kind": "template" | "call", "input": {...}, "ambient": {...}}
+in : {"id": "...", "kind": "template" | "call", "input": {...}, "ambient": {...}, "repeat": 2?}
 out: {"id": "...", "result": {"output": "<text>"}            # template rendered
                             | {"value": <encoded value>}     # call returned
-                            | {"error": {"type": "<module.QualName>", "message": "<exact text>"}}}
+                            | {"error": {"type": "<module.QualName>", "message": "<exact text>"}}
+                            + "warnings": [["<category path>", "<message>"], ...]   # if any
+                            + "warm": {<second render's result>}                  # if repeat 2
 ```
+
+- Every case must be answered from its own contents: the driver resets caches and the
+  process time zone (`ambient.process_tz`) per case. `judge/validate.py` replays in id order,
+  reverse, shuffled and per package, and all must pass.
 
 - `ambient.settings.set` holds settings to override for this case (encoded); the baseline is
   `goldens/environment.json`. `ambient.language` and `ambient.timezone` must be activated.
@@ -52,9 +69,12 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
   these names; the message text must match exactly (parity includes error messages).
 - Encoding (`codec.py`): JSON null/bool/int/str/finite float stand for themselves; lists are
   lists; everything else is a one-key `$` object: `$tuple`, `$dict` (ordered pairs), `$set`,
-  `$frozenset` (sorted), `$bytes`, `$bytearray` (base64), `$decimal`, `$date`, `$time`,
+  `$frozenset` (sorted), `$ordereddict`, `$bytes`, `$bytearray` (base64), `$decimal`, `$date`, `$time`,
   `$datetime` (+`tz`, `fold`), `$timedelta`, `$tzinfo`, `$float` (nan/inf), `$safe`
   (SafeString), `$iter` (a generator's items).
+- Not compared yet (known limits): the Python type of a template's output (always text), an
+  exception's args/cause beyond its message, execution time, behavior that needs the clock or
+  randomness (those cases are dropped, so `now`/`timesince` without an argument are uncovered).
 
 ## Commands (from the repo root)
 
@@ -77,10 +97,13 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 |---|---|
 | `codec.py` | typed JSON encoding shared by extractor and drivers |
 | `extract/record.py`, `extract/build.py` | Layer A extractor |
+| `extract/scan_tests.py` | source scan: what a test checks that the seams cannot see |
+| `extract/check_outcomes.py` | proof the recorders change no test outcome |
 | `drivers/django_driver.py` | reference driver (real Django); `--mutant NAME` for validation |
 | `drivers/mutants.py` | deliberate breakages the judge must catch |
 | `run.py`, `validate.py` | replay + diff; judge validation |
 | `goldens/` | golden cases, baseline settings, dropped-case list |
 | `reports/layer-a-tests.tsv` | per upstream test: cases emitted, coverage class |
 | `reports/validation.md` | last validation run |
+| `reports/recorder-outcomes.md` | outcome check, plain vs recorded |
 | `coverage/packages.tsv` | all 215 upstream test packages with their judge layer |

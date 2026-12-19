@@ -11,7 +11,11 @@ two seams and writes one raw JSON line per call:
   called from a test file. The record holds the dotted name, args and kwargs.
 
 Each record also holds the ambient state the result depends on: active language, current
-time zone, and the settings overridden at that moment (override_settings stack).
+time zone, process TZ, and the settings overridden at that moment (override_settings stack).
+Warnings emitted during the call are part of the result. A sys.setprofile probe marks calls
+that read the clock, use randomness or touch a mock object ("hidden-state"): they are
+skipped, because their answer cannot be rebuilt from the recorded inputs. Calls made from
+fixture template libraries (tests/**/templatetags/) are not test calls and are not recorded.
 Inputs are encoded with judge/codec.py BEFORE the call (so mutation by the callee does not
 leak in); values without an exact encoding make the record a "skip" with the reason.
 Records are buffered per test and written with the test's outcome (pass/fail/skip/error);
@@ -53,9 +57,11 @@ OUT = None
 
 
 def from_tests(depth):
-    """True when the frame `depth` levels above the caller of this function is in tests/."""
-    f = sys._getframe(depth + 1)
-    return f.f_code.co_filename.startswith(TESTS + os.sep)
+    """True when the frame `depth` levels above the caller of this function is test code: a file
+    under tests/ that is not a fixture template library (tests/**/templatetags/ code runs inside
+    a render, so its helper calls are not calls the test made)."""
+    name = sys._getframe(depth + 1).f_code.co_filename
+    return name.startswith(TESTS + os.sep) and os.sep + "templatetags" + os.sep not in name
 
 
 def busy():
@@ -105,6 +111,9 @@ def ambient():
     return {
         "language": translation.get_language(),
         "timezone": codec._tz(tz),
+        # Process-local time zone (os.environ TZ): Django sets it from TIME_ZONE and the
+        # setting_changed signal leaves it behind, and time.localtime()-based code reads it.
+        "process_tz": os.environ.get("TZ"),
         "settings": settings_overrides(),
     }
 
@@ -115,30 +124,99 @@ def error_of(e):
     return rec
 
 
+CLOCK = {("datetime", "now"), ("datetime", "utcnow"), ("datetime", "today"), ("date", "today"),
+         ("time", "time"), ("time", "time_ns")}
+MOCK_FILE = os.sep + os.path.join("unittest", "mock.py")
+RANDOM_FILE = os.sep + "random.py"
+
+
+def hidden_state_probe():
+    """A sys.setprofile hook that notes clock reads, randomness and mock objects during a call.
+
+    A case whose answer depends on any of these cannot be replayed from its recorded inputs
+    (the reviewers found mocked and clock-dependent goldens that passed only by coincidence)."""
+    seen = set()
+
+    def probe(frame, event, arg):
+        if event == "c_call":
+            owner = getattr(arg, "__self__", None)
+            cls = owner.__name__ if isinstance(owner, type) else getattr(owner, "__name__", "")
+            if (cls, getattr(arg, "__name__", "")) in CLOCK:
+                seen.add("reads-clock")
+            elif getattr(arg, "__name__", "") == "urandom" or type(owner).__name__ in ("Random", "SystemRandom"):
+                seen.add("reads-randomness")
+        elif event == "call":
+            name = frame.f_code.co_filename
+            if name.endswith(MOCK_FILE):
+                seen.add("mocked")
+            elif name.endswith(RANDOM_FILE):
+                seen.add("reads-randomness")
+
+    return probe, seen
+
+
+def warn_hook():
+    """Record every warnings.warn/warn_explicit made during a recorded call (filter-independent)."""
+    import warnings
+
+    orig_warn, orig_explicit = warnings.warn, warnings.warn_explicit
+
+    def note(message, category):
+        if getattr(STATE, "warnings", None) is not None:
+            if isinstance(message, Warning):
+                category, message = type(message), str(message)
+            category = category or UserWarning
+            STATE.warnings.append(["%s.%s" % (category.__module__, category.__qualname__), sub_paths(str(message))])
+
+    def warn(message, category=None, stacklevel=1, source=None, **kwargs):
+        note(message, category)
+        return orig_warn(message, category, stacklevel + 1, source, **kwargs)
+
+    def warn_explicit(message, category, *args, **kwargs):
+        note(message, category)
+        return orig_explicit(message, category, *args, **kwargs)
+
+    warnings.warn, warnings.warn_explicit = warn, warn_explicit
+
+
 def record(kind, build_input, run):
     """Encode inputs, run the real call, encode the result; always re-raise the real error."""
     rec = {"kind": kind, "test": CURRENT["test"]}
     try:
-        rec["input"] = build_input()
+        text = json.dumps(build_input(), ensure_ascii=False)  # tests-root paths at JSON-text level
+        rec["input"] = json.loads(text.replace(json.dumps(TESTS)[1:-1], "$TESTS"))
         rec["ambient"] = ambient()
     except codec.Unencodable as e:
         rec["skip"] = "input: " + str(e)
-    STATE.busy = True
+    probe, seen = hidden_state_probe()
+    previous = sys.getprofile()
+    STATE.busy, STATE.warnings = True, []
+    sys.setprofile(probe)
     try:
         result = run()
+        if kind == "call" and isinstance(result, types.GeneratorType):
+            # Materialize so the result can be recorded; the test gets the same items, and an
+            # error raised mid-iteration is re-raised to the test at the same point.
+            items, late_error = [], None
+            try:
+                for item in result:
+                    items.append(item)
+            except Exception as e:
+                late_error = e
+            result = replay_generator(items, late_error)
+            if late_error is not None:
+                rec["skip"] = rec.get("skip") or "result: generator raised during iteration"
+            encode_result = lambda: {"$iter": codec.encode(items)}
+        else:
+            encode_result = lambda: codec.encode(result)
     except Exception as e:
+        sys.setprofile(previous)
         STATE.busy = False
         rec["result"] = {"error": error_of(e)}
-        BUFFER.append(rec)
+        finish(rec, seen)
         raise
+    sys.setprofile(previous)
     STATE.busy = False
-    if kind == "call" and isinstance(result, types.GeneratorType):
-        # Materialize so the result can be recorded; the test gets an iterator over the same items.
-        items = list(result)
-        result = iter(items)
-        encode_result = lambda: {"$iter": codec.encode(items)}
-    else:
-        encode_result = lambda: codec.encode(result)
     if "skip" not in rec:
         try:
             if kind == "call":  # tests-root paths inside the value, replaced at the JSON-text level
@@ -148,8 +226,23 @@ def record(kind, build_input, run):
                 rec["result"] = {"output": sub_paths(str(result))}
         except codec.Unencodable as e:
             rec["skip"] = "result: " + str(e)
-    BUFFER.append(rec)
+    finish(rec, seen)
     return result
+
+
+def replay_generator(items, error):
+    yield from items
+    if error is not None:
+        raise error
+
+
+def finish(rec, seen):
+    warned, STATE.warnings = STATE.warnings, None
+    if warned and "result" in rec:
+        rec["result"]["warnings"] = warned
+    if seen and "skip" not in rec:
+        rec["skip"] = "hidden-state: " + ",".join(sorted(seen))
+    BUFFER.append(rec)
 
 
 def install_template_recorder():
@@ -241,6 +334,9 @@ def install_test_tracker():
     def run(self, result=None):
         counts = lambda r: tuple(len(getattr(r, a, ())) for a in (
             "errors", "failures", "skipped", "expectedFailures", "unexpectedSuccesses"))
+        for rec in BUFFER:  # made outside any test (module import, setUpClass): listed, not used
+            rec["test_status"] = "outside-test"
+            OUT.write(json.dumps(rec, sort_keys=True, ensure_ascii=False) + "\n")
         CURRENT["test"] = self.id()
         BUFFER.clear()
         before = counts(result) if result is not None else None
@@ -291,6 +387,7 @@ def main():
 
     install_utils_recorder()
     install_template_recorder()
+    warn_hook()
     install_test_tracker()
     sys.argv = [os.path.join(TESTS, "runtests.py"), "--parallel=1", "-v", "0", *labels]
     try:

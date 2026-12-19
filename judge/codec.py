@@ -33,8 +33,13 @@ def _tz(tzinfo):
     if isinstance(key, str):
         return {"zone": key}
     if isinstance(tzinfo, datetime.timezone):
-        off = tzinfo.utcoffset(None)
-        return {"offset": off.days * 86400 + off.seconds, "name": tzinfo.tzname(None)}
+        init = tzinfo.__getinitargs__()  # (offset,) or (offset, name): keeps "named or not"
+        off = init[0]
+        name = init[1] if len(init) > 1 else None
+        if tzinfo is datetime.timezone.utc:
+            name = "$utc"
+        secs = off.days * 86400 + off.seconds
+        return {"offset": secs + off.microseconds / 1e6 if off.microseconds else secs, "name": name}
     raise Unencodable("tzinfo " + _type_name(tzinfo))
 
 
@@ -55,8 +60,10 @@ def encode(v, _depth=0):
         return [encode(x, d) for x in v]
     if t is tuple:
         return {"$tuple": [encode(x, d) for x in v]}
-    if t in (dict, OrderedDict):
+    if t is dict:
         return {"$dict": [[encode(k, d), encode(x, d)] for k, x in v.items()]}
+    if t is OrderedDict:
+        return {"$ordereddict": [[encode(k, d), encode(x, d)] for k, x in v.items()]}
     if t in (set, frozenset):
         items = [encode(x, d) for x in v]
         items.sort(key=lambda x: json.dumps(x, sort_keys=True))
@@ -91,7 +98,10 @@ def _untz(spec):
         import zoneinfo
 
         return zoneinfo.ZoneInfo(spec["zone"])
-    return datetime.timezone(datetime.timedelta(seconds=spec["offset"]), spec["name"])
+    if spec["name"] == "$utc":
+        return datetime.timezone.utc
+    off = datetime.timedelta(seconds=spec["offset"])
+    return datetime.timezone(off) if spec["name"] is None else datetime.timezone(off, spec["name"])
 
 
 def decode(v):
@@ -109,6 +119,8 @@ def decode(v):
         return tuple(decode(i) for i in x)
     if tag == "$dict":
         return {decode(k): decode(i) for k, i in x}
+    if tag == "$ordereddict":
+        return OrderedDict((decode(k), decode(i)) for k, i in x)
     if tag == "$set":
         return {decode(i) for i in x}
     if tag == "$frozenset":

@@ -7,7 +7,7 @@ same output text, same encoded value and type, or same error type AND exact mess
 
 Usage:
   .venv/bin/python -B judge/run.py [--tier builtin,fixture-library,environment] [--package P]
-                                   [--report PATH] -- DRIVER COMMAND ...
+                                   [--order id|reverse|shuffle:SEED] [--report PATH] -- DRIVER COMMAND ...
 Default driver: the reference driver with this interpreter. Exit status 1 if any case fails.
 """
 import collections
@@ -17,10 +17,13 @@ import json
 import os
 import subprocess
 import sys
+import queue
+import random
 import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOLDENS = os.path.join(ROOT, "judge", "goldens")
+CASE_TIMEOUT = 60  # seconds without any answer before the driver counts as hung
 sys.path.insert(0, os.path.join(ROOT, "judge"))
 import codec  # noqa: E402
 
@@ -49,13 +52,31 @@ def replay(cases, cmd):
 
     def feed():
         for c in cases:
-            proc.stdin.write(codec.canonical({"id": c["id"], "kind": c["kind"], "input": c["input"],
-                                              "ambient": c["ambient"]}) + "\n")
+            req = {"id": c["id"], "kind": c["kind"], "input": c["input"], "ambient": c["ambient"]}
+            if c.get("repeat", 1) > 1:
+                req["repeat"] = c["repeat"]
+            proc.stdin.write(codec.canonical(req) + "\n")
         proc.stdin.close()
 
     threading.Thread(target=feed, daemon=True).start()
+    lines = queue.Queue()
+
+    def drain():
+        for line in proc.stdout:
+            lines.put(line)
+        lines.put(None)
+
+    threading.Thread(target=drain, daemon=True).start()
     answers = {}
-    for line in proc.stdout:
+    while True:
+        try:
+            line = lines.get(timeout=CASE_TIMEOUT)
+        except queue.Empty:  # a hung case: stop, and every unanswered case fails as NO ANSWER
+            proc.kill()
+            print("driver gave no answer for %ds; stopped" % CASE_TIMEOUT)
+            break
+        if line is None:
+            break
         a = json.loads(line)
         answers[a["id"]] = a.get("result")
     proc.wait()
@@ -73,6 +94,11 @@ def main():
     tiers = set(opt("--tier").split(",")) if opt("--tier") else None
     packages = set(opt("--package").split(",")) if opt("--package") else None
     cases = load_cases(packages, tiers)
+    order = opt("--order") or "id"  # id | reverse | shuffle:SEED — answers must not depend on order
+    if order == "reverse":
+        cases.reverse()
+    elif order.startswith("shuffle:"):
+        random.Random(order.split(":", 1)[1]).shuffle(cases)
     answers, rc = replay(cases, cmd)
     stats = collections.Counter()
     failures = []
@@ -88,7 +114,7 @@ def main():
                              "got": got if got is not None else "NO ANSWER"})
     total = len(cases)
     passed = total - len(failures)
-    print("driver: %s" % " ".join(cmd))
+    print("driver: %s   order: %s" % (" ".join(cmd), order))
     print("driver exit status: %s" % rc)
     for pkg, tier in sorted({k[:2] for k in stats}):
         print("  %-16s %-16s pass %5d  fail %5d" % (pkg, tier, stats[(pkg, tier, "pass")], stats[(pkg, tier, "fail")]))

@@ -130,6 +130,38 @@ def _numberformat_grouping():
     numberformat.format = fmt
 
 
+@mutant("no-deprecation-warning", "missing warning: Django's RemovedInDjango* deprecation warnings are not emitted")
+def _no_deprecation_warning():
+    import warnings
+
+    orig = warnings.warn
+
+    def warn(message, category=None, *args, **kwargs):
+        cat = type(message) if isinstance(message, Warning) else category
+        if cat is not None and cat.__name__.startswith("RemovedInDjango"):
+            return None
+        return orig(message, category, *args, **kwargs)
+
+    warnings.warn = warn
+
+
+@mutant("warm-cache-stale", "warm path only: the cached loader serves an empty template on a cache hit")
+def _warm_cache_stale():
+    from django.template.base import Template
+    from django.template.loaders import cached
+
+    orig = cached.Loader.get_template
+
+    def get_template(self, template_name, skip=None):
+        key = self.cache_key(template_name, skip)
+        hit = self.get_template_cache.get(key)
+        if hit is not None and not isinstance(hit, type) and not isinstance(hit, Exception):
+            return Template("", self.engine)
+        return orig(self, template_name, skip)
+
+    cached.Loader.get_template = get_template
+
+
 def apply(name):
     if name not in MUTANTS:
         raise SystemExit("unknown mutant %r; known: %s" % (name, ", ".join(sorted(MUTANTS))))
