@@ -14,8 +14,9 @@ Layer A (golden corpus) for **`template_tests` and `utils_tests`**, under `judge
   `Engine.render_to_string` and public functions of 20 `django.utils` modules plus
   `django.template.defaultfilters`. Each case holds the full input, ambient state and the exact
   answer: output text, a type-exact value, or exception type plus exact message, plus warnings.
-- 4108 cases (2999 template, 1109 call), 4.2 MB. Tiers: builtin 3355, environment 591,
-  fixture-library 162.
+- 4107 cases (2999 template, 1108 call), 4.2 MB. Tiers: builtin 2964, environment 591,
+  fixture-library 552 (an engine that registers a test-suite tag library is fixture-library
+  even when no template loads it).
 - The driver protocol (stdin/stdout JSON) is what the Zangar driver will implement. The
   reference driver is real Django.
 
@@ -32,12 +33,12 @@ inherited tests run once per subclass).
 
 | coverage | template_tests | utils_tests | total |
 |---|---|---|---|
-| full-builtin (nothing outside the case) | 744 | 207 | **951** |
-| full-fixture-library | 54 | 0 | 54 |
+| full-builtin (nothing outside the case) | 647 | 194 | **841** |
+| full-fixture-library | 150 | 0 | 150 |
 | full-environment | 128 | 1 | 129 |
-| partial (some records dropped, or the source scan found unseen checks) | 71 | 53 | 124 |
+| partial (some records dropped, or the source scan found unseen checks) | 72 | 65 | 137 |
 | none (no recorded call: class/method behavior, other render paths) | 451 | 369 | 820 |
-| none-unencodable (every record dropped) | 100 | 48 | 148 |
+| none-unencodable (every record dropped) | 100 | 49 | 149 |
 | not run (1 inherited failure as root, 35 skips) | 15 | 21 | 36 |
 
 Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | uniq -c`.
@@ -45,9 +46,9 @@ Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | u
 **The verdict-changing number** (Stage 0 report: "well under about 30% → shrink the plan")
 is measured over **all 18,045 upstream test methods**, not over the two packages built here:
 
-- Measured so far: **951 of 18,045 ≈ 5%** fully covered with nothing outside the case
-  (1,134 ≈ 6% counting every tier). Within the two packages it is 951 of 2262 (42%).
-- Projection if every Layer A package covers as well as these two: about 12–19% of all
+- Measured so far: **841 of 18,045 ≈ 5%** fully covered with nothing outside the case
+  (1,120 ≈ 6% counting every tier). Within the two packages it is 841 of 2262 (37%).
+- Projection if every Layer A package covers as well as these two: about 15–20% of all
   methods (Layer A holds 7,262 methods).
 - **So the threshold is unanswered.** Layer A alone cannot reach it; it is decided by the SQL
   goldens and by Layers B and C, which are not built.
@@ -75,11 +76,11 @@ packages is covered today.
 
 | run | result |
 |---|---|
-| sorted by id | 4108/4108 |
-| reverse order | 4108/4108 |
-| shuffled | 4108/4108 |
+| sorted by id | 4107/4107 |
+| reverse order | 4107/4107 |
+| shuffled | 4107/4107 |
 | template_tests only | 2999/2999 |
-| utils_tests only | 1109/1109 |
+| utils_tests only | 1108/1108 |
 
 **Deliberate breakages.** All 12 were caught:
 
@@ -106,9 +107,10 @@ The `parse_date` and `D` breakages are each caught by a single case: coverage th
 - **Determinism:** goldens built from recording runs 1+2 and 2+3 are byte-identical. This holds
   for rebuilds on the same day; recording on another day may drop or add date-dependent cases.
 - **Date rollover:** replaying all goldens with the clock moved ahead (`faketime '+3 days'`,
-  `'+13 days'`, `'+400 days'`) passes 4108/4108 each time.
+  `'+13 days'`, `'+400 days'`) passes every case each time (re-checked after the resample
+  fixes: 4107/4107 at `+400 days`).
 - **Dropped cases:** every dropped case is listed in `judge/goldens/not-emitted.tsv` with its
-  reason (281 rows).
+  reason (282 rows).
 
 ## Adversarial review
 
@@ -128,13 +130,32 @@ read-only, reading the code and goldens rather than my conclusions.
 | 6 | Shipped libraries passed via `libraries=` were tiered fixture-library | **Fixed.** Tiered environment |
 | 7 | "Full" meant "nothing dropped", not "every assertion captured" | **Fixed.** Full also needs a clean source scan; the reviewers' over-claimed tests are now partial or none, except finding 9 |
 | 8 | Generator raising mid-iteration lost the record; records outside a test vanished; OrderedDict and unnamed UTC offsets collapsed; call inputs kept absolute paths | **Fixed** |
-| 9 | Python object protocol not visible, e.g. `str(mark_safe(x))` keeps its type (`test_mark_safe_str`) | **Open (accepted).** Python dunder semantics; the Rust type design decides it |
+| 9 | Python object protocol not visible, e.g. `str(mark_safe(x))` keeps its type (`test_mark_safe_str`) | **Fixed in the resample.** Such tests are now partial (`operator`); the behavior itself is still not a golden |
 | 10 | Template output type (SafeString vs str), exception args/cause, execution time not compared | **Open (accepted).** Listed in `judge/README.md` as known limits |
 | 11 | "Builtin" cases depend on `environment.json` settings and the `en` locale formats | **Accepted.** The Zangar driver must load `environment.json`; locale data is part of the port |
 | 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Accepted.** Zangar must reproduce that wording where Django passes it through; goldens are tied to CPython 3.13 |
 
-The fixes were not re-reviewed by a fresh pair of reviewers. A resample is recommended when
-Layer A is extended to the next package.
+**Resample after the fixes.** One fresh read-only reviewer checked 25 "full-builtin" tests
+not reviewed before (15 template, 10 utils, seeded random draw), and four suspected gaps.
+
+- **24 of 25 true, 1 over-claimed** (`test_make_aware_zoneinfo_non_existent`: it asserts UTC
+  offsets, which the encoding did not keep). Before the fixes it was 26 of 72.
+- Confirmed and **fixed**:
+  - aware `$datetime`/`$time` now carry `offset` (`utcoffset()`), so zone gaps and folds must
+    resolve as Python's zoneinfo does;
+  - the scanner flags `operator`: an operator, comparison or `str`/`type`/`isinstance`/`len`-style
+    builtin applied to a recorded result (14 tests moved to partial, among them
+    `test_mark_safe_str` and both `make_aware` zone tests, which closes finding 9's over-claim);
+  - `patch(new=...)` and `patch.dict` are now counted while in force, so a call recorded under
+    them is dropped as `mocked` (1 golden, `test_repercent_broken_unicode_small_fragments`);
+    the test framework's own database-connection patch is exempt;
+  - engines that register a test-suite tag library are tier fixture-library (96 tests moved);
+  - `"...".format()`/`"".join()` no longer count as recorded calls.
+- Confirmed, **accepted as latent**: the clock probe does not see `time.localtime`/`gmtime`/
+  `strftime`/`monotonic`/`perf_counter`. No recorded module calls them without arguments, and
+  the date-rollover replay passes.
+- Recorder transparency, determinism (builds 1+2 and 2+3 byte-identical) and validation were
+  re-run after these fixes: all hold.
 
 ## Deviations from the kit (for the deviation log once `migration/RULEBOOK.md` exists)
 
@@ -142,6 +163,8 @@ Layer A is extended to the next package.
   because the owner had not opted into multi-agent workflows.
 - Reviewer model: passed explicitly as the session's own (largest-available) tier, not
   inherited.
+- The resample used one fresh reviewer, not two, on 25 tests: it checks the fixes, not every
+  unit.
 - Scope: only two of the seven Layer A areas the guide lists are extracted. Building the rest
   before sign-off would multiply cost without first proving the method.
 

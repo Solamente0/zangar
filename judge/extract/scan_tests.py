@@ -13,6 +13,9 @@ Flagged (reason names in judge/reports/layer-a-tests.tsv, column not_captured):
   render        Template(...), .render(...), from_string, get_template, select_template
   call:NAME     a call to anything that is not recorded, not an assertion, not a plain input
                 constructor and not an ordinary str/list/dict method on a result
+  operator      an operator, comparison or object-protocol builtin (str, repr, type,
+                isinstance, bool, len, hash, iter) applied to a recorded result: the
+                golden pins the value, not how the object behaves under that operation
   source        the test's source could not be found
 """
 import ast
@@ -38,6 +41,7 @@ VALUE_METHODS = {
 }
 RENDER = {"Template", "render", "from_string", "get_template", "select_template"}
 TIMING = {"perf_counter", "monotonic", "process_time"}
+PROTOCOL = {"str", "repr", "type", "isinstance", "bool", "len", "hash", "iter", "format"}
 
 
 def _load_record():
@@ -134,6 +138,64 @@ class Scanner:
         self._scan(methods[meth], methods, funcs, reasons, seen)
         return sorted(reasons)
 
+    def _is_recorded_call(self, node):
+        if not isinstance(node, ast.Call):
+            return False
+        name = call_name(node)
+        return (name.rsplit(".", 1)[-1] in self.recorded and name.split(".", 1)[0] not in ("<expr>", "<call>")) \
+            or name.endswith("render_to_string")
+
+    def _operates_on_results(self, body):
+        """True if an operator, comparison or protocol builtin touches a recorded result,
+        directly or through a local name bound from one (a conservative, flow-insensitive
+        taint: any name ever assigned from an expression holding a recorded call)."""
+        tainted = set()
+
+        def holds_result(expr):
+            for n in ast.walk(expr):
+                if self._is_recorded_call(n) or (isinstance(n, ast.Name) and n.id in tainted):
+                    return True
+            return False
+
+        changed = True
+        while changed:  # fixpoint over assignments, with-targets and loop targets
+            changed = False
+            for n in ast.walk(body):
+                pairs = []
+                if isinstance(n, ast.Assign):
+                    pairs = [(t, n.value) for t in n.targets]
+                elif isinstance(n, (ast.AnnAssign, ast.AugAssign)) and n.value is not None:
+                    pairs = [(n.target, n.value)]
+                elif isinstance(n, (ast.For, ast.comprehension)):
+                    pairs = [(n.target, n.iter)]
+                elif isinstance(n, ast.withitem) and n.optional_vars is not None:
+                    pairs = [(n.optional_vars, n.context_expr)]
+                elif isinstance(n, ast.NamedExpr):
+                    pairs = [(n.target, n.value)]
+                for target, value in pairs:
+                    if holds_result(value):
+                        for t in ast.walk(target):
+                            if isinstance(t, ast.Name) and t.id not in tainted:
+                                tainted.add(t.id)
+                                changed = True
+        for n in ast.walk(body):
+            if isinstance(n, ast.BinOp) and (holds_result(n.left) or holds_result(n.right)):
+                return True
+            if isinstance(n, ast.UnaryOp) and holds_result(n.operand):
+                return True
+            if isinstance(n, ast.Compare) and any(holds_result(x) for x in [n.left, *n.comparators]):
+                return True
+            if isinstance(n, (ast.If, ast.While, ast.IfExp, ast.Assert)) and holds_result(n.test):
+                return True
+            if isinstance(n, ast.Subscript) and holds_result(n.value):
+                return True
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in PROTOCOL \
+                    and any(holds_result(a) for a in n.args):
+                return True
+            if isinstance(n, ast.JoinedStr) and holds_result(n):
+                return True
+        return False
+
     def _scan(self, fn, methods, funcs, reasons, seen):
         if fn.name in seen:
             return
@@ -142,6 +204,8 @@ class Scanner:
             if "patch" in ast.dump(d) or "mock" in ast.dump(d).lower():
                 reasons.add("mock")
         body = ast.Module(body=fn.body, type_ignores=[])  # decorators were handled above
+        if self._operates_on_results(body):
+            reasons.add("operator")
         for node in ast.walk(body):
             if isinstance(node, (ast.Name, ast.Attribute)):
                 ident = node.id if isinstance(node, ast.Name) else node.attr
@@ -174,7 +238,7 @@ class Scanner:
                 reasons.add("render")
             elif last in TIMING or name in ("time.time", "time.time_ns"):
                 reasons.add("timing")
-            elif last in self.recorded or name in INPUT_CONSTRUCTORS or last in INPUT_CONSTRUCTORS:
+            elif (last in self.recorded and head not in ("<expr>", "<call>")) or name in INPUT_CONSTRUCTORS or last in INPUT_CONSTRUCTORS:
                 continue
             elif "." in name and last in VALUE_METHODS:
                 continue

@@ -70,7 +70,7 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 - Encoding (`codec.py`): JSON null/bool/int/str/finite float stand for themselves; lists are
   lists; everything else is a one-key `$` object: `$tuple`, `$dict` (ordered pairs), `$set`,
   `$frozenset` (sorted), `$ordereddict`, `$bytes`, `$bytearray` (base64), `$decimal`, `$date`, `$time`,
-  `$datetime` (+`tz`, `fold`), `$timedelta`, `$tzinfo`, `$float` (nan/inf), `$safe`
+  `$datetime` (+`tz`, `fold`, `offset` = `utcoffset()` in seconds; same for `$time`), `$timedelta`, `$tzinfo`, `$float` (nan/inf), `$safe`
   (SafeString), `$iter` (a generator's items).
 - Not compared yet (known limits): the Python type of a template's output (always text), an
   exception's args/cause beyond its message, execution time, behavior that needs the clock or

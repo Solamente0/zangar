@@ -211,6 +211,7 @@ utils_tests.test_encoding.TestEncodingUtils.test_force_bytes_memory_view	call	in
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception	call	input: utils_tests.test_encoding.TestEncodingUtils.test_force_str_exception.<locals>.MyString
 utils_tests.test_encoding.TestEncodingUtils.test_force_str_lazy	call	input: django.utils.functional.SimpleLazyObject
 utils_tests.test_encoding.TestEncodingUtils.test_get_default_encoding	call	hidden-state: mocked
+utils_tests.test_encoding.TestEncodingUtils.test_repercent_broken_unicode_small_fragments	call	hidden-state: mocked
 utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	call	input: django.utils.functional.lazy.<locals>.__proxy__
 utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes	call	input: utils_tests.test_encoding.TestEncodingUtils.test_smart_bytes.<locals>.Test
 utils_tests.test_encoding.TestEncodingUtils.test_smart_str	call	input: django.utils.functional.lazy.<locals>.__proxy__

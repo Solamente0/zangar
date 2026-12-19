@@ -130,6 +130,47 @@ MOCK_FILE = os.sep + os.path.join("unittest", "mock.py")
 RANDOM_FILE = os.sep + "random.py"
 
 
+ACTIVE_PATCHES = set()  # ids of patchers in force
+
+
+def entered_by_test_framework():
+    """SimpleTestCase patches BaseDatabaseWrapper.ensure_connection for every test class
+    (django/test/testcases.py, _add_databases_failures); that patch cannot reach the
+    recorded seams and is not the test's own."""
+    f = sys._getframe(2)
+    while f is not None:
+        if f.f_code.co_name == "_add_databases_failures" and f.f_code.co_filename.endswith(
+                os.path.join("django", "test", "testcases.py")):
+            return True
+        f = f.f_back
+    return False
+
+
+def install_patch_counter():
+    """Count unittest.mock patches in force. patch(new=...) and patch.dict replace a value and
+    then run no mock.py code during the recorded call, so the profile probe cannot see them."""
+    from unittest import mock
+
+    def counting(cls, enter, leave):
+        orig_enter, orig_leave = getattr(cls, enter), getattr(cls, leave)
+
+        def entered(self, *a, **kw):
+            result = orig_enter(self, *a, **kw)
+            if not entered_by_test_framework():
+                ACTIVE_PATCHES.add(id(self))
+            return result
+
+        def left(self, *a, **kw):
+            ACTIVE_PATCHES.discard(id(self))
+            return orig_leave(self, *a, **kw)
+
+        setattr(cls, enter, entered)
+        setattr(cls, leave, left)
+
+    counting(mock._patch, "__enter__", "__exit__")
+    counting(mock._patch_dict, "_patch_dict", "_unpatch_dict")
+
+
 def hidden_state_probe():
     """A sys.setprofile hook that notes clock reads, randomness and mock objects during a call.
 
@@ -189,6 +230,8 @@ def record(kind, build_input, run):
     except codec.Unencodable as e:
         rec["skip"] = "input: " + str(e)
     probe, seen = hidden_state_probe()
+    if ACTIVE_PATCHES:
+        seen.add("mocked")
     previous = sys.getprofile()
     STATE.busy, STATE.warnings = True, []
     sys.setprofile(probe)
@@ -385,6 +428,7 @@ def main():
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "test_sqlite")  # what runtests.py uses
     import django  # noqa: F401  (the 6.1.4 install in .venv)
 
+    install_patch_counter()
     install_utils_recorder()
     install_template_recorder()
     warn_hook()

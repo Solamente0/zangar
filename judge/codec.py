@@ -26,6 +26,15 @@ def _type_name(v):
     return "%s.%s" % (t.__module__, t.__qualname__)
 
 
+def _offset(off):
+    """utcoffset() in seconds (None when naive). Pinned so the port must resolve zone rules,
+    gaps and folds the way Python's zoneinfo does, not just echo the wall time."""
+    if off is None:
+        return None
+    secs = off.days * 86400 + off.seconds
+    return secs + off.microseconds / 1e6 if off.microseconds else secs
+
+
 def _tz(tzinfo):
     if tzinfo is None:
         return None
@@ -75,11 +84,13 @@ def encode(v, _depth=0):
     if t is decimal.Decimal:
         return {"$decimal": str(v)}
     if t is datetime.datetime:
-        return {"$datetime": v.replace(tzinfo=None).isoformat(), "tz": _tz(v.tzinfo), "fold": v.fold}
+        return {"$datetime": v.replace(tzinfo=None).isoformat(), "tz": _tz(v.tzinfo), "fold": v.fold,
+                "offset": _offset(v.utcoffset())}
     if t is datetime.date:
         return {"$date": v.isoformat()}
     if t is datetime.time:
-        return {"$time": v.replace(tzinfo=None).isoformat(), "tz": _tz(v.tzinfo), "fold": v.fold}
+        return {"$time": v.replace(tzinfo=None).isoformat(), "tz": _tz(v.tzinfo), "fold": v.fold,
+                "offset": _offset(v.utcoffset())}
     if t is datetime.timedelta:
         return {"$timedelta": [v.days, v.seconds, v.microseconds]}
     if isinstance(v, datetime.tzinfo) and t.__module__ in ("zoneinfo", "datetime"):

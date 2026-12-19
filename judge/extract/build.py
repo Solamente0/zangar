@@ -94,6 +94,10 @@ def template_tier(inp, amb):
         reasons.add("env:context-processors")
     custom = {k: v for k, v in eng["libraries"]["$dict"]}
     fixture = eng["builtins"] != DEFAULT_BUILTINS
+    # Engine() imports every registered library, loaded or not: a test-suite module there is
+    # part of the case's environment even when no template loads it.
+    if any(not str(v).startswith("django.") for v in custom.values()):
+        fixture = True
     for src in templates.values():
         for m in LOAD_RE.finditer(src):
             words = m.group(1).split()

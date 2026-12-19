@@ -9,27 +9,27 @@ what ran before it in the driver process.
 
 | run | result |
 |---|---|
-| sorted by id | 4108/4108 pass |
-| reverse order | 4108/4108 pass |
-| shuffled (seed 1) | 4108/4108 pass |
+| sorted by id | 4107/4107 pass |
+| reverse order | 4107/4107 pass |
+| shuffled (seed 1) | 4107/4107 pass |
 | template_tests only | 2999/2999 pass |
-| utils_tests only | 1109/1109 pass |
+| utils_tests only | 1108/1108 pass |
 
 ## Mutants (each must fail)
 
 | mutant | breakage | cases failed | caught | top failing test class |
 |---|---|---|---|---|
-| `block-tag-message` | error message: 'Invalid block tag' text loses its hint | 9/4108 | yes | template_tests.syntax_tests.test_partials.PartialTagTests (9) |
-| `dateformat-D` | output format: 'D' (weekday) is lower case | 1/4108 | yes | utils_tests.test_dateformat.DateFormatTests (1) |
-| `default-filter` | wrong condition: |default only replaces None, not other falsy values | 11/4108 | yes | template_tests.filter_tests.test_default.DefaultTests (6) |
-| `escape-quote` | output format: html.escape stops escaping the single quote | 22/4108 | yes | utils_tests.test_html.TestUtilsHtml (5) |
-| `if-gt` | flipped comparison: {% if a > b %} behaves like >= | 3/4108 | yes | template_tests.syntax_tests.test_if.IfTagTests (3) |
-| `mark-safe-type` | value type: mark_safe returns a plain str instead of SafeString | 36/4108 | yes | utils_tests.test_safestring.SafeStringTest (4) |
-| `no-deprecation-warning` | missing warning: Django's RemovedInDjango* deprecation warnings are not emitted | 3/4108 | yes | template_tests.syntax_tests.test_basic.BasicSyntaxTests (2) |
-| `numberformat-grouping` | option ignored: numberformat.format drops force_grouping | 14/4108 | yes | utils_tests.test_numberformat.TestNumberFormat (8) |
-| `parse-date-error` | dropped error path: parse_date returns None for an invalid date | 1/4108 | yes | utils_tests.test_dateparse.DateParseTests (1) |
-| `slugify-case` | output format: slugify keeps upper case | 2/4108 | yes | utils_tests.test_text.TestUtilsText (2) |
-| `string-if-invalid-case` | engine option: string_if_invalid is lower-cased (only seen when it is set) | 26/4108 | yes | template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests (6) |
-| `warm-cache-stale` | warm path only: the cached loader serves an empty template on a cache hit | 2264/4108 | yes | template_tests.syntax_tests.test_if.IfTagTests (294) |
+| `block-tag-message` | error message: 'Invalid block tag' text loses its hint | 9/4107 | yes | template_tests.syntax_tests.test_partials.PartialTagTests (9) |
+| `dateformat-D` | output format: 'D' (weekday) is lower case | 1/4107 | yes | utils_tests.test_dateformat.DateFormatTests (1) |
+| `default-filter` | wrong condition: |default only replaces None, not other falsy values | 11/4107 | yes | template_tests.filter_tests.test_default.DefaultTests (6) |
+| `escape-quote` | output format: html.escape stops escaping the single quote | 22/4107 | yes | utils_tests.test_html.TestUtilsHtml (5) |
+| `if-gt` | flipped comparison: {% if a > b %} behaves like >= | 3/4107 | yes | template_tests.syntax_tests.test_if.IfTagTests (3) |
+| `mark-safe-type` | value type: mark_safe returns a plain str instead of SafeString | 36/4107 | yes | utils_tests.test_safestring.SafeStringTest (4) |
+| `no-deprecation-warning` | missing warning: Django's RemovedInDjango* deprecation warnings are not emitted | 3/4107 | yes | template_tests.syntax_tests.test_basic.BasicSyntaxTests (2) |
+| `numberformat-grouping` | option ignored: numberformat.format drops force_grouping | 14/4107 | yes | utils_tests.test_numberformat.TestNumberFormat (8) |
+| `parse-date-error` | dropped error path: parse_date returns None for an invalid date | 1/4107 | yes | utils_tests.test_dateparse.DateParseTests (1) |
+| `slugify-case` | output format: slugify keeps upper case | 2/4107 | yes | utils_tests.test_text.TestUtilsText (2) |
+| `string-if-invalid-case` | engine option: string_if_invalid is lower-cased (only seen when it is set) | 26/4107 | yes | template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests (6) |
+| `warm-cache-stale` | warm path only: the cached loader serves an empty template on a cache hit | 2264/4107 | yes | template_tests.syntax_tests.test_if.IfTagTests (294) |
 
 Result: **judge validated**
