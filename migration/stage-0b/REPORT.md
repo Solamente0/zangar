@@ -50,7 +50,7 @@ Counted over the upstream tests that ran (3361; inherited tests run once per sub
 | partial (some records dropped, or the source scan found unseen checks) | 96 | 64 | 155 | 4 | 1 | 320 |
 | none (no recorded call: whole forms, class behavior, other render paths) | 451 | 369 | 407 | 1 | 13 | 1241 |
 | none-unencodable (every record dropped) | 92 | 49 | 50 | 2 | 0 | 193 |
-| not run (1 inherited failure as root; skips, mostly Jinja2/Pillow/Selenium missing) | 15 | 21 | 229 | 0 | 0 | 265 |
+| not run (1 inherited failure as root; skipped tests, reasons not counted) | 15 | 21 | 229 | 0 | 0 | 265 |
 
 Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | uniq -c`.
 
@@ -189,7 +189,7 @@ separate contexts, at the largest tier, each on 25 seeded-random "full" tests no
 before: one on forms; one on signing/validators plus 11 template/utils tests and every earlier
 fix that had not been reviewed.
 
-- **49 of 50 sampled claims true**: all 25 forms tests (reviewer verdict **fail**, for two
+- **50 of 50 sampled claims true**: all 25 forms tests (reviewer verdict **fail**, for two
   over-claims found outside the sample) and all 25 signing/template/utils tests (verdict
   **pass**). No clock leak: replays at -3000/+400/+11000 days pass, and a positive control
   showed the shifted clock does reach the driver.
@@ -208,6 +208,10 @@ fix that had not been reviewed.
     in the scanner (`Media` no longer does);
   - recording clocks now shift by +33 and +400 days, so inputs that depend on the month or
     year are dropped too.
+- Known limit: Jinja2 is not installed, so widget "full" claims hold for the Django renderer
+  only; the Jinja2 branch of `check_html` never ran.
+- The new `self.<obj>.<attr>` rule also moved 22 template tests to partial (likely reads of
+  `self.engine` settings the case already carries); not yet checked one by one.
 - Confirmed, **accepted as latent** (listed in `judge/README.md`): method calls are matched by
   name, not receiver type; `codec.fingerprint` stops at depth 12 and ignores class attributes.
   Reference replay catches any wrong answer, so these can only over-claim coverage.
@@ -222,6 +226,8 @@ fix that had not been reviewed.
   inherited.
 - The first resample used one fresh reviewer, not two, on 25 tests: it checks the fixes, not
   every unit. The extension review used two.
+- The last fixes (`mutated`, `$lazy` text, the `self.<obj>.<attr>` rule, `subtests-skipped`)
+  have not been reviewed.
 - Scope: five of the Layer A packages are extracted, forms only at field and widget level.
   URLs, hashers, check messages and whole forms are not.
 
@@ -238,5 +244,10 @@ fix that had not been reviewed.
    Django's behavior and messages, not CPython's.
 3. **Merge to `main`.** The work is on `claude/loving-carson-td946v`. **Recommended:** merge now,
    since it changes no behavior and `main` would then show the current state.
-4. **Next step after sealing:** Step 1 (rulebook and dependency map, kit prompt 01) for the
-   M1/M3 scope, with Layers B/C built alongside.
+4. **Order on "yes":** implement finding 12 (its record-time marker is designed after the
+   owner's answer) and the scoped guard, re-run every proof, have the last fixes reviewed, and
+   only then commit `judge/SEALED`. A seal is effectively permanent: agents cannot remove it;
+   the owner can, by deleting `judge/SEALED` in GitHub's web interface.
+5. **Next step after sealing:** Step 1 (rulebook and dependency map, kit prompt 01) for the
+   M1/M3 scope, with Layers B/C built alongside. This starts Step 1 with the 30% threshold
+   still unanswered.
