@@ -1,0 +1,2 @@
+from	to	reason
+django/templatetags/static.py	django/contrib/staticfiles/storage.py	static tag asks staticfiles' storage for URLs when that app is installed: hook set by staticfiles
