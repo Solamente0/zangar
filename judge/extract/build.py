@@ -29,8 +29,10 @@ Tiers (what a replayer needs besides the engine itself):
 Usage: .venv/bin/python -B judge/extract/build.py RUN1.jsonl RUN2.jsonl [RUN3.jsonl ...]
 """
 import collections
+import fnmatch
 import gzip
 import hashlib
+import io
 import json
 import os
 import re
@@ -146,6 +148,38 @@ def package_of(test_id):
     return test_id.split(".", 1)[0]
 
 
+def sealed(path):
+    """True if judge/SEALED lists `path` (same entry forms as .claude/hooks/guard_paths.py;
+    an empty or unreadable SEALED seals everything)."""
+    seal = os.path.join(ROOT, "judge", "SEALED")
+    if not os.path.exists(seal):
+        return False
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+    try:
+        with open(seal, encoding="utf-8") as f:
+            entries = [l.split("#", 1)[0].strip().lstrip("./").lstrip("/") for l in f]
+    except OSError:
+        return True
+    entries = [e for e in entries if e]
+    if not entries:
+        return True
+    return any(rel == e.rstrip("/") or rel.startswith(e.rstrip("/") + "/") or fnmatch.fnmatchcase(rel, e)
+               for e in entries)
+
+
+def write_file(path, data):
+    """Write bytes, but never change a sealed file: the guard hook cannot see what a script
+    writes, so the builder enforces the seal itself (identical content is allowed)."""
+    if sealed(path) and os.path.exists(path):
+        with open(path, "rb") as f:
+            if f.read() != data:
+                raise SystemExit("build.py: %s is sealed (judge/SEALED) and would change; only the "
+                                 "owner changes a sealed golden. Nothing more was written." % os.path.relpath(path, ROOT))
+        return
+    with open(path, "wb") as f:
+        f.write(data)
+
+
 def main(paths):
     baseline = None
     cases = {}
@@ -232,9 +266,9 @@ def main(paths):
 
     # Write the environment first: the reference driver configures Django from it.
     os.makedirs(GOLDENS, exist_ok=True)
-    with open(os.path.join(GOLDENS, "environment.json"), "w", encoding="utf-8") as f:
-        f.write(json.dumps({"django": "6.1.4", "reference_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
-                            "settings": baseline}, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+    write_file(os.path.join(GOLDENS, "environment.json"), (json.dumps(
+        {"django": "6.1.4", "reference_commit": "839abf0081a919cce3b73c11830df1a3482f2443", "settings": baseline},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
     # Replay every case on real Django in a fresh process. A case the reference cannot reproduce
     # from its recorded inputs depends on hidden state (mocks, cache contents, random seeds,
     # interpreter internals): it is not a golden. Such cases are listed, never silently dropped.
@@ -276,9 +310,13 @@ def main(paths):
                 resolved.add(reason)
         if test in subtests_skipped:
             resolved.add("subtests-skipped")
-        t["unseen"] = sorted(resolved)
         ids = t.pop("cid", set())
         live = [cases[i] for i in ids if i in cases]
+        if any(has_interpreter_message(c["expected"]) for c in live):
+            # the judge compares only the type of a Python-written message; the test may
+            # assert its text (assertRaisesMessage), which the goldens then do not pin
+            resolved.add("interpreter-message")
+        t["unseen"] = sorted(resolved)
         t["emitted"] = len(live)
         t["dropped"] += len(ids) - len(live)
         t["tiers"] = {c["tier"] for c in live}
@@ -291,13 +329,14 @@ def main(paths):
     for pkg, items in sorted(by_pkg.items()):
         items.sort(key=lambda c: c["id"])
         lines = [codec.canonical(c) + "\n" for c in items]
-        with open(os.path.join(GOLDENS, pkg + ".jsonl"), "w", encoding="utf-8") as f:
-            f.writelines(l for l in lines if len(l) <= LARGE)
+        write_file(os.path.join(GOLDENS, pkg + ".jsonl"),
+                   "".join(l for l in lines if len(l) <= LARGE).encode("utf-8"))
         large = [l for l in lines if len(l) > LARGE]
         if large:  # huge inputs (performance tests): gzip, byte-stable (mtime 0, no file name)
-            with open(os.path.join(GOLDENS, pkg + ".large.jsonl.gz"), "wb") as raw:
-                with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as f:
-                    f.write("".join(large).encode("utf-8"))
+            raw = io.BytesIO()
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as f:
+                f.write("".join(large).encode("utf-8"))
+            write_file(os.path.join(GOLDENS, pkg + ".large.jsonl.gz"), raw.getvalue())
     with open(os.path.join(GOLDENS, "not-emitted.tsv"), "w", encoding="utf-8") as f:
         f.write("test\tkind\treason\n")
         for row in sorted(set(dropped)):
@@ -311,6 +350,14 @@ def main(paths):
     counts = collections.Counter(classify(t, statuses[k]) for k, t in per_test.items())
     print("cases:", len(cases), "conflicts:", len(conflicts), "not-emitted rows:", len(set(dropped)))
     print("tests by coverage:", dict(sorted(counts.items())))
+
+
+def has_interpreter_message(v):
+    if isinstance(v, dict):
+        return v.get("origin") == "interpreter" or any(has_interpreter_message(x) for x in v.values())
+    if isinstance(v, list):
+        return any(has_interpreter_message(x) for x in v)
+    return False
 
 
 def classify(t, status):

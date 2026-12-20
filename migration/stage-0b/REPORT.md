@@ -2,14 +2,17 @@
 # Stage 0b — judge setup: gate report (2026-12-19)
 
 Kit prompt `migration-kit/prompts/00b-judge-setup.md`, guide §3 and §7.4. **Gate: nothing in
-Step 1 starts until the owner signs off that the judge is real.** `judge/SEALED` is not created;
-it is committed only on the owner's explicit word.
+Step 1 starts until the owner signs off that the judge is real.** Signed off 2026-12-20 (below);
+`judge/SEALED` lists the sealed files.
 
 ## Owner decisions so far
 
 - 2026-12-19, after the first version of this report: the owner approved the method and asked
-  to build the forms and signing extractors without stopping. Not yet decided: sealing,
-  merging to `main`, starting Step 1.
+  to build the forms and signing extractors without stopping.
+- 2026-12-19, on the decisions below: "do whatever you know is right and complete the
+  project" — taken as approval of all recommendations: scoped seal, type-only comparison for
+  interpreter-written messages, merge to `main`, then seal and start Step 1. Later: "always
+  make PR and merge". The first part of this work was merged as PR #1.
 
 ## What was built
 
@@ -23,7 +26,8 @@ fields and widgets) and `validators`**, under `judge/` (design and protocol: `ju
   `Signer`/`TimestampSigner`, validators), with the object encoded as its constructor call.
 - Each case holds the full input, ambient state and the exact answer: output text, a
   type-exact value, or exception type plus exact message (and, for `ValidationError`, every
-  message and code), plus warnings and any in-place change to plain-data arguments.
+  message and code), plus warnings and any in-place change to plain-data arguments. Where
+  Python itself wrote the message (17 cases), only the type is compared (finding 12).
 - **6269 cases**, 5.5 MB: template_tests 3002, utils_tests 1114, forms_tests 1212, signing 470,
   validators 471. By kind: template 2517, call 2081, method 1671. Tiers: builtin 4995,
   environment 722, fixture-library 552.
@@ -44,10 +48,10 @@ Counted over the upstream tests that ran (3361; inherited tests run once per sub
 
 | coverage | template | utils | forms | signing | validators | total |
 |---|---|---|---|---|---|---|
-| full-builtin (nothing outside the case) | 641 | 195 | 210 | 12 | 1 | **1059** |
-| full-fixture-library | 144 | 0 | 0 | 0 | 0 | 144 |
-| full-environment | 124 | 1 | 13 | 1 | 0 | 139 |
-| partial (some records dropped, or the source scan found unseen checks) | 96 | 64 | 155 | 4 | 1 | 320 |
+| full-builtin (nothing outside the case) | 652 | 189 | 210 | 12 | 1 | **1064** |
+| full-fixture-library | 150 | 0 | 0 | 0 | 0 | 150 |
+| full-environment | 128 | 1 | 13 | 1 | 0 | 143 |
+| partial (some records dropped, or the source scan found unseen checks) | 75 | 70 | 155 | 4 | 1 | 305 |
 | none (no recorded call: whole forms, class behavior, other render paths) | 451 | 369 | 407 | 1 | 13 | 1241 |
 | none-unencodable (every record dropped) | 92 | 49 | 50 | 2 | 0 | 193 |
 | not run (1 inherited failure as root; skipped tests, reasons not counted) | 15 | 21 | 229 | 0 | 0 | 265 |
@@ -57,8 +61,8 @@ Recount: `awk -F'\t' 'NR>1{print $5}' judge/reports/layer-a-tests.tsv | sort | u
 **The verdict-changing number** (Stage 0 report: "well under about 30% → shrink the plan")
 is measured over **all 18,045 upstream test methods**:
 
-- Measured so far: **1,059 of 18,045 ≈ 6%** fully covered with nothing outside the case
-  (1,342 ≈ 7% counting every tier). Within the five packages it is 1,059 of 3,361 (32%).
+- Measured so far: **1,064 of 18,045 ≈ 6%** fully covered with nothing outside the case
+  (1,357 ≈ 7.5% counting every tier). Within the five packages it is 1,064 of 3,361 (32%).
 - Projection if every Layer A package covers as well as these: about 13–16% of all methods
   (Layer A holds 7,262 methods).
 - **So the threshold is unanswered.** Layer A alone cannot reach it; it is decided by the SQL
@@ -93,7 +97,7 @@ packages is covered today.
 | forms_tests only | 1212/1212 |
 | signing + validators only | 941/941 |
 
-**Deliberate breakages.** All 18 were caught:
+**Deliberate breakages.** All 19 were caught:
 
 | breakage | cases failed |
 |---|---|
@@ -115,8 +119,12 @@ packages is covered today.
 | `MaxLengthValidator` off by one | 3 |
 | `TimestampSigner` max-age off by one (frozen clock) | 1 |
 | `CheckboxInput.get_context` changes the caller's `attrs` | 1 |
+| a Python-written error (`parse_date`'s invalid day) changes type | 1 |
 
-The `parse_date`, `D`, timestamp and checkbox breakages are each caught by a single case:
+**Control (must pass):** the same error keeps its type but its text is reworded: 6269/6269
+pass, so interpreter-written text is compared by type only, as decided.
+
+The `parse_date`, `D`, timestamp, checkbox and error-type breakages are each caught by a single case:
 coverage there is thin.
 
 **Other checks.**
@@ -151,7 +159,7 @@ read-only, reading the code and goldens rather than my conclusions.
 | 9 | Python object protocol not visible, e.g. `str(mark_safe(x))` keeps its type (`test_mark_safe_str`) | **Fixed in the resample.** Such tests are now partial (`operator`); the behavior itself is still not a golden |
 | 10 | Template output type (SafeString vs str), exception args/cause, execution time not compared | **Open (accepted).** Listed in `judge/README.md` as known limits |
 | 11 | "Builtin" cases depend on `environment.json` settings and the `en` locale formats | **Accepted.** The Zangar driver must load `environment.json`; locale data is part of the port |
-| 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Open, decide before sealing** (see the resample): keep exact match, or compare type only for interpreter-origin messages |
+| 12 | Error text raised by the Python interpreter itself (e.g. `TypeError` wording) is CPython 3.13's | **Fixed (owner decision).** Such records carry `origin: interpreter` and only their type is compared; see the final review |
 
 **Resample after the fixes.** One fresh read-only reviewer checked 25 "full-builtin" tests
 not reviewed before (15 template, 10 utils, seeded random draw), and four suspected gaps.
@@ -210,13 +218,44 @@ fix that had not been reviewed.
     year are dropped too.
 - Known limit: Jinja2 is not installed, so widget "full" claims hold for the Django renderer
   only; the Jinja2 branch of `check_html` never ran.
-- The new `self.<obj>.<attr>` rule also moved 22 template tests to partial (likely reads of
-  `self.engine` settings the case already carries); not yet checked one by one.
+- The new `self.<obj>.<attr>` rule also moved 22 template tests to partial. Checked: they read
+  `self.engine.string_if_invalid` (or another engine option), which every template case
+  records in its input, so those reads are now allowed and the 22 tests are full again.
 - Confirmed, **accepted as latent** (listed in `judge/README.md`): method calls are matched by
   name, not receiver type; `codec.fingerprint` stops at depth 12 and ignores class attributes.
   Reference replay catches any wrong answer, so these can only over-claim coverage.
 - These fixes were checked by rebuild (1+2 = 2+3), validation (18/18), recorder transparency
-  (0 differences) and rollover; they have **not** been re-reviewed.
+  (0 differences) and rollover, and reviewed in the final round below.
+
+**Final review (the last fixes, the scoped seal and finding 12).** One fresh read-only
+reviewer, largest tier, on `mutated`, `$lazy` text, the `self.<obj>.<attr>` rule and its
+engine-option exemption, `subtests-skipped`, the interpreter-message marker and the scoped
+guard. Verdict **fail** (four medium findings), all confirmed and **fixed**:
+
+- Every golden error record was replayed: all 1246 exact records come from `raise`
+  statements and all interpreter records from non-raise lines (`int()`, `len()`, the
+  `datetime` constructor...); no Django-written message was marked interpreter.
+- Two tests assert the exact Python-written text (`assertRaisesMessage`), which the judge now
+  compares by type only, yet were still `full`: any test with such a case is now partial
+  (`interpreter-message`; 7 tests).
+- Scoped seal: shell globs (`rm -rf judge/*`), entries without a trailing slash or with a
+  leading slash, and typos sealed nothing; paths were resolved against the project root, not
+  the shell's directory (`cd judge && rm codec.py`); `git reset --hard`/`stash`/`clean`,
+  `&>` and `>|` passed. Now globs are expanded, `cd` and the hook's cwd are followed, the root
+  or any directory above a sealed path counts, whole-tree git rewrites count, and an entry
+  that names no existing path seals all of `judge/`. Self-test: 234 checks.
+- Low: `<frozen ...>` pseudo-files are Python's own (fixed: interpreter); third-party
+  packages (asgiref, sqlparse) keep exact text (fixed: only the standard library counts as
+  the interpreter); a test-defined lazy ran during encoding before its recipe was checked
+  (fixed: recipe first).
+- Accepted as latent, no upstream counterexample: arguments changed by a callee that then
+  raises are not captured; changes a template makes to the caller's context dict are not
+  captured; the engine-option exemption also covers `loaders`/`builtins` (no test reads them).
+- The guard remains a guardrail, not a sandbox: `dd`, `find -delete`, scripts and checking
+  out a pre-seal commit are not caught (the seal in `HEAD` and review are the backstop).
+- After the fixes: builds 1+2 = 2+3, validation 7/7 clean and 19/19 mutants caught, control
+  passes, recorder transparency 0 differences, rollover -3000/+3/+400/+11000 days 6269/6269.
+  These last fixes were not re-reviewed.
 
 ## Deviations from the kit (for the deviation log once `migration/RULEBOOK.md` exists)
 
@@ -226,28 +265,20 @@ fix that had not been reviewed.
   inherited.
 - The first resample used one fresh reviewer, not two, on 25 tests: it checks the fixes, not
   every unit. The extension review used two.
-- The last fixes (`mutated`, `$lazy` text, the `self.<obj>.<attr>` rule, `subtests-skipped`)
-  have not been reviewed.
+- The final round's fixes were checked by every proof but not re-reviewed.
 - Scope: five of the Layer A packages are extracted, forms only at field and widget level.
   URLs, hashers, check messages and whole forms are not.
 
-## Decisions for the owner
+## Decisions (all taken 2026-12-19)
 
-1. **Seal scope.** As built, `judge/SEALED` locks all of `judge/`. That would also block the
-   work still to come (Layers B and C, more Layer A packages), and only the owner could change
-   anything. **Recommended:** `judge/SEALED` lists the sealed paths (today's goldens, codec,
-   driver, runner); the guard blocks only those, and new layers are sealed at their own gate.
-   The guard change is small and comes with its self-test.
-2. **Interpreter error text (finding 12).** **Recommended: compare only the exception type**
-   when the message was written by the Python interpreter itself (e.g. "object of type 'float'
-   has no len()"), and keep exact text for every message Django writes. Parity is defined over
-   Django's behavior and messages, not CPython's.
-3. **Merge to `main`.** The work is on `claude/loving-carson-td946v`. **Recommended:** merge now,
-   since it changes no behavior and `main` would then show the current state.
-4. **Order on "yes":** implement finding 12 (its record-time marker is designed after the
-   owner's answer) and the scoped guard, re-run every proof, have the last fixes reviewed, and
-   only then commit `judge/SEALED`. A seal is effectively permanent: agents cannot remove it;
-   the owner can, by deleting `judge/SEALED` in GitHub's web interface.
-5. **Next step after sealing:** Step 1 (rulebook and dependency map, kit prompt 01) for the
-   M1/M3 scope, with Layers B/C built alongside. This starts Step 1 with the 30% threshold
-   still unanswered.
+1. **Seal scope:** `judge/SEALED` lists the sealed paths; the guard blocks only those (and
+   `SEALED`), so later layers can be built and sealed at their own gates.
+2. **Interpreter error text (finding 12):** only the exception type is compared when Python
+   itself wrote the message; every message Django writes stays exact.
+3. **Merge to `main`:** done through pull requests (PR #1, and this one).
+4. **Sealed:** after the checks above, `judge/SEALED` lists the Layer A files: codec, runner,
+   validation, reference driver and mutants, extractors, the five packages' goldens and
+   `environment.json`. Only the owner can change or remove a sealed path (by editing
+   `judge/SEALED` on GitHub).
+5. **Next:** Step 1 (rulebook and dependency map, kit prompt 01) for the M1/M3 scope, with
+   Layers B/C built alongside. Step 1 starts with the 30% threshold still unanswered.

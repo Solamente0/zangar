@@ -2213,7 +2213,7 @@ template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystrin
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_variable	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict	pass	0	6	none-unencodable	call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict_and_no_request	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_without_request_or_explicit_query_dict	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_without_request_or_explicit_query_dict	pass	3	0	partial	interpreter-message
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup03	pass	3	0	full-builtin	
@@ -2868,9 +2868,9 @@ utils_tests.test_dateformat.DateFormatTests.test_time_formats	pass	11	0	full-bui
 utils_tests.test_dateformat.DateFormatTests.test_timezones	pass	18	0	full-builtin	
 utils_tests.test_dateformat.DateFormatTests.test_twelve_hour_format	pass	12	0	full-builtin	
 utils_tests.test_dateformat.DateFormatTests.test_y_format_year_before_1000	pass	3	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_date	pass	5	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_datetime	pass	19	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_time	pass	14	0	full-builtin	
+utils_tests.test_dateparse.DateParseTests.test_parse_date	pass	5	0	partial	interpreter-message
+utils_tests.test_dateparse.DateParseTests.test_parse_datetime	pass	19	0	partial	interpreter-message
+utils_tests.test_dateparse.DateParseTests.test_parse_time	pass	14	0	partial	interpreter-message
 utils_tests.test_dateparse.DurationParseTests.test_days	pass	2	0	full-builtin	
 utils_tests.test_dateparse.DurationParseTests.test_fractions_of_seconds	pass	7	0	full-builtin	
 utils_tests.test_dateparse.DurationParseTests.test_hours_minutes_seconds	pass	3	0	full-builtin	
@@ -2997,11 +2997,11 @@ utils_tests.test_html.TestUtilsHtml.test_urlize	pass	10	1	partial	call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_urlize_http_default_warning	pass	1	0	full-builtin	
 utils_tests.test_html.TestUtilsHtml.test_urlize_unchanged_inputs	pass	22	0	full-builtin	
 utils_tests.test_http.Base36IntTests.test_input_too_large	pass	1	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_invalid_literal	pass	2	0	full-builtin	
+utils_tests.test_http.Base36IntTests.test_invalid_literal	pass	2	0	partial	interpreter-message
 utils_tests.test_http.Base36IntTests.test_negative_input	pass	1	0	full-builtin	
 utils_tests.test_http.Base36IntTests.test_roundtrip	pass	8	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_to_base36_errors	pass	5	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_to_int_errors	pass	4	0	full-builtin	
+utils_tests.test_http.Base36IntTests.test_to_base36_errors	pass	5	0	partial	interpreter-message
+utils_tests.test_http.Base36IntTests.test_to_int_errors	pass	4	0	partial	interpreter-message
 utils_tests.test_http.Base36IntTests.test_values	pass	8	0	full-builtin	
 utils_tests.test_http.ContentDispositionHeaderTests.test_basic	pass	8	0	full-builtin	
 utils_tests.test_http.ETagProcessingTests.test_parsing	pass	3	0	full-builtin	

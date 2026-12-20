@@ -38,7 +38,7 @@ what ran before it in the driver process.
 | `slugify-case` | output format: slugify keeps upper case | 2/6269 | yes | utils_tests.test_text.TestUtilsText (2) |
 | `string-if-invalid-case` | engine option: string_if_invalid is lower-cased (only seen when it is set) | 26/6269 | yes | template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests (6) |
 | `text-input-type` | widget attribute: TextInput renders type="txt" | 37/6269 | yes | forms_tests.widget_tests.test_textinput.TextInputTest (10) |
-| `timestamp-max-age-boundary` | off by one (clock input): TimestampSigner rejects a signature exactly max_age old | 2/6269 | yes | signing.tests.TestTimestampSigner (2) |
+| `timestamp-max-age-boundary` | off by one (clock input): TimestampSigner rejects a signature exactly max_age old | 1/6269 | yes | signing.tests.TestTimestampSigner (1) |
 | `warm-cache-stale` | warm path only: the cached loader serves an empty template on a cache hit | 2327/6269 | yes | template_tests.syntax_tests.test_if.IfTagTests (294) |
 
 ## Controls (each must pass)

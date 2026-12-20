@@ -202,6 +202,22 @@ def _statement_lines(filename):
     return lines
 
 
+def _stdlib_dirs():
+    import sysconfig
+
+    paths = sysconfig.get_paths()
+    dirs = {os.path.realpath(paths[k]) + os.sep for k in ("stdlib", "platstdlib") if paths.get(k)}
+    site = {os.path.realpath(paths[k]) + os.sep for k in ("purelib", "platlib") if paths.get(k)}
+    return tuple(sorted(dirs)), tuple(sorted(site))  # site-packages may sit under the stdlib dir
+
+
+_STDLIB_DIRS, _SITE_DIRS = _stdlib_dirs()
+
+
+def _is_stdlib(filename):
+    return filename.startswith(_STDLIB_DIRS) and not filename.startswith(_SITE_DIRS)
+
+
 def message_origin(e):
     """'interpreter' when the exception's text was written by Python itself, not by Django or
     the test: the innermost traceback frame is outside Django and the tests (stdlib code, or a
@@ -215,10 +231,14 @@ def message_origin(e):
         return None
     while tb.tb_next is not None:
         tb = tb.tb_next
-    filename = os.path.realpath(tb.tb_frame.f_code.co_filename)
+    raw = tb.tb_frame.f_code.co_filename
+    if raw.startswith("<"):  # <frozen importlib._bootstrap> and the like: Python's own code
+        return "interpreter"
+    filename = os.path.realpath(raw)
     own = (os.path.dirname(os.path.realpath(django.__file__)) + os.sep, os.path.realpath(TESTS_DIR) + os.sep)
     if not filename.startswith(own):
-        return "interpreter"
+        # stdlib text is Python's; other installed packages (asgiref, sqlparse...) keep exact text
+        return "interpreter" if _is_stdlib(filename) else None
     lines = _statement_lines(filename)
     if lines is None or lines.get(tb.tb_lineno, True):
         return None
@@ -352,12 +372,12 @@ def encode(v, _depth=0):
             func, args, kw, *results = v.__reduce__()[1]
             if results != [str]:
                 raise Unencodable("lazy object of " + repr(results))
-            try:
-                text = str(v)  # the answer a port must give, not only the recipe
+            recipe = {"$lazy": encode(func, d), "args": encode(list(args), d), "kwargs": encode(dict(kw), d)}
+            try:  # only after the recipe encoded: a test-defined lazy function is never run here
+                recipe["text"] = str(v)  # the answer a port must give, not only the recipe
             except Exception as e:
                 raise Unencodable("lazy text raises %s" % type(e).__name__)
-            return {"$lazy": encode(func, d), "args": encode(list(args), d), "kwargs": encode(dict(kw), d),
-                    "text": text}
+            return recipe
         if isinstance(v, LazyObject):  # only _lazy_re_compile's lazily compiled regex
             if not _is_lazy_regex(v):
                 raise Unencodable(name)
