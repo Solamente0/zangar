@@ -3,7 +3,9 @@
 The driver is any command that speaks the protocol in judge/README.md: the reference
 driver (real Django, judge/drivers/django_driver.py) or, later, the Zangar (Rust) driver.
 A case passes only if the driver's answer is byte-identical (canonical JSON) to the golden:
-same output text, same encoded value and type, or same error type AND exact message.
+same output text, same encoded value and type, or same error type AND exact message -- except
+where the golden marks the message as written by Python itself ("origin": "interpreter",
+codec.message_origin in judge/codec.py): there only the error type is compared (owner decision, Stage 0b).
 
 Usage:
   .venv/bin/python -B judge/run.py [--tier builtin,fixture-library,environment] [--package P]
@@ -24,8 +26,34 @@ import threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOLDENS = os.path.join(ROOT, "judge", "goldens")
 CASE_TIMEOUT = 60  # seconds without any answer before the driver counts as hung
-sys.path.insert(0, os.path.join(ROOT, "judge"))
-import codec  # noqa: E402
+
+
+# The comparison lives here, not in codec.py: run.py and the goldens are sealed (judge/SEALED),
+# while codec.py stays open for the layers still being built. Keep these in step with
+# codec.canonical / codec.comparable, which the extractors use to write the goldens.
+def canonical(obj):
+    """Canonical JSON text: the byte form the judge compares."""
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def comparable(expected, got):
+    """(expected, got) as the judge compares them: where the expected answer holds an error
+    record marked origin "interpreter", drop its message from both sides (and the marker from
+    the answer), so only the error type (and ValidationError details) must match."""
+    if isinstance(expected, dict) and isinstance(got, dict):
+        if expected.get("origin") == "interpreter" and "type" in expected:
+            def strip(r):
+                return {k: v for k, v in r.items() if k not in ("message", "origin")}
+            return strip(expected), strip(got)
+        e2, g2 = dict(expected), dict(got)
+        for k in expected:
+            if k in got:
+                e2[k], g2[k] = comparable(expected[k], got[k])
+        return e2, g2
+    if isinstance(expected, list) and isinstance(got, list) and len(expected) == len(got):
+        pairs = [comparable(a, b) for a, b in zip(expected, got)]
+        return [a for a, _ in pairs], [b for _, b in pairs]
+    return expected, got
 
 
 def load_cases(packages=None, tiers=None):
@@ -55,7 +83,7 @@ def replay(cases, cmd):
             req = {"id": c["id"], "kind": c["kind"], "input": c["input"], "ambient": c["ambient"]}
             if c.get("repeat", 1) > 1:
                 req["repeat"] = c["repeat"]
-            proc.stdin.write(codec.canonical(req) + "\n")
+            proc.stdin.write(canonical(req) + "\n")
         proc.stdin.close()
 
     threading.Thread(target=feed, daemon=True).start()
@@ -105,7 +133,8 @@ def main():
     for c in cases:
         got = answers.get(c["id"])
         key = (c["package"], c["tier"])
-        if got is not None and codec.canonical(got) == codec.canonical(c["expected"]):
+        exp_c, got_c = comparable(c["expected"], got) if got is not None else (None, None)
+        if got is not None and canonical(got_c) == canonical(exp_c):
             stats[key + ("pass",)] += 1
         else:
             stats[key + ("fail",)] += 1
@@ -126,7 +155,7 @@ def main():
     if report:
         with open(report, "w", encoding="utf-8") as f:
             for x in failures:  # expected/got as canonical text, cut to 2000 chars to keep lines short
-                x = dict(x, expected=codec.canonical(x["expected"])[:2000], got=codec.canonical(x["got"])[:2000])
+                x = dict(x, expected=canonical(x["expected"])[:2000], got=canonical(x["got"])[:2000])
                 f.write(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n")
     sys.exit(1 if failures or rc else 0)
 

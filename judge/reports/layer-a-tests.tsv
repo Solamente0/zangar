@@ -1556,9 +1556,9 @@ template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n26	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n27	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n28	pass	6	0	full-environment	
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34	pass	6	0	partial	attribute
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_2	pass	6	0	partial	attribute
-template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_3	pass	6	0	partial	attribute
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34	pass	6	0	full-environment	
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_2	pass	6	0	full-environment	
+template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n34_3	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n37	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n39	pass	6	0	full-environment	
 template_tests.syntax_tests.i18n.test_blocktranslate.I18nBlockTransTagTests.test_i18n40	pass	6	0	full-environment	
@@ -1677,13 +1677,13 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_access_class_proper
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax03	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax04	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax04	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax06	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax07	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax08	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax09	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax10	pass	0	6	none-unencodable	call:SomeClass
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax11	pass	0	6	none-unencodable	attribute,call:SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax11	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax12	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax13	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax14	pass	0	0	none	call:self.engine.get_template
@@ -1691,8 +1691,8 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax15	pass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax16	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax17	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax18	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax19	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20	pass	0	6	none-unencodable	attribute,call:SomeClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax19	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax20b	pass	0	0	none	call:Context,call:SomeClass,call:self.engine.get_template,render
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax21	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax22	pass	3	0	full-builtin	
@@ -1701,8 +1701,8 @@ template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax24	pass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax25	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax26	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax27	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax28	pass	0	6	none-unencodable	attribute,call:SilentGetItemClass
-template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax29	pass	0	6	none-unencodable	attribute,call:SilentAttrClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax28	pass	0	6	none-unencodable	call:SilentGetItemClass
+template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax29	pass	0	6	none-unencodable	call:SilentAttrClass
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax30	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax31	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_basic_syntax32	pass	3	0	full-builtin	
@@ -1803,7 +1803,7 @@ template_tests.syntax_tests.test_debug.DebugTests.test_non_debug	pass	3	0	full-b
 template_tests.syntax_tests.test_debug.DebugTests.test_plain	pass	0	3	none-unencodable	
 template_tests.syntax_tests.test_debug.DebugTests.test_script	pass	0	3	none-unencodable	
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception02	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception03	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception04	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_exceptions.ExceptionsTests.test_exception05	pass	3	0	full-builtin	
@@ -1866,7 +1866,7 @@ template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syn
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax09	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax10	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax11	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax13	pass	0	6	none-unencodable	attribute,call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax13	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax14	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax15	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax16	pass	3	0	full-builtin	
@@ -1874,8 +1874,8 @@ template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syn
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax18	pass	0	6	none-unencodable	call:UTF8Class
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax19	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax20	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax21	pass	0	6	none-unencodable	attribute,call:SomeClass
-template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax22	pass	0	6	none-unencodable	attribute,call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax21	pass	0	6	none-unencodable	call:SomeClass
+template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax22	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax23	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax24	pass	0	6	none-unencodable	call:SomeClass
 template_tests.syntax_tests.test_filter_syntax.FilterSyntaxTests.test_filter_syntax25	pass	0	6	none-unencodable	call:SomeClass
@@ -1923,7 +1923,7 @@ template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack09	pass	3	0	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack10	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack11	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack12	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack13	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack13	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack14	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_unpack_strs	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_for.ForTagTests.test_for_tag_vars01	pass	3	0	full-fixture-library	
@@ -2084,11 +2084,11 @@ template_tests.syntax_tests.test_include.IncludeTagTests.test_include06	pass	3	0
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include07	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include08	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include09	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include10	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include11	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include12	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include13	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_include.IncludeTagTests.test_include14	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include10	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include11	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include12	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include13	pass	3	0	full-fixture-library	
+template_tests.syntax_tests.test_include.IncludeTagTests.test_include14	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_empty	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_error01	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_include.IncludeTagTests.test_include_error02	pass	0	0	none	call:self.engine.get_template
@@ -2112,18 +2112,18 @@ template_tests.syntax_tests.test_include.IncludeTests.test_include_recursive	pas
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_argument	pass	0	0	none	call:Context,render
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_iterable	pass	0	0	none	call:Context,call:Engine.get_default,render
 template_tests.syntax_tests.test_include.IncludeTests.test_include_template_none	pass	0	0	none	call:Context,call:Engine.get_default,render
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr01	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr02	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr01	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr03	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr04	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr04_2	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr05	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr06	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr07	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr05	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr06	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_invalid_string.InvalidStringTests.test_invalidstr07	pass	3	0	full-environment	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index02	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index03	pass	3	0	partial	attribute
-template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index04	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index02	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index03	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index04	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index05	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index06	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_list_index.ListIndexTests.test_list_index07	pass	3	0	full-builtin	
@@ -2167,23 +2167,23 @@ template_tests.syntax_tests.test_partials.PartialTagTests.test_basic_usage	pass	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_nesting	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_nesting_mixed	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_broken_partial_unclosed_exception_info	pass	0	0	none	call:ExceptionReporter,call:reporter.get_traceback_data,call:self.engine.get_template
-template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partial_error_exception_info	pass	0	0	none	attribute,call:Context,call:hasattr,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partial_error_exception_info	pass	0	0	none	call:Context,call:hasattr,call:self.engine.get_template,render
 template_tests.syntax_tests.test_partials.PartialTagTests.test_nested_partials	pass	6	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_as_include_in_template	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_defined_outside_main_block	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_extended_template_error	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_extended_template_error	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_in_included_template	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_and_used_once	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_and_used_once_with_before_and_after_content	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_inline_only_with_before_and_after_content	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_error_exception_info	pass	0	0	none	attribute,call:Context,call:self.engine.get_template,render
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_exception_has_debug_info	pass	0	0	none	attribute,call:Context,call:hasattr,call:self.engine.get_template,render
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_template_get_exception_info_delegation	pass	0	0	none	attribute,call:Exception,call:Token,call:partial_template.get_exception_info,call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_error_exception_info	pass	0	0	none	call:Context,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_runtime_exception_has_debug_info	pass	0	0	none	call:Context,call:hasattr,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_template_get_exception_info_delegation	pass	0	0	none	call:Exception,call:Token,call:partial_template.get_exception_info,call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_used_before_definition	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_used_with_block_super	pass	3	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_with_syntax_error_exception_info	pass	0	0	none	attribute,call:self.engine.get_template
+template_tests.syntax_tests.test_partials.PartialTagTests.test_partial_with_syntax_error_exception_info	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_partialdef_invalid_inline	pass	6	0	full-fixture-library	
-template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info	pass	0	0	none	attribute,call:Context,call:self.engine.get_template,render
+template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info	pass	0	0	none	call:Context,call:self.engine.get_template,render
 template_tests.syntax_tests.test_partials.PartialTagTests.test_undefined_partial_exception_info_template_does_not_exist	pass	0	0	none	call:self.engine.get_template
 template_tests.syntax_tests.test_partials.PartialTagTests.test_valid_partialdef_names	pass	48	0	full-fixture-library	
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_add	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
@@ -2213,7 +2213,7 @@ template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystrin
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_variable	pass	0	6	none-unencodable	call:RequestContext,call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict	pass	0	6	none-unencodable	call:self.request_factory.get
 template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_with_explicit_query_dict_and_no_request	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_without_request_or_explicit_query_dict	pass	3	0	full-builtin	
+template_tests.syntax_tests.test_querystring.QueryStringTagTests.test_querystring_without_request_or_explicit_query_dict	pass	3	0	partial	interpreter-message
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_regroup.RegroupTagTests.test_regroup03	pass	3	0	full-builtin	
@@ -2234,7 +2234,7 @@ template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle08
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle09	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle10	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_resetcycle.ResetCycleTagTests.test_resetcycle11	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_setup.SetupTests.test_setup	pass	0	0	none	attribute,call:method,call:setup
+template_tests.syntax_tests.test_setup.SetupTests.test_setup	pass	0	0	none	call:method,call:setup
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed01	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed02	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_simple_tag.SimpleTagTests.test_simpletag_renamed03	pass	0	0	none	call:self.engine.get_template
@@ -2350,9 +2350,9 @@ template_tests.syntax_tests.test_width_ratio.WidthRatioTagTests.test_widthratio2
 template_tests.syntax_tests.test_width_ratio.WidthRatioTagTests.test_zerodivisionerror_as_var	pass	3	0	full-fixture-library	
 template_tests.syntax_tests.test_with.WithNodeTests.test_repr	pass	0	0	none	call:WithNode
 template_tests.syntax_tests.test_with.WithTagTests.test_legacywith01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_with.WithTagTests.test_legacywith02	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_with.WithTagTests.test_legacywith02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with01	pass	3	0	full-builtin	
-template_tests.syntax_tests.test_with.WithTagTests.test_with02	pass	3	0	partial	attribute
+template_tests.syntax_tests.test_with.WithTagTests.test_with02	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with03	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with_error01	pass	3	0	full-builtin	
 template_tests.syntax_tests.test_with.WithTagTests.test_with_error02	pass	3	0	full-builtin	
@@ -2868,9 +2868,9 @@ utils_tests.test_dateformat.DateFormatTests.test_time_formats	pass	11	0	full-bui
 utils_tests.test_dateformat.DateFormatTests.test_timezones	pass	18	0	full-builtin	
 utils_tests.test_dateformat.DateFormatTests.test_twelve_hour_format	pass	12	0	full-builtin	
 utils_tests.test_dateformat.DateFormatTests.test_y_format_year_before_1000	pass	3	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_date	pass	5	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_datetime	pass	19	0	full-builtin	
-utils_tests.test_dateparse.DateParseTests.test_parse_time	pass	14	0	full-builtin	
+utils_tests.test_dateparse.DateParseTests.test_parse_date	pass	5	0	partial	interpreter-message
+utils_tests.test_dateparse.DateParseTests.test_parse_datetime	pass	19	0	partial	interpreter-message
+utils_tests.test_dateparse.DateParseTests.test_parse_time	pass	14	0	partial	interpreter-message
 utils_tests.test_dateparse.DurationParseTests.test_days	pass	2	0	full-builtin	
 utils_tests.test_dateparse.DurationParseTests.test_fractions_of_seconds	pass	7	0	full-builtin	
 utils_tests.test_dateparse.DurationParseTests.test_hours_minutes_seconds	pass	3	0	full-builtin	
@@ -2997,11 +2997,11 @@ utils_tests.test_html.TestUtilsHtml.test_urlize	pass	10	1	partial	call:lazystr
 utils_tests.test_html.TestUtilsHtml.test_urlize_http_default_warning	pass	1	0	full-builtin	
 utils_tests.test_html.TestUtilsHtml.test_urlize_unchanged_inputs	pass	22	0	full-builtin	
 utils_tests.test_http.Base36IntTests.test_input_too_large	pass	1	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_invalid_literal	pass	2	0	full-builtin	
+utils_tests.test_http.Base36IntTests.test_invalid_literal	pass	2	0	partial	interpreter-message
 utils_tests.test_http.Base36IntTests.test_negative_input	pass	1	0	full-builtin	
 utils_tests.test_http.Base36IntTests.test_roundtrip	pass	8	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_to_base36_errors	pass	5	0	full-builtin	
-utils_tests.test_http.Base36IntTests.test_to_int_errors	pass	4	0	full-builtin	
+utils_tests.test_http.Base36IntTests.test_to_base36_errors	pass	5	0	partial	interpreter-message
+utils_tests.test_http.Base36IntTests.test_to_int_errors	pass	4	0	partial	interpreter-message
 utils_tests.test_http.Base36IntTests.test_values	pass	8	0	full-builtin	
 utils_tests.test_http.ContentDispositionHeaderTests.test_basic	pass	8	0	full-builtin	
 utils_tests.test_http.ETagProcessingTests.test_parsing	pass	3	0	full-builtin	

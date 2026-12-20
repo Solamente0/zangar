@@ -102,6 +102,47 @@ def _parse_date_error():
     dateparse.parse_date = parse_date
 
 
+@mutant("interpreter-error-type", "error type: a Python-written error (parse_date's invalid month) changes type")
+def _interpreter_error_type():
+    from django.utils import dateparse
+
+    orig = dateparse.parse_date
+
+    def parse_date(value):
+        try:
+            return orig(value)
+        except ValueError as e:
+            raise TypeError(str(e)) from None
+
+    dateparse.parse_date = parse_date
+
+
+CONTROLS = {}
+
+
+def control(name, what):
+    def register(fn):
+        CONTROLS[name] = (what, fn)
+        return fn
+
+    return register
+
+
+@control("interpreter-message-reworded", "a Python-written error keeps its type but its text changes (must still pass)")
+def _interpreter_message_reworded():
+    from django.utils import dateparse
+
+    orig = dateparse.parse_date
+
+    def parse_date(value):
+        try:
+            return orig(value)
+        except ValueError:
+            raise ValueError("reworded by the control") from None
+
+    dateparse.parse_date = parse_date
+
+
 @mutant("dateformat-D", "output format: 'D' (weekday) is lower case")
 def _dateformat_d():
     from django.utils.dateformat import DateFormat
@@ -235,6 +276,7 @@ def _checkbox_mutates_attrs():
 
 
 def apply(name):
-    if name not in MUTANTS:
-        raise SystemExit("unknown mutant %r; known: %s" % (name, ", ".join(sorted(MUTANTS))))
-    MUTANTS[name][1]()
+    table = {**MUTANTS, **CONTROLS}
+    if name not in table:
+        raise SystemExit("unknown mutant %r; known: %s" % (name, ", ".join(sorted(table))))
+    table[name][1]()
