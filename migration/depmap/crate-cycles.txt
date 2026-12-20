@@ -1,0 +1,1 @@
+# crate cycles, all edge kinds: 0 strongly connected components > 1 node (largest first)
