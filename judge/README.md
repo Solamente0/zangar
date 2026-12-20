@@ -3,11 +3,18 @@
 
 The judge is the referee for the port (guide §3, kit prompt `00b-judge-setup.md`). It asks
 Django 6.1.4 and Zangar the same questions through the same external interface and diffs the
-answers byte for byte. **Implementers and fixers never edit anything here** (CLAUDE.md). Once
-the owner signs off Stage 0b, `judge/SEALED` is committed listing the finished judge files (one
-path or glob per line), and the guard hook blocks every agent write to those paths and to
-`SEALED` itself; parts of `judge/` still being built (later layers) stay writable until they
-are listed. An empty `SEALED` seals all of `judge/`.
+answers byte for byte. **Implementers and fixers never edit anything here** (CLAUDE.md).
+
+**Sealed (2026-12-20, Stage 0b sign-off).** `judge/SEALED` lists the files that decide pass or
+fail: `run.py` (which holds its own copy of the comparison, so it imports nothing open) and the
+Layer A goldens (`environment.json` and the five packages' `.jsonl` / `.large.jsonl.gz`). The
+guard hook (`.claude/hooks/guard_paths.py`) blocks every agent write to a listed path and to
+`SEALED` itself, and `extract/build.py` refuses to change a listed golden (identical content is
+allowed), since the hook cannot see what a script writes. Everything else here stays open
+while Layers B-D are built (codec, extractors, drivers, validation, reports, coverage) and is
+listed at its own gate. One path or glob per line; an entry that names nothing, and an empty
+`SEALED`, seal all of `judge/`. Only the owner changes `SEALED` (on GitHub); deleting it undoes
+the seal.
 
 Status: **Layer A is built for `template_tests`, `utils_tests`, `signing`, `forms_tests` (form
 fields and widgets; whole-form behavior is not covered) and `validators`.** Layers B
@@ -70,7 +77,8 @@ builtin applied to a recorded result, since a golden pins a value, not how the o
 under that operation; `attribute`: an attribute read on a Django object the test built, or on
 `self.<obj>`, since goldens pin method answers, not object state; reads of
 `self.engine.<option>` for an engine option that every template case records in its input are
-allowed). Helpers are followed into
+allowed; `interpreter-message`: a test with a case whose error text Python itself wrote,
+since the test may assert that exact text while the judge compares only its type). Helpers are followed into
 base classes in other test modules; only real unittest/Django assertion methods count as
 assertions. A recorded method call (`w.render(...)`) counts only if the test made a record of
 a method of that name. Otherwise `partial`, with the scanner's reasons. The scanner is meant to
@@ -117,6 +125,9 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
   set at record time by `codec.message_origin`: the innermost traceback frame is outside Django
   and the tests, or it is Django/test code whose statement at that line is not a `raise`/`assert`.
   A message Django builds from interpreter text in its own `raise` stays exact (known limit).
+  Only the standard library and `<frozen ...>` code count as Python itself; a third-party package
+  does not. `validate.py` checks both sides: mutant `interpreter-error-type` (type changes, must
+  fail) and control `interpreter-message-reworded` (text changes, must pass).
 - Encoding (`codec.py`): JSON null/bool/int/str/finite float stand for themselves; lists are
   lists; everything else is a one-key `$` object: `$tuple`, `$dict` (ordered pairs), `$set`,
   `$frozenset` (sorted), `$ordereddict`, `$bytes`, `$bytearray` (base64), `$decimal`, `$date`, `$time`,
@@ -137,7 +148,7 @@ out: {"id": "...", "result": {"output": "<text>"}            # template rendered
 ```bash
 .venv/bin/python -B judge/run.py                       # replay all goldens on real Django
 .venv/bin/python -B judge/run.py -- path/to/zangar-judge-driver   # judge another driver
-.venv/bin/python -B judge/validate.py                  # clean run + every mutant must fail
+.venv/bin/python -B judge/validate.py                  # clean runs pass, every mutant fails, controls pass
 .venv/bin/python -B judge/coverage/assign_layers.py    # package -> layer table, fails if any unassigned
 # Rebuild goldens: three runs with shifted clocks; build 1+2 and 2+3 and check they match.
 # build.py replays every case on Django (in two orders) before writing.
@@ -162,7 +173,9 @@ faketime '+400 days' .venv/bin/python -B judge/extract/record.py /tmp/r3.jsonl $
 | `extract/check_outcomes.py` | proof the recorders change no test outcome |
 | `drivers/django_driver.py` | reference driver (real Django); `--mutant NAME` for validation |
 | `drivers/mutants.py` | deliberate breakages the judge must catch |
-| `run.py`, `validate.py` | replay + diff; judge validation |
+| `SEALED` | the sealed paths (owner only) |
+| `run.py` | replay + diff (sealed) |
+| `validate.py` | judge validation: clean runs, mutants, controls |
 | `goldens/` | golden cases, baseline settings, dropped-case list |
 | `reports/layer-a-tests.tsv` | per upstream test: cases emitted, coverage class |
 | `reports/validation.md` | last validation run |

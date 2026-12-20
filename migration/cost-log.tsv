@@ -2,3 +2,4 @@ step	timestamp	wall_clock_min	tokens	subagents	model
 0	2026-12-19T01:46Z	unknown	unknown	1	largest-tier
 0b	2026-12-19T03:10Z	unknown	unknown	2	largest-tier
 0b-ext	2026-12-19T08:30Z	unknown	unknown	3	largest-tier
+0b-final	2026-12-20T00:40Z	unknown	~217k (final reviewer)	1	largest-tier

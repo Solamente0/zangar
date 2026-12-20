@@ -2,8 +2,8 @@
 # Stage 0b — judge setup: gate report (2026-12-19)
 
 Kit prompt `migration-kit/prompts/00b-judge-setup.md`, guide §3 and §7.4. **Gate: nothing in
-Step 1 starts until the owner signs off that the judge is real.** Signed off 2026-12-20 (below);
-`judge/SEALED` lists the sealed files.
+Step 1 starts until the owner signs off that the judge is real.** Signed off 2026-12-20 under the owner's
+standing go-ahead (decisions below); `judge/SEALED`, committed with this report, lists the sealed files.
 
 ## Owner decisions so far
 
@@ -276,9 +276,17 @@ guard. Verdict **fail** (four medium findings), all confirmed and **fixed**:
 2. **Interpreter error text (finding 12):** only the exception type is compared when Python
    itself wrote the message; every message Django writes stays exact.
 3. **Merge to `main`:** done through pull requests (PR #1, and this one).
-4. **Sealed:** after the checks above, `judge/SEALED` lists the Layer A files: codec, runner,
-   validation, reference driver and mutants, extractors, the five packages' goldens and
-   `environment.json`. Only the owner can change or remove a sealed path (by editing
-   `judge/SEALED` on GitHub).
+4. **Sealed (2026-12-20):** `judge/SEALED` lists only what decides pass or fail: `judge/run.py`
+   and the Layer A goldens (`environment.json`, `template_tests.jsonl`,
+   `template_tests.large.jsonl.gz`, `utils_tests.jsonl`, `utils_tests.large.jsonl.gz`,
+   `forms_tests.jsonl`, `signing.jsonl`, `validators.jsonl`). `run.py` now holds its own copy of
+   `canonical`/`comparable` (identical answers to codec's on all 12,538 checked pairs), so the
+   sealed grader imports nothing open. Codec, extractors, drivers, mutants and validation stay
+   open: Layers B-D extend them, and a change there cannot alter what a sealed golden expects
+   (build.py refuses; checked by rebuilding from truncated runs: refused, goldens untouched).
+   Checked after sealing: rebuild 1+2 exit 0 and zero diff; replay 6269/6269; validation 7/7
+   clean, 19/19 mutants, control passes; guard self-test 234/234 and normal git/build commands
+   allowed. Only the owner changes or removes a sealed path (by editing or deleting
+   `judge/SEALED` on GitHub). Not re-reviewed: the final round of fixes and this seal step.
 5. **Next:** Step 1 (rulebook and dependency map, kit prompt 01) for the M1/M3 scope, with
    Layers B/C built alongside. Step 1 starts with the 30% threshold still unanswered.

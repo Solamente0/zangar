@@ -1,0 +1,15 @@
+# judge/SEALED — the judge files that decide pass or fail. Sealed at the Stage 0b sign-off
+# (2026-12-20, owner's go-ahead). From now on only the owner changes these files, or this list.
+# Guard: .claude/hooks/guard_paths.py blocks agent writes; judge/extract/build.py refuses to
+# change a listed golden. To undo: edit or delete this file on GitHub.
+# Not listed (still open while Layers B-D are built): codec.py, extract/, drivers/, validate.py,
+# reports/, coverage/, goldens/not-emitted.tsv.
+judge/run.py
+judge/goldens/environment.json
+judge/goldens/forms_tests.jsonl
+judge/goldens/signing.jsonl
+judge/goldens/template_tests.jsonl
+judge/goldens/template_tests.large.jsonl.gz
+judge/goldens/utils_tests.jsonl
+judge/goldens/utils_tests.large.jsonl.gz
+judge/goldens/validators.jsonl
